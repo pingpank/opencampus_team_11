@@ -12,6 +12,11 @@ Team 11: Thore Pingpank, Anne Eilrich, Lennard Goronzy, Katharina Helzel.
 - Sales, weather and Kiel Week data: see the [dataset documentation](https://github.com/opencampus-sh/intro-to-data-science-and-ml/blob/main/data/bakery/README.md). Load the files from `https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/main/data/bakery/`.
 - Additional data sources:
   - DWD daily weather, station Kiel-Holtenau (02564), from <https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/> (CC BY 4.0). Downloaded by `0_DataPreparation/dwd_weather.ipynb` into `0_DataPreparation/dwd_weather.csv` (2012-01-01 – 2019-08-01; columns e.g. `Niederschlag_mm`, `Sonnenschein_h`, `Bewoelkung_dwd`, `Temperatur_dwd`, `Temperatur_max`), see `docs/data-fact-sheet.md` section 5.
+- **Competition rules** (course competition on Kaggle, closes 2026-01-08):
+  - **Product groups** (`Warengruppe`): 1 Bread (Brot), 2 Rolls (Brötchen), 3 Croissants, 4 Confectionery (Konditorei), 5 Cakes (Kuchen), 6 Seasonal bread (Saisonbrot).
+  - **Training data:** 2013-07-01 – 2018-07-31. **Test period:** 2018-08-01 – 2019-07-30 (held back by the course, no turnover known; never use it for training or tuning).
+  - **Metric:** MAPE (mean absolute percentage error, lower is better) = 100 % / n · Σ |(yᵢ − ŷᵢ) / yᵢ|.
+  - **Submission format:** one prediction per `id` of the test file, see `sample_submission.csv` (repository root, 1,830 rows). CSV with header `id,Umsatz`; `id` = date as YYMMDD followed by the product group (e.g. `1808011` = 2018-08-01, group 1). The test ids skip closed days, and group 6 appears only 2018-11-01 – 2018-12-28. Name our files `submission*.csv`; `checks/test_submission.py` checks them against the sample (`uv run pytest checks`).
 - Event calendar: `0_DataPreparation/events.csv` (columns `Datum`, `tag`; one row per event day), tags documented in `0_DataPreparation/EVENTS.md`. Started from the Kiel Week file (tag `kiwo`).
 
 ## Conventions
