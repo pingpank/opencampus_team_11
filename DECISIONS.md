@@ -2,6 +2,18 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-11-30: Goal is the Kaggle competition – forecast a whole year ahead
+**Canvas block:** 1, 4, 6
+**Decision:** The project's goal is the course Kaggle competition: forecast daily turnover per product group for 2018-08-01 – 2019-07-31 without any turnover from that year. Consequences:
+- **Known in advance** (replaces 2026-11-17): turnover only up to a cut-off date. That is 2018-07-31 for Kaggle; in validation it is the last training day. No "yesterday" or "last week" lags. Calendar, events and measured weather of the forecast day stay allowed.
+- **Baselines** (replaces the last-week rule of 2026-11-17 and 2026-11-23): (1) previous-year rule, the same weekday 52 weeks earlier, or 104 weeks if that is after the cut-off, going back further in steps of one week if there is no value; (2) linear regression. Success criterion unchanged: beat both on MAPE, overall and in every group.
+- **Validation:** one whole year ahead. Train 2013-07-01 – 2017-07-31, validate 2017-08-01 – 2018-07-31.
+- The next-day forecast for the branch manager is out of scope.
+
+**Reason:** The course handbook states that the competition scores "a whole year ahead without that year's sales". The next-day setting would use inputs that do not exist for the test year.
+**Alternatives considered:** Keep the next-day forecast; plan both side by side.
+**Decided by:** Katharina Helzel (2026-11-30, via analysis plan). Kaggle rules text not yet checked.
+
 ## 2026-11-30: Feature work split into 5 packages
 **Canvas block:** 7
 **Decision:** The features to be coded are split into five packages, each with one owner:
