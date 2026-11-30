@@ -2,7 +2,7 @@
 
 **Project:** Team 11 – Sales forecasting for a bakery branch
 **Team:** Thore Pingpank, Anne Eilrich, Lennard Goronzy, Katharina Helzel
-**Version:** 2026-11-17
+**Version:** 2026-11-30
 
 > Owners: 👤 human decides · 🤖 agent drafts, human approves.
 > Keep each block short. Details go in linked files; decisions go in `DECISIONS.md`.
@@ -63,6 +63,17 @@ Details: [`docs/data-fact-sheet.md`](docs/data-fact-sheet.md). Source: meteolyti
 - **Allowed:** turnover of all groups **up to and including day t**; calendar of t+1 (weekday, month, holidays, school holidays); Kiel Week dates (known well in advance); weather of t+1 – measured weather used as a stand-in for the forecast (limit: real-use results will be slightly worse).
 - **Not allowed:** any turnover from day t+1 or later; aggregates that include t+1 (e.g. un-shifted rolling means, monthly totals).
 
+**Planned features** (5 packages, owners in [`DECISIONS.md`](DECISIONS.md) 2026-11-30). Leakage check by the agent on 2026-11-30 against the rules above; ✅ = inside the boundary, ⚠️ = allowed only under the condition named.
+| # | Package | Features | Known in advance? |
+|---|---------|----------|-------------------|
+| 1 | Previous-year baseline | Turnover of the same group one year earlier (e.g. same weekday 52 weeks back, or a mean around that date) | ✅ lies ≥ 1 year in the past. ⚠️ Any window around last year's date must end before t+1 (no window reaching into the present year). ⚠️ No value for the first year (2013-07 – 2014-06): how to fill is open. |
+| 2 | Public holidays | Holiday flag(s) of t+1; bridge days; day before a holiday (and New Year's Eve, see 2026-11-23) | ✅ fixed calendar, `holiday_*`/`special_*` in `events.csv`. |
+| 3 | Medium-term events (several days) | School holidays, Kiel Week, Christmas market (e.g. flag, day number within the event) | ✅ school holidays (KMK, years ahead) and Kiel Week. ⚠️ Christmas market: use only the planned dates, not yet in `events.csv`. |
+| 4 | Short-term events | Football (Holstein Kiel, World Cup / Euro), handball (THW), Bootshafensommer, cruise ship calls | ✅ home games, Bootshafensommer, planned cruise calls. ⚠️ World Cup / Euro knockout games: only usable once the pairing is fixed (usually ≥ 1 day ahead – fine for t+1). ⚠️ Never use results, attendance or actual (instead of scheduled) ship calls. |
+| 5 | Weather | Temperature, cloud cover, wind (course file); rain, sunshine, max. temperature (DWD) | ⚠️ Measured weather of t+1 stands in for a forecast (decided 2026-11-17): results in real use will be somewhat worse. ⚠️ Gaps filled from the past only; any fitted fill (e.g. monthly mean) from training data only. |
+
+For all packages: any effect learned from the data (e.g. mean turnover per event, target encoding, scaling) is fitted on training data only.
+
 ### 7. Data decisions 👤
 <!-- Joins, missing values, encodings, exclusions, each with a reason. Link the entries in DECISIONS.md. -->
 See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23.
@@ -74,6 +85,10 @@ See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23.
 - **Wettercode:** not used in training (669 missing, not at random). In data exploration only, "rain" = codes 60–69 (narrow, conservative); missing codes stay a separate group.
 - **Missing weather (3 sales days, 13 test days; `Bewoelkung` 10 days):** filled with the previous day's value (forward fill, past only).
 - **31 December peaks (group 5):** kept; a "New Year's Eve" feature will be added.
+- **Event calendar:** all event dates (holidays, school holidays, Kiel Week, home games, …) are kept in one file, `0_DataPreparation/events.csv` (`Datum`, `tag`, one row per day and event; tags in `EVENTS.md`), for training **and** test period. Only events with dates known in advance are added. Tags become model features (0/1 columns, "day before" flags, …) in the feature step, not in the file.
+- **Holidays:** one tag per statutory holiday in Schleswig-Holstein (`holiday_*`); Christmas Eve, New Year's Eve, Easter and Whit Sunday kept apart as `special_*`.
+- **School holidays:** SH dates from the KMK calendars (`school_*`), every day from first to last holiday day, weekends included.
+- **Feature packages:** 5 packages with one owner each ([`DECISIONS.md`](DECISIONS.md), 2026-11-30); each package records its own data decisions here (e.g. how the previous-year baseline is filled in the first year, how rain is defined).
 
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->

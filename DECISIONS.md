@@ -2,6 +2,23 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-11-30: Feature work split into 5 packages
+**Canvas block:** 7
+**Decision:** The features to be coded are split into five packages, each with one owner:
+
+| # | Package | Content | Owner |
+|---|---------|---------|-------|
+| 1 | Previous-year baseline | Check whether a baseline from the previous year (e.g. turnover of the same period last year) can be fed into the model as a feature | Katharina Helzel |
+| 2 | Public holidays | Public holidays, including bridge days and the days before holidays | Thore Pingpank |
+| 3 | Medium-term events (several days) | Events lasting more than one day, e.g. school holidays, Kiel Week, Christmas market | Anne Eilrich |
+| 4 | Short-term events | Shorter events, e.g. football matches, Bootshafensommer, World Cup / European Championship, cruise ship calls | Lennard Goronzy |
+| 5 | Weather | Weather features (course weather file and DWD data) | Katharina Helzel |
+
+Which exact features each package produces, and whether they pass the known-in-advance rule (2026-11-17), is decided per package.
+**Reason:** Splitting by topic lets the team work in parallel without overlapping; each package matches a group of effects seen in the data exploration.
+**Alternatives considered:** —
+**Decided by:** Team 11
+
 ## 2026-11-24: DWD weather data added as an additional source
 **Canvas block:** 5
 **Decision:** Daily observations of the DWD station Kiel-Holtenau (02564) are downloaded by `0_DataPreparation/dwd_weather.ipynb` and saved as `0_DataPreparation/dwd_weather.csv` (2012-01-01 – 2019-08-01, joined on `Datum`). The course file `wetter.csv` stays as it is. Which DWD columns become features, and how "rain" is defined, is not decided yet (see canvas, Open questions).
