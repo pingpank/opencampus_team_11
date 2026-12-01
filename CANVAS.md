@@ -13,6 +13,8 @@
 
 ### 1. Decision 👤
 <!-- Who decides what, when and how often? What happens today without this analysis? -->
+> **Update 2026-11-30:** the team's goal is the **Kaggle competition**: daily turnover per group for 2018-08-01 – 2019-07-31, forecast a whole year ahead without that year's sales ([`DECISIONS.md`](DECISIONS.md), [analysis plan](issues/001-analysis-plan-daily-forecast.md)). The next-day setting below is kept as background and is out of scope.
+
 The **branch manager** decides **every day at closing time** how much of each of the six product groups to bake **for the next day** (forecast horizon: 1 day ahead). The forecast gives the expected **turnover in € per product group** as a guide for the baking quantity.
 - Scope: baking only; staffing is parked (see Open questions).
 - Today without the model: **unknown** (see Open questions).
@@ -39,9 +41,10 @@ The **branch manager** decides **every day at closing time** how much of each of
 ### 4. Success 👤
 <!-- Metric(s), the baseline to beat, what is good enough to act on. Which errors are worse than others? -->
 - **Metric:** MAPE per product group (course metric), plus overall.
-- **Baselines to beat:** (1) naive rule "same weekday last week"; (2) linear regression (course baseline model).
+- **Baselines to beat:** (1) previous-year rule "same weekday 52 weeks earlier" (replaces the last-week rule, which cannot be computed a year ahead; 2026-11-30); (2) linear regression (course baseline model).
 - **Good enough to recommend:** lower MAPE than both baselines, overall **and** in every product group (group 6 only with a caveat).
 - **Error costs:** too little and too much count equally (as in MAPE). We also report whether the model tends to forecast too high or too low.
+- **Analysis plan:** [`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md) (segments, evaluation, open questions).
 
 ---
 
@@ -59,7 +62,9 @@ Details: [`docs/data-fact-sheet.md`](docs/data-fact-sheet.md). Source: meteolyti
 
 ### 6. Known in advance 👤
 <!-- What information is available at the moment the result is needed? Everything else is leakage. -->
-**Moment of prediction:** closing time of day *t*, forecast for day *t+1*.
+> **Update 2026-11-30 (Kaggle goal):** turnover only up to a cut-off date (2018-07-31 for Kaggle, the last training day in validation); no lags inside the forecast year; calendar, events and measured weather of the forecast day allowed. This replaces the t/t+1 rule below. For package 1 this means the previous-year feature must not reach past the cut-off (≥ 365 days back, or take the value from the last year before the cut-off).
+
+**Moment of prediction (old next-day setting):** closing time of day *t*, forecast for day *t+1*.
 - **Allowed:** turnover of all groups **up to and including day t**; calendar of t+1 (weekday, month, holidays, school holidays); Kiel Week dates (known well in advance); weather of t+1 – measured weather used as a stand-in for the forecast (limit: real-use results will be slightly worse).
 - **Not allowed:** any turnover from day t+1 or later; aggregates that include t+1 (e.g. un-shifted rolling means, monthly totals).
 
@@ -73,10 +78,11 @@ Details: [`docs/data-fact-sheet.md`](docs/data-fact-sheet.md). Source: meteolyti
 | 5 | Weather | Temperature, cloud cover, wind (course file); rain, sunshine, max. temperature (DWD) | ⚠️ Measured weather of t+1 stands in for a forecast (decided 2026-11-17): results in real use will be somewhat worse. ⚠️ Gaps filled from the past only; any fitted fill (e.g. monthly mean) from training data only. |
 
 For all packages: any effect learned from the data (e.g. mean turnover per event, target encoding, scaling) is fitted on training data only.
+Leakage boundary and test-year use in the analysis plan: [`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md).
 
 ### 7. Data decisions 👤
 <!-- Joins, missing values, encodings, exclusions, each with a reason. Link the entries in DECISIONS.md. -->
-See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23.
+See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23. Summarised in the analysis plan: [`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md).
 - **Join:** sales file is the base; weather and Kiel Week are left-joined on `Datum` (9,334 rows stay 9,334). No days or zeros are added.
 - **Closed days (38):** not in the data → no training, no forecast.
 - **Group 4 gaps (53 days):** not in the data → treated as unknown, not as 0.
@@ -98,6 +104,8 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 2. **Join:** still 9,334 rows after the joins; `KielerWoche` only 0/1 with exactly 45 days = 1; no missing weather values after forward fill.
 3. **Time & leakage:** training strictly before validation; no date ≥ 2018-08-01 in training; lag features from the past only (e.g. lag-1 = previous day's turnover).
 4. **Content & baseline:** group 6 only in Oct–Jan; weekdays ordered Mon–Sun; MAPE of the last-week rule is computed and plausible (> 0 %).
+
+**Checkpoints of the analysis plan** (team, 2026-11-30; table in [`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md)): confirmed for 1 Load (all), 2 Merge (rows/key, Kiel Week = 45 days, event tags documented), 4 Split (nothing from 2018-08-01) and 5 Predictions (all). Open: 3 Features, 6 Metrics, the remaining split checks, the weather check at 2 Merge.
 
 ---
 
@@ -121,7 +129,9 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 - **Current practice:** how does the branch decide baking quantities today without a model? Unknown; the naive rule "same weekday last week" serves as stand-in reference (block 4). *Resolves: team, if instructors can tell.*
 - **Rain / dry for hypotheses 1 and 3:** DWD rain amount (`Niederschlag_mm`) is now available and has no gaps in training or test. The Wettercode-based flag used for hypothesis 1 (DECISIONS 2026-11-24, missing code = dry; no clear effect on croissants) counts 23 % of missing-code days as dry although DWD measured rain. Define "rainy day" from DWD (threshold, e.g. > 0 mm or ≥ 1 mm?) and redo the rain explorations? *Resolves: team.*
 - **Sunshine in the test period:** DWD sunshine is missing for 88 test days (May–Jul 2019). Drop sunshine as a feature, or fill from a nearby station? *Resolves: team, before the first model with weather.*
-- **Data split:** how to split training / validation (by time, test period Aug 2018 – Jul 2019 set by the course). *Resolves: team, before the first model.*
+- **Checkpoints 3 (features) and 6 (metrics):** not yet confirmed; options and agent recommendation in the analysis plan ([`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md)). *Resolves: team.*
+- **Data split:** decided 2026-11-30 with the Kaggle goal: train 2013-07-01 – 2017-07-31, validate 2017-08-01 – 2018-07-31 (one year ahead).
+- **Kaggle rules:** metric details, submission format, external data allowed?, deadline – not read yet (needs Kaggle login); to be recorded in `AGENTS.md` (Data). *Resolves: Katharina / team.*
 
 ## Decision log
 See `DECISIONS.md`.

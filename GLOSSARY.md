@@ -15,7 +15,9 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | Season (group 6) | Period in which seasonal bread is sold | late Oct – early Jan | Start varies by ~10 days between years. |
 | Datum | Calendar day of the sale | date, 2013-07-01 – 2018-07-31 | 38 days without any sales (holidays, likely closed). |
 | MAPE | Mean Absolute Percentage Error: average of \|forecast − actual\| / actual | % | Course metric; computed per product group. Over- and under-forecasting count equally. |
-| Naive baseline ("last-week rule") | Forecast for t+1 = turnover of the same group on the same weekday one week earlier (t+1−7) | € | Stand-in for the unknown current practice. If that day has no value, go back further in steps of one week. |
+| Cut-off | Last day whose turnover may be used as input | date | Kaggle: 2018-07-31; validation: 2017-07-31. Nothing after it, no lags inside the forecast year (DECISIONS 2026-11-30). |
+| Previous-year rule | Naive baseline for the one-year-ahead forecast: turnover of the same group on the same weekday 52 weeks earlier; 104 weeks if that lies after the cut-off; further back in 1-week steps if no value | € | Replaces the last-week rule as baseline (2026-11-30). |
+| Naive baseline ("last-week rule", no longer used as baseline) | Forecast for t+1 = turnover of the same group on the same weekday one week earlier (t+1−7) | € | Stand-in for the unknown current practice. If that day has no value, go back further in steps of one week. |
 | Known in advance | Information available at closing time of day t | – | See canvas block 6; everything else is leakage. |
 | hol_\<name\> | Holiday / special-day flag (e.g. `hol_silvester`) | 1 = that day, 0 = not | Only for days the bakery is open; built by `0_DataPreparation/holiday_features.py`. |
 | daybefore_\<name\> (day before a holiday) | Calendar day before a holiday or special day (e.g. `daybefore_karfreitag` = Thursday before Easter) | 1 / 0 | Before a closed holiday this is the last open day (people stock up). Not created where it would always equal a `hol_*` flag (e.g. 31 Dec), see EVENTS.md. |
