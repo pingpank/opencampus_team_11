@@ -17,4 +17,9 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | MAPE | Mean Absolute Percentage Error: average of \|forecast − actual\| / actual | % | Course metric; computed per product group. Over- and under-forecasting count equally. |
 | Naive baseline ("last-week rule") | Forecast for t+1 = turnover of the same group on the same weekday one week earlier (t+1−7) | € | Stand-in for the unknown current practice. If that day has no value, go back further in steps of one week. |
 | Known in advance | Information available at closing time of day t | – | See canvas block 6; everything else is leakage. |
+| hol_\<name\> | Holiday / special-day flag (e.g. `hol_silvester`) | 1 = that day, 0 = not | Only for days the bakery is open; built by `0_DataPreparation/holiday_features.py`. |
+| daybefore_\<name\> (day before a holiday) | Calendar day before a holiday or special day (e.g. `daybefore_karfreitag` = Thursday before Easter) | 1 / 0 | Before a closed holiday this is the last open day (people stock up). Not created where it would always equal a `hol_*` flag (e.g. 31 Dec), see EVENTS.md. |
+| Bridge day (`bridge_day`) | Working day squeezed between a holiday and the weekend: Friday after a Thursday holiday, Monday before a Tuesday holiday; also 27–29 Dec | 1 / 0 | Many people take the day off. |
+| after_closed_day | First open day after the bakery was closed for a holiday (e.g. 2 Jan, 27 Dec) | 1 / 0 | Restocking after the closure. |
+| dtnh_2, dtnh_3 | "Days to next holiday": the next holiday or special day is 2 / 3 days away | 1 / 0 | 1 day away is covered by `daybefore_*`. |
 | Forecast horizon | How far ahead the forecast is made | 1 day | Made at closing time for the next day. |

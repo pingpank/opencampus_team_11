@@ -2,6 +2,18 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-01: Holiday features (package 2): one flag per tag, 1 May closed, 2016-05-01 out of training
+**Canvas block:** 6, 7
+**Decision:** Holiday features are built by `0_DataPreparation/holiday_features.py` (explained in `holiday_features.ipynb`, checked by `checks/test_holiday_features.py`):
+- One 0/1 flag per holiday / special day on which the bakery is open (`hol_*`), one flag for the calendar day before each holiday / special day (`daybefore_*`), run-up flags 2 and 3 days before a holiday (`dtnh_2`, `dtnh_3`), `bridge_day` and `after_closed_day`. No grouped version.
+- Closed holidays (Neujahr, Karfreitag, Maifeiertag, 1st and 2nd Christmas Day, Reformationstag) get no same-day flag, because they have no sales rows; their effect is in the `daybefore_*` flags.
+- **Maifeiertag counts as closed**, because the bakery is closed on 1 May in the period we predict.
+- **2016-05-01** (Sunday; the only 1 May with sales, 5 rows) is removed from the training data as a one-off special case (`drop_special_training_days`). Training has 9,329 rows instead of 9,334. The raw data stays untouched.
+- If a day already has a `hol_*` flag, the `daybefore_*` flag of the next holiday is not created, because both would be 1 on exactly the same days every year (perfect collinearity). Removed: `daybefore_neujahr` (= `hol_silvester`), `daybefore_weihnachten_1` (= `hol_heiligabend`), `daybefore_ostermontag` (= `hol_ostersonntag`), `daybefore_pfingstmontag` (= `hol_pfingstsonntag`), and `daybefore_weihnachten_2` (25 Dec is closed).
+**Reason:** The holiday effects are large and come back every year (exploration `thore-holidays.ipynb`), so one flag per holiday is worth the small number of examples (about 5 per flag). Flags that are always 1 together cannot be separated by a linear regression.
+**Alternatives considered:** Grouped flags (any open holiday, any day before); "last open day before a closure" as one shared column (dropped: it is exactly the sum of existing flags); keeping 2016-05-01 without a flag.
+**Decided by:** Thore Pingpank
+
 ## 2026-11-30: Feature work split into 5 packages
 **Canvas block:** 7
 **Decision:** The features to be coded are split into five packages, each with one owner:

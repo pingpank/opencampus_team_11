@@ -88,6 +88,7 @@ See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23.
 - **Event calendar:** all event dates (holidays, school holidays, Kiel Week, home games, …) are kept in one file, `0_DataPreparation/events.csv` (`Datum`, `tag`, one row per day and event; tags in `EVENTS.md`), for training **and** test period. Only events with dates known in advance are added. Tags become model features (0/1 columns, "day before" flags, …) in the feature step, not in the file.
 - **Holidays:** one tag per statutory holiday in Schleswig-Holstein (`holiday_*`); Christmas Eve, New Year's Eve, Easter and Whit Sunday kept apart as `special_*`.
 - **School holidays:** SH dates from the KMK calendars (`school_*`), every day from first to last holiday day, weekends included.
+- **Holiday features (package 2, 2026-12-01):** one 0/1 flag per open holiday / special day (`hol_*`) and per day before a holiday (`daybefore_*`), plus run-up, bridge-day and after-closure flags; built by `0_DataPreparation/holiday_features.py`. Closed holidays only via their day-before flag. 1 May counts as closed; **2016-05-01 removed from training** (one-off, the only open 1 May). Flags that coincide every year (e.g. 31 Dec = Silvester = day before Neujahr) are kept only once. See [`DECISIONS.md`](DECISIONS.md) 2026-12-01.
 - **Feature packages:** 5 packages with one owner each ([`DECISIONS.md`](DECISIONS.md), 2026-11-30); each package records its own data decisions here (e.g. how the previous-year baseline is filled in the first year, how rain is defined).
 
 ### 8. Checks 🤖
