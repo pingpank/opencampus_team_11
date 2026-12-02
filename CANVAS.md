@@ -89,7 +89,8 @@ See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23. Summarised in the ana
 - **Group 6:** forecast only on days when seasonal bread is on sale (manager knows this in advance).
 - **Kiel Week:** missing after the join → 0 (file lists only Kiel Week days).
 - **Wettercode:** not used in training (669 missing, not at random). In data exploration only, "rain" = codes 60–69 (narrow, conservative); missing codes stay a separate group.
-- **Missing weather (3 sales days, 13 test days; `Bewoelkung` 10 days):** filled with the previous day's value (forward fill, past only).
+- **Weather source (2026-12-01):** model weather features only from DWD (`dwd_weather_filled.csv`); course weather columns not used in the model; course file is the fallback if Kaggle forbids external data ([`DECISIONS.md`](DECISIONS.md)).
+- **Missing weather:** ~~filled with the previous day's value~~ – replaced 2026-12-01: gaps come as several days in a row (up to 11 days; DWD sunshine 87 days), so they are filled with measurements from neighbouring DWD stations: Dörnick for sunshine, wind, gusts, humidity, pressure; Schönhagen −0.5 for cloud cover. Result `0_DataPreparation/dwd_weather_filled.csv` (no gaps 2013-07-01 – 2019-07-30; column `gefuellt` marks filled values). [`DECISIONS.md`](DECISIONS.md) 2026-12-01, `katharina-weather.ipynb`.
 - **31 December peaks (group 5):** kept; a "New Year's Eve" feature will be added.
 - **Event calendar:** all event dates (holidays, school holidays, Kiel Week, home games, …) are kept in one file, `0_DataPreparation/events.csv` (`Datum`, `tag`, one row per day and event; tags in `EVENTS.md`), for training **and** test period. Only events with dates known in advance are added. Tags become model features (0/1 columns, "day before" flags, …) in the feature step, not in the file.
 - **Holidays:** one tag per statutory holiday in Schleswig-Holstein (`holiday_*`); Christmas Eve, New Year's Eve, Easter and Whit Sunday kept apart as `special_*`.
@@ -101,7 +102,7 @@ See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23. Summarised in the ana
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->
 Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`](checks/)). Status: only the starter check (data loads) is implemented so far.
 1. **Raw data:** (`Datum`, `Warengruppe`) unique; `id` = YYMMDD·10 + group; `Umsatz` > 0 and never missing; `Warengruppe` only 1–6; dates 2013-07-01 – 2018-07-31.
-2. **Join:** still 9,334 rows after the joins; `KielerWoche` only 0/1 with exactly 45 days = 1; no missing weather values after forward fill.
+2. **Join:** still 9,334 rows after the joins; `KielerWoche` only 0/1 with exactly 45 days = 1; no missing weather values after filling (from neighbouring stations, 2026-12-01).
 3. **Time & leakage:** training strictly before validation; no date ≥ 2018-08-01 in training; lag features from the past only (e.g. lag-1 = previous day's turnover).
 4. **Content & baseline:** group 6 only in Oct–Jan; weekdays ordered Mon–Sun; MAPE of the last-week rule is computed and plausible (> 0 %).
 
