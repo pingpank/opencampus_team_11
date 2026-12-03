@@ -75,7 +75,7 @@ Details: [`docs/data-fact-sheet.md`](docs/data-fact-sheet.md). Source: meteolyti
 | 2 | Public holidays | Holiday flag(s) of t+1; bridge days; day before a holiday (and New Year's Eve, see 2026-11-23) | ✅ fixed calendar, `holiday_*`/`special_*` in `events.csv`. |
 | 3 | Medium-term events (several days) | School holidays, Kiel Week, Christmas market (e.g. flag, day number within the event) | ✅ school holidays (KMK, years ahead) and Kiel Week. ⚠️ Christmas market: use only the planned dates, not yet in `events.csv`. |
 | 4 | Short-term events | Football (Holstein Kiel, World Cup / Euro), handball (THW), Bootshafensommer, cruise ship calls | ✅ home games, Bootshafensommer, planned cruise calls. ⚠️ World Cup / Euro knockout games: only usable once the pairing is fixed (usually ≥ 1 day ahead – fine for t+1). ⚠️ Never use results, attendance or actual (instead of scheduled) ship calls. |
-| 5 | Weather | Temperature, cloud cover, wind (course file); rain, sunshine, max. temperature (DWD) | ⚠️ Measured weather of t+1 stands in for a forecast (decided 2026-11-17): results in real use will be somewhat worse. ⚠️ Gaps filled from the past only; any fitted fill (e.g. monthly mean) from training data only. |
+| 5 | Weather | **Decided 2026-12-03:** `rainy_day` (DWD rain ≥ 2 mm), `temp_mean` (°C), `cloud_cover` (eighths), all from DWD, in `0_DataPreparation/weather_features.csv` | ⚠️ Measured weather of the forecast day stands in for a forecast (the course provides it for the test year): results in real use will be somewhat worse. ✅ Gaps filled from neighbouring stations on the same day (no fitting). ⚠️ Any scaling fitted on training data only. |
 
 For all packages: any effect learned from the data (e.g. mean turnover per event, target encoding, scaling) is fitted on training data only.
 Leakage boundary and test-year use in the analysis plan: [`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md).
@@ -117,7 +117,7 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->
-- **Hypothesis 1 (warm & dry → croissants): partly supported** (draft, 2026-11-24, [`katharina-warm.ipynb`](1_DatasetCharacteristics/katharina-warm.ipynb)). Raw link with temperature is strong (Spearman 0.65; ~110 € below 5 °C vs. 261 € at ≥ 25 °C), but mostly season: within the same month and weekday it shrinks to rho 0.13 (days > 4 °C warmer than the month's average: ~+6.6 % vs. a typical comparable day). "Dry" not supported: at equal temperature rainy days are not lower (from 15 °C even higher); season-adjusted difference only 1.3 %-points, reversed in summer. Limits: observed weather, one daily rain code, 6 summers, exploration used all 2013–2018 data.
+
 
 ### 11. Recommendation 👤
 <!-- What the decision-maker should do, under which conditions. Signed off by the team. -->

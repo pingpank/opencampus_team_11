@@ -2,6 +2,82 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-03: Previous-year features (package 1): single day and smoothed, event days left out, one cut-off-safe column each
+**Canvas block:** 6, 7
+**Decision:** Two previous-year features are built in `0_DataPreparation/katharina-previous-year.ipynb`, Part 3. They are saved as `0_DataPreparation/previous_year_features.csv`, one row per training row from 2014-06-30 and per Kaggle test id. Which one goes into the model is decided in the model step.
+
+| Column | Rule |
+|---|---|
+| `prev_year` | Turnover of the same group on the same weekday 52 weeks (364 days) earlier. If that day was not a normal day: the mean of the normal days one week before and after, widening to ±2 weeks and so on, up to ±4 weeks. |
+| `prev_year_smooth` | Always the mean of the normal days among the same weekday 50–54 weeks earlier (±2 weeks, up to 5 values). |
+
+- A day is **not normal** if it is a public holiday (`holiday_*`), a special day (`special_*`) or a Kiel Week day (`kiwo`), or if the group has no turnover that day. Football and handball matches are **not** excluded.
+- **One column for both runs, always safe:** a row may only use turnover from before its own forecast year.
+  - Rows up to 2018-07-31: turnover up to 2017-07-31.
+  - Kaggle test rows: turnover up to 2018-07-31.
+  - This replaces the earlier two-column version (`prev_year_kaggle` / `prev_year_valid`).
+  - Cost: in the final Kaggle model, the last validation day 2018-07-31 uses the week before instead of 2017-08-01, and the smoothed value loses its "after" weeks for the last ~2 weeks of the validation year.
+
+**Reason:**
+- **Events left out:** event days push monthly means up by as much as 25 % (cakes in December). Kiel Week raises June rolls by 12 % and croissants by 14 %. Event effects belong to the event flags of packages 2 and 3; leaving them in would count them twice. Moving holidays and closed days also make a single day 52 weeks back misleading.
+- **Smoothed version:** a single day carries a lot of chance. Used directly as a forecast for the validation year, the smoothed value has a clearly lower MAPE for groups 1–5 than the single day: bread 25.0 → 19.7 %, confectionery 30.0 → 24.2 %. For seasonal bread it is worse (48.4 → 58.4 %), because its season starts on different days each year.
+- **One column:** it can be used in both runs without mixing up columns, and it differs from the exact version in only a few rows.
+
+**Alternatives considered:**
+- Keep all days.
+- Use the median instead of the mean.
+- Also exclude matches.
+- Two columns per cut-off.
+- Smoothing windows of ±1 or ±4 weeks.
+
+**Decided by:** Katharina Helzel: exclude events and which tags count; use the mean of the weeks before and after; one always-safe column; add a smoothed version over ±2 weeks. The agent chose the widening up to ±4 weeks for the single-day value.
+
+## 2026-12-03: Calendar features (package 1); first year left out for now
+**Canvas block:** 6, 7
+**Decision:** Calendar features are saved as `0_DataPreparation/calendar_features.csv` (built in `0_DataPreparation/katharina-previous-year.ipynb`, Part 1), one row per day:
+
+| Feature | Encoding |
+|---|---|
+| `wd_Mon` … `wd_Sun` | one-hot, 7 columns of 0/1 |
+| `month_01` … `month_12` | one-hot, 12 columns of 0/1 |
+| `doy_sin`, `doy_cos` | day of year as a point on a circle (sin/cos of 2π · day / 365.25) |
+| `trend` | years since 2013-07-01 |
+
+- All one-hot columns are kept. A linear regression drops one column per block in the model step.
+- **First year left out (provisional):** the file starts on 2014-06-30. It is the first day whose day 52 weeks earlier has sales data. This drops 356 training days (2013-07-01 – 2014-06-29). Alternatives are listed in `issues/004-first-year-without-previous-year.md`.
+
+**Reason:** The previous-year feature has no value in the first year. Leaving that year out is the simplest choice until the options can be compared on the validation year.
+
+**Alternatives considered:** fill with a typical value; empty value plus flag; two models (see issue 004).
+
+**Decided by:** Katharina Helzel (leave out first year, add calendar features). The agent chose the encodings (one-hot, sin/cos, trend), which the user can change.
+
+## 2026-12-03: Weather features (package 5): rainy_day (≥ 2 mm), mean temperature, cloud cover
+**Canvas block:** 6, 7
+**Decision:** The model gets three weather features, saved as `0_DataPreparation/weather_features.csv`. The file has one row per day, 2013-07-01 – 2019-07-30. It is built in `0_DataPreparation/katharina-weather.ipynb`, Part 3, from `dwd_weather_filled.csv`.
+
+| Feature | Encoding |
+|---|---|
+| `rainy_day` | 1 if DWD rain `Niederschlag_mm` ≥ 2 mm, else 0 (28 % of training days, 22 % of test days) |
+| `temp_mean` | DWD mean temperature `Temperatur_dwd`, °C, unchanged |
+| `cloud_cover` | DWD cloud cover `Bewoelkung_dwd`, eighths 0–8, unchanged |
+
+- **Not used:** sunshine, humidity, wind, gusts, air pressure.
+- **No scaling in this file.** Any scaling is fitted on training data only, in the model step.
+
+**Reason:** In the training years (2013-07 – 2017-07), weather changes turnover by only a few percent beyond month and weekday (Part 2).
+- **Cut-off for `rainy_day`:** of the cut-offs compared (0.1, 1, 2, 5 mm), ≥ 2 mm showed a clear drop in the most groups. Rainy days sell less than comparable days: bread −2.8 %, croissants −2.4 %, cakes −5.0 %; mean of groups 1–5 −2.0 %.
+- **Temperature:** it has the strongest raw link (rho 0.65 croissants, 0.59 rolls). Mean, max and min behave almost identically, so only the mean is used.
+- **Cloud cover:** clear days sell slightly more rolls and croissants within the same month (adjusted rho −0.08).
+
+**Alternatives considered:**
+- Rain amount in mm.
+- Cut-offs 0.1, 1 or 5 mm.
+- Maximum temperature.
+- Sunshine instead of cloud cover.
+
+**Decided by:** Katharina Helzel (cut-off and feature list); the agent chose the mean temperature over max/min, which the user can change.
+
 ## 2026-12-01: Weather features come only from DWD; course weather not used in the model
 **Canvas block:** 5, 7
 **Decision:** All weather features are taken from the filled DWD data (`0_DataPreparation/dwd_weather_filled.csv`). The weather columns of the course file `wetter.csv` (`Temperatur`, `Bewoelkung`, `Windgeschwindigkeit`, `Wettercode`) are not used in the model. **Fallback:** if the Kaggle rules do not allow external data, the course file is used instead.
