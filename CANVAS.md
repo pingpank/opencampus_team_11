@@ -75,7 +75,7 @@ Details: [`docs/data-fact-sheet.md`](docs/data-fact-sheet.md). Source: meteolyti
 | 2 | Public holidays | Holiday flag(s) of t+1; bridge days; day before a holiday (and New Year's Eve, see 2026-11-23) | ✅ fixed calendar, `holiday_*`/`special_*` in `events.csv`. |
 | 3 | Medium-term events (several days) | School holidays, Kiel Week, Christmas market (e.g. flag, day number within the event) | ✅ school holidays (KMK, years ahead) and Kiel Week. ⚠️ Christmas market: use only the planned dates, not yet in `events.csv`. |
 | 4 | Short-term events | Football (Holstein Kiel, World Cup / Euro), handball (THW), Bootshafensommer, cruise ship calls | ✅ home games, Bootshafensommer, planned cruise calls. ⚠️ World Cup / Euro knockout games: only usable once the pairing is fixed (usually ≥ 1 day ahead – fine for t+1). ⚠️ Never use results, attendance or actual (instead of scheduled) ship calls. |
-| 5 | Weather | Temperature, cloud cover, wind (course file); rain, sunshine, max. temperature (DWD) | ⚠️ Measured weather of t+1 stands in for a forecast (decided 2026-11-17): results in real use will be somewhat worse. ⚠️ Gaps filled from the past only; any fitted fill (e.g. monthly mean) from training data only. |
+| 5 | Weather | **Decided 2026-12-03:** `rainy_day` (DWD rain ≥ 2 mm), `temp_mean` (°C), `cloud_cover` (eighths), all from DWD, in `0_DataPreparation/weather_features.csv` | ⚠️ Measured weather of the forecast day stands in for a forecast (the course provides it for the test year): results in real use will be somewhat worse. ✅ Gaps filled from neighbouring stations on the same day (no fitting). ⚠️ Any scaling fitted on training data only. |
 
 For all packages: any effect learned from the data (e.g. mean turnover per event, target encoding, scaling) is fitted on training data only.
 Leakage boundary and test-year use in the analysis plan: [`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md).
@@ -89,7 +89,8 @@ See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23. Summarised in the ana
 - **Group 6:** forecast only on days when seasonal bread is on sale (manager knows this in advance).
 - **Kiel Week:** missing after the join → 0 (file lists only Kiel Week days).
 - **Wettercode:** not used in training (669 missing, not at random). In data exploration only, "rain" = codes 60–69 (narrow, conservative); missing codes stay a separate group.
-- **Missing weather (3 sales days, 13 test days; `Bewoelkung` 10 days):** filled with the previous day's value (forward fill, past only).
+- **Weather source (2026-12-01):** model weather features only from DWD (`dwd_weather_filled.csv`); course weather columns not used in the model; course file is the fallback if Kaggle forbids external data ([`DECISIONS.md`](DECISIONS.md)).
+- **Missing weather:** ~~filled with the previous day's value~~ – replaced 2026-12-01: gaps come as several days in a row (up to 11 days; DWD sunshine 87 days), so they are filled with measurements from neighbouring DWD stations: Dörnick for sunshine, wind, gusts, humidity, pressure; Schönhagen −0.5 for cloud cover. Result `0_DataPreparation/dwd_weather_filled.csv` (no gaps 2013-07-01 – 2019-07-30; column `gefuellt` marks filled values). [`DECISIONS.md`](DECISIONS.md) 2026-12-01, `katharina-weather.ipynb`.
 - **31 December peaks (group 5):** kept; a "New Year's Eve" feature will be added.
 - **Event calendar:** all event dates (holidays, school holidays, Kiel Week, home games, …) are kept in one file, `0_DataPreparation/events.csv` (`Datum`, `tag`, one row per day and event; tags in `EVENTS.md`), for training **and** test period. Only events with dates known in advance are added. Tags become model features (0/1 columns, "day before" flags, …) in the feature step, not in the file.
 - **Holidays:** one tag per statutory holiday in Schleswig-Holstein (`holiday_*`); Christmas Eve, New Year's Eve, Easter and Whit Sunday kept apart as `special_*`.
@@ -102,7 +103,7 @@ See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23. Summarised in the ana
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->
 Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`](checks/)). Status: only the starter check (data loads) is implemented so far.
 1. **Raw data:** (`Datum`, `Warengruppe`) unique; `id` = YYMMDD·10 + group; `Umsatz` > 0 and never missing; `Warengruppe` only 1–6; dates 2013-07-01 – 2018-07-31.
-2. **Join:** still 9,334 rows after the joins; `KielerWoche` only 0/1 with exactly 45 days = 1; no missing weather values after forward fill.
+2. **Join:** still 9,334 rows after the joins; `KielerWoche` only 0/1 with exactly 45 days = 1; no missing weather values after filling (from neighbouring stations, 2026-12-01).
 3. **Time & leakage:** training strictly before validation; no date ≥ 2018-08-01 in training; lag features from the past only (e.g. lag-1 = previous day's turnover).
 4. **Content & baseline:** group 6 only in Oct–Jan; weekdays ordered Mon–Sun; MAPE of the last-week rule is computed and plausible (> 0 %).
 
@@ -117,7 +118,7 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->
-- **Hypothesis 1 (warm & dry → croissants): partly supported** (draft, 2026-11-24, [`katharina-warm.ipynb`](1_DatasetCharacteristics/katharina-warm.ipynb)). Raw link with temperature is strong (Spearman 0.65; ~110 € below 5 °C vs. 261 € at ≥ 25 °C), but mostly season: within the same month and weekday it shrinks to rho 0.13 (days > 4 °C warmer than the month's average: ~+6.6 % vs. a typical comparable day). "Dry" not supported: at equal temperature rainy days are not lower (from 15 °C even higher); season-adjusted difference only 1.3 %-points, reversed in summer. Limits: observed weather, one daily rain code, 6 summers, exploration used all 2013–2018 data.
+
 
 - **Short-term events (package 4): no trustworthy effect found** (draft, updated 2026-12-07, [`Lennard-short_term_events.ipynb`](0_DataPreparation/Lennard-short_term_events.ipynb), training split only). Cruise ship calls: no effect on 187 call days (all groups within ±2 %), and more ships do not mean more turnover. Bootshafensommer days look +21–43 % higher for bread, rolls and croissants, but Thursdays/Sundays of the same weeks are almost as high (placebo check): it is the summer holiday season, not the festival. Football tournament days look lower (rolls −12.7 %), but the same window in years without a tournament is lower too (−10.4 %). Home games of Holstein Kiel / THW: no clear effect (72 / 88 days). Handball results not trustworthy (comparison reaches into Christmas). Limits: few events, weather not controlled, branch location unknown.
 
