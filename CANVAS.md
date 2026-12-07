@@ -89,7 +89,7 @@ See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23. Summarised in the ana
 - **Group 6:** forecast only on days when seasonal bread is on sale (manager knows this in advance).
 - **Kiel Week:** missing after the join → 0 (file lists only Kiel Week days).
 - **Wettercode:** not used in training (669 missing, not at random). In data exploration only, "rain" = codes 60–69 (narrow, conservative); missing codes stay a separate group.
-- **Weather source (2026-12-01):** model weather features only from DWD (`dwd_weather_filled.csv`); course weather columns not used in the model; course file is the fallback if Kaggle forbids external data ([`DECISIONS.md`](DECISIONS.md)).
+- **Weather source (2026-12-01):** model weather features only from DWD (`dwd_weather_filled.csv`); course weather columns not used in the model; Kaggle allows external data (team, 2026-12-07) ([`DECISIONS.md`](DECISIONS.md)).
 - **Missing weather:** ~~filled with the previous day's value~~ – replaced 2026-12-01: gaps come as several days in a row (up to 11 days; DWD sunshine 87 days), so they are filled with measurements from neighbouring DWD stations: Dörnick for sunshine, wind, gusts, humidity, pressure; Schönhagen −0.5 for cloud cover. Result `0_DataPreparation/dwd_weather_filled.csv` (no gaps 2013-07-01 – 2019-07-30; column `gefuellt` marks filled values). [`DECISIONS.md`](DECISIONS.md) 2026-12-01, `katharina-weather.ipynb`.
 - **31 December peaks (group 5):** kept; a "New Year's Eve" feature will be added.
 - **Event calendar:** all event dates (holidays, school holidays, Kiel Week, home games, …) are kept in one file, `0_DataPreparation/events.csv` (`Datum`, `tag`, one row per day and event; tags in `EVENTS.md`), for training **and** test period. Only events with dates known in advance are added. Tags become model features (0/1 columns, "day before" flags, …) in the feature step, not in the file.
@@ -107,7 +107,7 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 3. **Time & leakage:** training strictly before validation; no date ≥ 2018-08-01 in training; lag features from the past only (e.g. lag-1 = previous day's turnover).
 4. **Content & baseline:** group 6 only in Oct–Jan; weekdays ordered Mon–Sun; MAPE of the last-week rule is computed and plausible (> 0 %).
 
-**Checkpoints of the analysis plan** (team, 2026-11-30; table in [`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md)): confirmed for 1 Load (all), 2 Merge (rows/key, Kiel Week = 45 days, event tags documented), 4 Split (nothing from 2018-08-01) and 5 Predictions (all). Open: 3 Features, 6 Metrics, the remaining split checks, the weather check at 2 Merge.
+**Checkpoints of the analysis plan** (team, 2026-11-30; table in [`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md)): confirmed for 1 Load (all), 2 Merge (rows/key, Kiel Week = 45 days, event tags documented), 4 Split (nothing from 2018-08-01) and 5 Predictions (all). 3 Features confirmed 2026-12-07 (leakage test, cut-off check, missing values). 4 Split: time order confirmed 2026-12-07. Split-size check dropped. 6 Metrics: same rows, MAPE per group and overall, validation year only, reproducible baseline confirmed 2026-12-07. Weather check at 2 Merge: gaps filled by Katharina (2026-12-01). All checkpoints settled.
 
 ---
 
@@ -133,10 +133,8 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 - **Staffing:** could the same forecast support staff planning? Parked; later use. *Resolves: team.*
 - **Current practice:** how does the branch decide baking quantities today without a model? Unknown; the naive rule "same weekday last week" serves as stand-in reference (block 4). *Resolves: team, if instructors can tell.*
 - **Rain / dry for hypotheses 1 and 3:** DWD rain amount (`Niederschlag_mm`) is now available and has no gaps in training or test. The Wettercode-based flag used for hypothesis 1 (DECISIONS 2026-11-24, missing code = dry; no clear effect on croissants) counts 23 % of missing-code days as dry although DWD measured rain. Define "rainy day" from DWD (threshold, e.g. > 0 mm or ≥ 1 mm?) and redo the rain explorations? *Resolves: team.*
-- **Sunshine in the test period:** DWD sunshine is missing for 88 test days (May–Jul 2019). Drop sunshine as a feature, or fill from a nearby station? *Resolves: team, before the first model with weather.*
-- **Checkpoints 3 (features) and 6 (metrics):** not yet confirmed; options and agent recommendation in the analysis plan ([`issues/001-analysis-plan-daily-forecast.md`](issues/001-analysis-plan-daily-forecast.md)). *Resolves: team.*
 - **Data split:** decided 2026-11-30 with the Kaggle goal: train 2013-07-01 – 2017-07-31, validate 2017-08-01 – 2018-07-31 (one year ahead).
-- **Kaggle rules:** metric details, submission format, external data allowed?, deadline – not read yet (needs Kaggle login); to be recorded in `AGENTS.md` (Data). *Resolves: Katharina / team.*
+- **Kaggle rules:** external data is allowed (team, 2026-12-07). Still to look up: submissions per day and selection of the final submission, deadline, whether MAPE is computed over all rows. *Resolves: team.*
 
 ## Decision log
 See `DECISIONS.md`.

@@ -2,6 +2,38 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-07: External data is allowed on Kaggle
+**Canvas block:** 5
+**Decision:** DWD weather and the event calendar stay in as model inputs. This settles the open point of the weather decision of 2026-12-01.
+**Reason:** The team confirmed that the competition allows external data.
+**Alternatives considered:** Course weather file as fallback (no longer needed).
+**Decided by:** Team 11
+
+## 2026-12-07: Checkpoint 6 (metrics): same rows, MAPE per group and overall, validation year only, reproducible baseline
+**Canvas block:** 8
+**Decision:** The model and both baselines must be scored on exactly the same rows. MAPE is reported for each of the six product groups and overall. Every reported MAPE is computed on the validation year only (2017-08-01 – 2018-07-31); the training MAPE may be used to spot overfitting, but is not reported as a result. Each run must give the recorded MAPE of both baselines (recorded in `experiments/LOG.md` once the baselines exist); after a deliberate change the new value is recorded.
+**Reason:** If one of them skips difficult days, its MAPE looks better and the comparison is not fair. An overall value alone can hide a weak group, and the model must beat both baselines in every group (2026-11-17). The training MAPE looks too good if the model overfits. If the baseline MAPE changes unexpectedly, the data, the split or the formula has changed, and earlier comparisons are no longer valid.
+**Alternatives considered:** No check.
+**Decided by:** Team 11
+
+## 2026-12-07: Checkpoint 4 (split): time-order check kept, split-size check dropped
+**Canvas block:** 8
+**Decision:** The latest training date must be before the earliest validation date (training up to 2017-07-31, validation from 2017-08-01).
+**Reason:** If validation days slip into training (e.g. through a random split), the model has already seen the answers and its MAPE looks too good. The leakage test checks features, not which rows are used for training.
+**Alternatives considered:** Also checking the split sizes: dropped, because the training size is not final (issue 004) and the row count is already checked after the joins.
+**Decided by:** Team 11
+
+## 2026-12-07: Checkpoint 3 (features): leakage test, cut-off check and missing-values check kept
+**Canvas block:** 8
+**Decision:** Three feature checks are kept (analysis plan, `issues/001-analysis-plan-daily-forecast.md`):
+- **Leakage test:** replacing all turnover after the cut-off with nonsense values must not change any feature of the forecast year.
+- **Cut-off check:** the previous-year features may only use turnover up to 2017-07-31 (rows up to 2018-07-31) or up to 2018-07-31 (Kaggle test rows).
+- **Missing-values check:** no feature may have an empty value, except where documented (so far: `prev_year_smooth` in one training row of group 6).
+
+**Reason:** The cut-off check is kept because Katharina was not sure whether the previous-year feature is implemented correctly. Empty values can crash the model or silently drop rows, and Kaggle needs a forecast for every row.
+**Alternatives considered:** Leakage test only (the cut-off check looks for the same mistake, but also shows which date caused it).  Spot checks of previous-year values against the raw sales: dropped, because a one-off recalculation on 2026-12-07 matched all 9,339 rows.
+**Decided by:** Team 11
+
 ## 2026-12-07: Seven more short-term events added (package 4)
 **Canvas block:** 5, 7
 **Decision:** New tags / features `kieler_umschlag`, `mothers_day`, `valentines_day`, `election_sunday`, `dst_start`, `dst_end`, `black_friday` (2013–2019; dates and sources in `0_DataPreparation/EVENTS.md`, checked by `checks/test_short_term_events.py`). Kieler Umschlag 2016 and 2017 are derived from its fixed rule (Thu–Sun up to the 1st Sunday of March), the other years are confirmed. Shopping Sundays and the CSD parade are **not** added: no complete date list for 2013–2019.

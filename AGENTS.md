@@ -15,6 +15,7 @@ Team 11: Thore Pingpank, Anne Eilrich, Lennard Goronzy, Katharina Helzel.
 - **Competition rules** (course competition on Kaggle, closes 2026-01-08):
   - **Product groups** (`Warengruppe`): 1 Bread (Brot), 2 Rolls (Brötchen), 3 Croissants, 4 Confectionery (Konditorei), 5 Cakes (Kuchen), 6 Seasonal bread (Saisonbrot).
   - **Training data:** 2013-07-01 – 2018-07-31. **Test period:** 2018-08-01 – 2019-07-30 (held back by the course, no turnover known; never use it for training or tuning).
+  - **External data** (e.g. DWD weather, events) is allowed (confirmed by the team, 2026-12-07).
   - **Metric:** MAPE (mean absolute percentage error, lower is better) = 100 % / n · Σ |(yᵢ − ŷᵢ) / yᵢ|.
   - **Submission format:** one prediction per `id` of the test file, see `sample_submission.csv` (repository root, 1,830 rows). CSV with header `id,Umsatz`; `id` = date as YYMMDD followed by the product group (e.g. `1808011` = 2018-08-01, group 1). The test ids skip closed days, and group 6 appears only 2018-11-01 – 2018-12-28. Name our files `submission*.csv`; `checks/test_submission.py` checks them against the sample (`uv run pytest checks`).
 - Event calendar: `0_DataPreparation/events.csv` (columns `Datum`, `tag`; one row per event day), tags documented in `0_DataPreparation/EVENTS.md`. Started from the Kiel Week file (tag `kiwo`).

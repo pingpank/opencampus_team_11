@@ -1,7 +1,7 @@
 # Analysis plan: Kaggle forecast of daily turnover per product group, one year ahead
 
 **Labels:** analysis-plan
-**Status:** open. Checkpoints 1, 2, 4 and 5 were confirmed on 2026-11-30. Checkpoints 3 and 6 and the Kaggle rules are still open.
+**Status:** open. Checkpoints 1, 2 and 5 were confirmed on 2026-11-30, checkpoints 3, 4 and 6 on 2026-12-07. Still open: some Kaggle rules.
 **Written:** 2026-11-30, from the canvas and the decision log. Switched to the Kaggle goal on the same day (decision log, 2026-11-30).
 
 ## Decision and questions
@@ -19,13 +19,13 @@ The team's goal is the course's Kaggle competition. We forecast the daily turnov
 - The course weather file and the Kiel Week file, both of which also cover the test year.
 - DWD daily weather from station Kiel-Holtenau.
 - The team's event calendar: holidays, special days, school holidays, home games, and further events added per feature package.
-- Whether Kaggle allows external data (DWD, events) is not checked yet; see Open questions.
+- External data (DWD, events) is allowed on Kaggle (team, 2026-12-07).
 
 **Joins and data decisions** (decision log, entries from 2026-11-23 onwards)
 - The sales file is the base; everything else is left-joined on the date.
 - No days and no zeros are added. Closed days and missing group-4 days stay absent.
 - A missing Kiel Week value after the join means 0.
-- Missing weather is filled with the previous day's value.
+- Missing weather is filled from neighbouring DWD stations (decision log 2026-12-01).
 - `Wettercode` is not used as a model input.
 - The New Year's Eve peaks are kept and get their own feature.
 
@@ -75,18 +75,20 @@ Confirmed by the team on 2026-11-30, unless another date is given. Each check is
 | 2 Merge | Still 9,334 rows and date + group still unique after every join | Left-join rule |
 | 2 Merge | Kiel Week flag only 0/1, exactly 45 Kiel Week days in the sales period | Course Kiel Week file |
 | 2 Merge | Every event tag in the event calendar is documented in the tag table | Event documentation |
+| 2 Merge | No missing weather after filling the gaps (agreed 2026-11-23; gaps filled by Katharina, decision log 2026-12-01) | Every date in the sales and Kaggle test files |
 | 3 Features | Leakage test (confirmed 2026-12-07): replacing all turnover after the cut-off with nonsense values changes no feature of the forecast year | Features computed from the unchanged sales data |
+| 3 Features | Cut-off check (confirmed 2026-12-07): the previous-year features use turnover only up to 2017-07-31 for rows up to 2018-07-31, and only up to 2018-07-31 for Kaggle test rows | Dates of the source days in the raw sales file |
+| 3 Features | Missing values (confirmed 2026-12-07): no feature has an empty value, except where documented | Documented exceptions (so far: `prev_year_smooth`, one training row of group 6) |
 | 4 Split | No date from 2018-08-01 onwards in training or validation | Course test period |
+| 4 Split | Time order (confirmed 2026-12-07): the latest training date is before the earliest validation date | Split dates in this plan (2017-07-31 / 2017-08-01) |
 | 5 Predictions | Exactly one forecast per ID of the Kaggle test file | Kaggle test file |
 | 5 Predictions | No missing forecasts | Kaggle test file |
 | 5 Predictions | All forecasts > 0 and not far above the highest turnover seen for that group | Domain bounds |
 | 5 Predictions | Product group 6 forecast only in its season | Data decision on group 6 |
-
-**Not confirmed yet** (see Open questions):
-- **Checkpoint 2:** "no missing weather after forward fill". It depends on the sunshine question. The course README requires a value for every test ID, including the 13 test-year days without a weather row.
-- **Checkpoint 3 (features):** all checks except the leakage test (confirmed 2026-12-07).
-- **Checkpoint 4:** the remaining split checks.
-- **Checkpoint 6 (metrics):** all checks.
+| 6 Metrics | Same rows (confirmed 2026-12-07): the model and both baselines are scored on exactly the same rows | Date + group keys of the validation year in the raw sales file |
+| 6 Metrics | Seven values (confirmed 2026-12-07): MAPE is reported for each of the six product groups and overall, for the model and both baselines | Success criterion (decision log 2026-11-17) |
+| 6 Metrics | Validation year only (confirmed 2026-12-07): every reported MAPE is computed on 2017-08-01 – 2018-07-31 | Split dates in this plan |
+| 6 Metrics | Reproducible baseline (confirmed 2026-12-07): each run gives the recorded MAPE of both baselines; a deliberate change means recording the new value | Recorded value in `experiments/LOG.md` |
 
 ## Out of scope
 - The next-day forecast for the branch manager. It is the realistic task, but not what Kaggle scores.
@@ -99,8 +101,4 @@ Confirmed by the team on 2026-11-30, unless another date is given. Each check is
 ## Open questions
 | Question | Resolves |
 |---|---|
-| **Kaggle rules:** how the score is computed (MAPE over all rows or per group?), the submission format and sample file, which product groups and days are in the test file, submissions per day and selection of the final submission, whether external data (DWD, events) is allowed, the deadline. The agent cannot log in to Kaggle. The course handbook asks us to record these rules in the *Data* section of `AGENTS.md`. | Katharina / team (copy the text from Kaggle) |
-| **Checkpoint 3 (features):** which further checks to keep (the leakage test is confirmed). The options are lag spot checks against the raw turnover; a previous-year feature that only uses turnover up to the cut-off; missing values only where documented. The agent recommends all of them. | Team |
-| **Checkpoint 4 (split):** "latest training date before earliest validation date" and "sizes as defined" (4 training years, 1 validation year) | Team |
-| **Checkpoint 6 (metrics):** the baseline MAPE reproduces the recorded value; model and baselines are scored on the same rows; MAPE per group and overall; MAPE reported on the validation year only | Team |
-| **Sunshine in the test year:** missing for 88 test days. Drop it as a feature, or fill it from elsewhere. This also decides the weather check at checkpoint 2. | Team, before the first model with weather |
+| **Kaggle rules:** submissions per day and selection of the final submission; the deadline (`AGENTS.md` says 2026-01-08, which is in the past); whether MAPE is computed over all rows. The other rules are in `AGENTS.md`. | Team (look up on Kaggle) |
