@@ -2,6 +2,14 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-07: Lag-free average baseline added; first Kaggle file uses it
+**Canvas block:** 4
+**Decision:** Besides the two baselines of the analysis plan (previous-year rule, linear regression), card 1 computes a third, lag-free forecast: the average training turnover per product group, weekday and month. `2_BaselineModel/submission_baseline.csv` is made from it.
+**Reason:** The test year has no sales, so the submission cannot use recent sales. The simplest forecast that respects this is a plain average by group, weekday and month.
+**Alternatives considered:** The submission from the per-group linear regression.
+**Open:** which linear regression (per group or pooled) counts as the regression baseline (experiments/LOG.md, card 1).
+**Decided by:** Katharina Helzel
+
 ## 2026-12-07: Experiment cards approved (issues 006–018)
 **Canvas block:** 9
 **Decision:** The 13 experiment cards from `experiments/CARDS-DRAFT.md` are published as `issues/006-…` to `issues/018-…` and listed in canvas block 9.

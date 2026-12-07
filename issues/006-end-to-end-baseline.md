@@ -1,7 +1,7 @@
 # Card 1: End-to-end baseline
 
 **Labels:** experiment, ready-for-agent
-**Status:** open
+**Status:** done 2026-12-07. Result: `experiments/LOG.md` (2026-12-07, card 1). Added at the user's request: a lag-free average baseline (group × weekday × month), used for `submission_baseline.csv`. Still open: which regression (per group or pooled) is the starting model for card 2.
 
 ## Hypothesis
 A narrow but complete pipeline gives every later card a working base and a fixed reference MAPE: raw data → joins → all checkpoints green → baselines → validation MAPE → `submission.csv`. The linear regression should beat the previous-year rule, because it averages over several years instead of copying one day.

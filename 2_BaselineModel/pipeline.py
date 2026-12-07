@@ -1,0 +1,223 @@
+"""Shared pipeline for all experiment cards (card 1: issues/006-end-to-end-baseline.md).
+
+Every model notebook uses these functions, so that each card changes only one thing:
+
+    load -> join all features -> split -> forecast -> MAPE per group and overall -> submission
+
+    import sys; sys.path.append("../2_BaselineModel"); sys.path.append("../0_DataPreparation")
+    import pipeline as pl
+    table = pl.build_table()                 # 9,334 sales rows with all features joined
+    train, valid = pl.split(table)           # train 2014-06-30 .. 2017-07-31, validate 2017-08-01 .. 2018-07-31
+    preds = pl.validation_predictions()      # baselines on the validation year
+    pl.mape_table(preds)                     # MAPE per group and overall
+
+Rules this file follows (DECISIONS.md / analysis plan):
+- sales file is the base, all features are left-joined (row count stays the same);
+- excluded days (excluded_days.csv) are removed from TRAINING only;
+- rows start at 2014-06-30, the first day with calendar and previous-year features (issue 004, option A);
+- turnover is used only up to the cut-off (2017-07-31 in validation, 2018-07-31 for Kaggle).
+
+Checked by checks/test_pipeline.py.
+"""
+
+import sys
+from pathlib import Path
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+ROOT = Path(__file__).resolve().parent.parent
+PREP = ROOT / "0_DataPreparation"
+sys.path.append(str(PREP))
+from excluded_days import drop_excluded_days  # noqa: E402
+from short_term_events import add_short_term_features  # noqa: E402
+from short_term_events import feature_columns as short_term_columns  # noqa: E402
+from thore_holiday_features import add_holiday_features  # noqa: E402
+from thore_holiday_features import feature_columns as holiday_columns  # noqa: E402
+
+BASE_URL = "https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/main/data/bakery/"
+SAMPLE = ROOT / "sample_submission.csv"
+SUBMISSION = Path(__file__).resolve().parent / "submission_baseline.csv"
+
+KEY = ["Datum", "Warengruppe"]
+GROUPS = [1, 2, 3, 4, 5, 6]
+GROUP_NAMES = {1: "Bread", 2: "Rolls", 3: "Croissants", 4: "Confectionery", 5: "Cakes", 6: "Seasonal bread"}
+
+TRAIN_START = pd.Timestamp("2014-06-30")    # first day with calendar + previous-year features
+CUTOFF_VALID = pd.Timestamp("2017-07-31")   # last training day in validation
+VALID_START, VALID_END = pd.Timestamp("2017-08-01"), pd.Timestamp("2018-07-31")
+CUTOFF_KAGGLE = pd.Timestamp("2018-07-31")  # last day with known turnover
+
+WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+CALENDAR_COLS = [f"wd_{d}" for d in WEEKDAYS] + [f"month_{m:02d}" for m in range(1, 13)] + ["doy_sin", "doy_cos", "trend"]
+PREV_YEAR_COLS = ["prev_year", "prev_year_smooth"]
+WEATHER_COLS = ["rainy_day", "temp_mean", "cloud_cover"]
+FEATURE_COLS = CALENDAR_COLS + PREV_YEAR_COLS + WEATHER_COLS + ["kiwo"] + holiday_columns() + short_term_columns()
+
+# Card 1 regression inputs: weekday, month, trend. One column per one-hot block is dropped
+# (Monday, January) because the rest of the block already determines it.
+BASELINE_INPUTS = [f"wd_{d}" for d in WEEKDAYS[1:]] + [f"month_{m:02d}" for m in range(2, 13)] + ["trend"]
+
+METHODS = ["average", "prev_year_rule", "lr_per_group", "lr_pooled"]
+
+
+# --- Load and join ---------------------------------------------------------------------------------
+
+def load_sales():
+    """The course sales file, read-only: id, Datum (date), Warengruppe, Umsatz."""
+    sales = pd.read_csv(BASE_URL + "umsatzdaten_gekuerzt.csv")
+    sales["Datum"] = pd.to_datetime(sales["Datum"])
+    return sales
+
+
+def add_features(rows):
+    """Left-join every feature onto rows (columns Datum, Warengruppe). The row count never changes."""
+    n = len(rows)
+    out = rows.reset_index(drop=True)
+    calendar = pd.read_csv(PREP / "calendar_features.csv", parse_dates=["Datum"])
+    prev = pd.read_csv(PREP / "previous_year_features.csv", parse_dates=["Datum"])[KEY + PREV_YEAR_COLS]
+    weather = pd.read_csv(PREP / "weather_features.csv", parse_dates=["Datum"])
+    events = pd.read_csv(PREP / "events.csv", parse_dates=["Datum"])
+    out = out.merge(calendar, on="Datum", how="left")
+    out = out.merge(prev, on=KEY, how="left")
+    out = out.merge(weather, on="Datum", how="left")
+    out["kiwo"] = out["Datum"].isin(events.loc[events["tag"] == "kiwo", "Datum"]).astype(int)
+    out = add_holiday_features(out)
+    out = add_short_term_features(out)
+    assert len(out) == n and not out.duplicated(KEY).any(), "a join changed the rows"
+    return out
+
+
+def build_table(sales=None):
+    """All sales rows (9,334) with all features. `sales` can be given to test the pipeline on changed data."""
+    sales = load_sales() if sales is None else sales
+    return add_features(sales[["id", "Datum", "Warengruppe", "Umsatz"]])
+
+
+def test_table():
+    """The Kaggle test rows (one per id of sample_submission.csv) with all features, without turnover."""
+    ids = pd.read_csv(SAMPLE)["id"]
+    rows = pd.DataFrame({
+        "id": ids,
+        "Datum": pd.to_datetime((ids // 10).astype(str), format="%y%m%d"),
+        "Warengruppe": ids % 10,
+    })
+    return add_features(rows)
+
+
+test_table.__test__ = False  # not a pytest test, despite the name
+
+
+def split(table):
+    """Training (2014-06-30 .. 2017-07-31, excluded days removed) and validation year (2017-08-01 .. 2018-07-31)."""
+    train = table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_VALID)]
+    valid = table[(table["Datum"] >= VALID_START) & (table["Datum"] <= VALID_END)]
+    return drop_excluded_days(train), valid
+
+
+# --- Baselines -------------------------------------------------------------------------------------
+
+def previous_year_rule(rows, sales, cutoff):
+    """Baseline 1 (analysis plan): turnover of the same group on the same weekday 52 weeks earlier.
+    If that day is after the cut-off, 104 weeks earlier. If it has no turnover, one more week back, and so on."""
+    history = sales[sales["Datum"] <= cutoff]
+    lookup = history.set_index(KEY)["Umsatz"].to_dict()
+    first = history["Datum"].min()
+    out = []
+    for day, group in zip(rows["Datum"], rows["Warengruppe"]):
+        source = day - pd.Timedelta(weeks=52)
+        if source > cutoff:
+            source -= pd.Timedelta(weeks=52)
+        while (source, group) not in lookup and source >= first:
+            source -= pd.Timedelta(weeks=1)
+        out.append(lookup.get((source, group), float("nan")))
+    return pd.Series(out, index=rows.index)
+
+
+def group_weekday_month_mean(train, rows):
+    """Lag-free baseline: the average training turnover of the same product group, weekday and month.
+    If a combination never occurs in training, fall back to group + weekday, then to the group alone.
+    Uses only `train`; the turnover of `rows` is never read."""
+    def key(df, cols):
+        return pd.DataFrame({"g": df["Warengruppe"], "wd": df["Datum"].dt.weekday, "m": df["Datum"].dt.month})[cols]
+    pred = pd.Series(float("nan"), index=rows.index)
+    for cols in (["g", "wd", "m"], ["g", "wd"], ["g"]):
+        means = train["Umsatz"].groupby([key(train, cols)[c] for c in cols]).mean()
+        lookup = pd.MultiIndex.from_frame(key(rows, cols)) if len(cols) > 1 else key(rows, cols)["g"]
+        found = pd.Series(means.reindex(lookup).to_numpy(), index=rows.index)
+        pred = pred.fillna(found)
+    return pred
+
+
+def lr_per_group(train, rows, inputs=BASELINE_INPUTS):
+    """Baseline 2a: one linear regression per product group."""
+    pred = pd.Series(float("nan"), index=rows.index)
+    for g in GROUPS:
+        tr, ro = train[train["Warengruppe"] == g], rows[rows["Warengruppe"] == g]
+        if len(ro):
+            model = LinearRegression().fit(tr[inputs], tr["Umsatz"])
+            pred[ro.index] = model.predict(ro[inputs])
+    return pred
+
+
+def _with_group_dummies(df):
+    dummies = pd.get_dummies(df["Warengruppe"], prefix="grp").reindex(columns=[f"grp_{g}" for g in GROUPS[1:]], fill_value=0)
+    return pd.concat([df, dummies.astype(int)], axis=1)
+
+
+def lr_pooled(train, rows, inputs=BASELINE_INPUTS):
+    """Baseline 2b: one linear regression for all groups, product group as one-hot input (group 1 dropped)."""
+    cols = inputs + [f"grp_{g}" for g in GROUPS[1:]]
+    tr, ro = _with_group_dummies(train), _with_group_dummies(rows)
+    model = LinearRegression().fit(tr[cols], tr["Umsatz"])
+    return pd.Series(model.predict(ro[cols]), index=rows.index)
+
+
+def validation_predictions():
+    """Forecasts of every method for every row of the validation year, using turnover up to 2017-07-31 only."""
+    sales = load_sales()
+    train, valid = split(build_table(sales))
+    out = valid[KEY + ["Umsatz"]].copy()
+    out["average"] = group_weekday_month_mean(train, valid)
+    out["prev_year_rule"] = previous_year_rule(valid, sales, CUTOFF_VALID)
+    out["lr_per_group"] = lr_per_group(train, valid)
+    out["lr_pooled"] = lr_pooled(train, valid)
+    return out.reset_index(drop=True)
+
+
+# --- Metrics ---------------------------------------------------------------------------------------
+
+def mape(actual, forecast):
+    """Mean absolute percentage error in % (course metric)."""
+    return float(100 * ((actual - forecast).abs() / actual).mean())
+
+
+def mape_table(preds, methods=None):
+    """MAPE per product group (1-6) and overall, one column per method."""
+    methods = methods or [m for m in METHODS if m in preds.columns]
+    rows = {g: {m: mape(d["Umsatz"], d[m]) for m in methods} for g, d in preds.groupby("Warengruppe")}
+    rows["overall"] = {m: mape(preds["Umsatz"], preds[m]) for m in methods}
+    return pd.DataFrame.from_dict(rows, orient="index")[methods]
+
+
+def bias_table(preds, methods=None):
+    """Mean of (forecast - actual) / actual in %: positive = the method forecasts too high on average."""
+    methods = methods or [m for m in METHODS if m in preds.columns]
+    def bias(d, m):
+        return float(100 * ((d[m] - d["Umsatz"]) / d["Umsatz"]).mean())
+    rows = {g: {m: bias(d, m) for m in methods} for g, d in preds.groupby("Warengruppe")}
+    rows["overall"] = {m: bias(preds, m) for m in methods}
+    return pd.DataFrame.from_dict(rows, orient="index")[methods]
+
+
+# --- Kaggle submission -----------------------------------------------------------------------------
+
+def kaggle_submission(method, path=SUBMISSION):
+    """Retrain `method` (average, lr_per_group or lr_pooled) on all data up to 2018-07-31 and write the submission."""
+    fit = {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled}[method]
+    table = build_table()
+    train = drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])
+    test = test_table()
+    sub = pd.DataFrame({"id": test["id"], "Umsatz": fit(train, test)})
+    sub.to_csv(path, index=False)
+    return sub
