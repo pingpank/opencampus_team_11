@@ -1,0 +1,3 @@
+Datum,Warengruppe,category,reason,source
+2014-05-05,,unreliable,"Monday after a closed weekend (no sales on 3-4 May); turnover 3-4 times a usual Monday, probably includes the weekend's sales",issues/003-anomaly-2014-05-05.md
+2016-05-01,,special_case,"Only 1 May on which the bakery was open; closed on 1 May in the period we predict",DECISIONS.md 2026-12-01

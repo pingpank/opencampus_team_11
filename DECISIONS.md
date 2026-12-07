@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-07: 2014-05-05 counts as unreliable and is left out of training
+**Canvas block:** 7
+**Decision:** All five rows of Monday 2014-05-05 are left out of training (issue 003). Days like this are collected in `0_DataPreparation/excluded_days.csv`, removed by `excluded_days.py` and checked by `checks/test_excluded_days.py`. The raw data stays untouched. The previous-year features ignore `unreliable` days too and use the neighbouring weeks instead (25 rows from April/May 2015 changed; validation and test rows unchanged).
+**Reason:** There are no sales for the weekend before, and the turnover is 2.8 to 4.1 times a usual Monday. It probably includes the weekend's sales.
+**Alternatives considered:** Keep the day; spread the turnover over 3–5 May; keep it with a flag feature.
+**Decided by:** Team 11 (leave out). The agent proposed the structure of the list.
+
 ## 2026-12-07: External data is allowed on Kaggle
 **Canvas block:** 5
 **Decision:** DWD weather and the event calendar stay in as model inputs. This settles the open point of the weather decision of 2026-12-01.
@@ -185,7 +192,7 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-01: Holiday features (package 2): one flag per tag, 1 May closed, 2016-05-01 out of training
 **Canvas block:** 6, 7
-**Decision:** Holiday features are built by `0_DataPreparation/holiday_features.py` (explained in `holiday_features.ipynb`, checked by `checks/test_holiday_features.py`):
+**Decision:** Holiday features are built by `0_DataPreparation/thore_holiday_features.py` (explained in `thore_holiday_features.ipynb`, checked by `checks/test_holiday_features.py`):
 - One 0/1 flag per holiday / special day on which the bakery is open (`hol_*`), one flag for the calendar day before each holiday / special day (`daybefore_*`), run-up flags 2 and 3 days before a holiday (`dtnh_2`, `dtnh_3`), `bridge_day` and `after_closed_day`. No grouped version.
 - Closed holidays (Neujahr, Karfreitag, Maifeiertag, 1st and 2nd Christmas Day, Reformationstag) get no same-day flag, because they have no sales rows; their effect is in the `daybefore_*` flags.
 - **Maifeiertag counts as closed**, because the bakery is closed on 1 May in the period we predict.

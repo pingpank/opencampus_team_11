@@ -59,7 +59,7 @@ One row per day **and** event, in long format:
 - Each holiday has its own tag, all starting with `holiday_`. That keeps the detail (Christmas may matter differently from Ascension Day). One "any holiday" flag can be built later with `tag.str.startswith("holiday_")`.
 - `special_*`: days that are not statutory holidays but may change sales strongly: Christmas Eve, New Year's Eve, Easter Sunday and Whit Sunday (2012–2019, 32 days). Kept apart from `holiday_*` so an "any public holiday" flag stays clean.
 - **Open in sales period:** share of tagged days inside the sales period (2013-07-01 – 2018-07-31) that have at least one row in `umsatzdaten_gekuerzt.csv`. A day without any row is taken as "bakery closed". Computed 2026-11-24.
-- **As model features:** `holiday_features.py` (in this folder) turns these tags into 0/1 columns (`hol_*`, `daybefore_*`, `dtnh_2`, `dtnh_3`, `bridge_day`, `after_closed_day`); explained in `holiday_features.ipynb`, decisions in DECISIONS.md 2026-12-01. Maifeiertag counts as closed. Where holidays sit next to each other, a "day before" flag that would always fall on the same day as a holiday flag is not created:
+- **As model features:** `thore_holiday_features.py` (in this folder) turns these tags into 0/1 columns (`hol_*`, `daybefore_*`, `dtnh_2`, `dtnh_3`, `bridge_day`, `after_closed_day`); explained in `thore_holiday_features.ipynb`, decisions in DECISIONS.md 2026-12-01. Maifeiertag counts as closed. Where holidays sit next to each other, a "day before" flag that would always fall on the same day as a holiday flag is not created:
 
   | Day | Kept | Removed | Why |
   |---|---|---|---|

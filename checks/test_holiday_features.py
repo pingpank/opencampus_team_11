@@ -1,4 +1,4 @@
-"""Checks for the holiday features (feature package 2), built by 0_DataPreparation/holiday_features.py.
+"""Checks for the holiday features (feature package 2), built by 0_DataPreparation/thore_holiday_features.py.
 
 Run all checks with:  uv run pytest checks
 """
@@ -12,7 +12,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT / "0_DataPreparation"))
-import holiday_features as hf  # noqa: E402
+import thore_holiday_features as hf  # noqa: E402
 
 BASE_URL = "https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/main/data/bakery/"
 
