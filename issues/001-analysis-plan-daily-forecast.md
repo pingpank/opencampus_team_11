@@ -63,7 +63,7 @@ The team's goal is the course's Kaggle competition. We forecast the daily turnov
 - **Segments to report:** each of the six product groups.
 
 ## Checkpoints
-Confirmed by the team on 2026-11-30. Each check is compared against a source the pipeline does not compute itself.
+Confirmed by the team on 2026-11-30, unless another date is given. Each check is compared against a source the pipeline does not compute itself.
 
 | Checkpoint | Check | Compared against |
 |---|---|---|
@@ -75,6 +75,7 @@ Confirmed by the team on 2026-11-30. Each check is compared against a source the
 | 2 Merge | Still 9,334 rows and date + group still unique after every join | Left-join rule |
 | 2 Merge | Kiel Week flag only 0/1, exactly 45 Kiel Week days in the sales period | Course Kiel Week file |
 | 2 Merge | Every event tag in the event calendar is documented in the tag table | Event documentation |
+| 3 Features | Leakage test (confirmed 2026-12-07): replacing all turnover after the cut-off with nonsense values changes no feature of the forecast year | Features computed from the unchanged sales data |
 | 4 Split | No date from 2018-08-01 onwards in training or validation | Course test period |
 | 5 Predictions | Exactly one forecast per ID of the Kaggle test file | Kaggle test file |
 | 5 Predictions | No missing forecasts | Kaggle test file |
@@ -83,7 +84,7 @@ Confirmed by the team on 2026-11-30. Each check is compared against a source the
 
 **Not confirmed yet** (see Open questions):
 - **Checkpoint 2:** "no missing weather after forward fill". It depends on the sunshine question. The course README requires a value for every test ID, including the 13 test-year days without a weather row.
-- **Checkpoint 3 (features):** all checks.
+- **Checkpoint 3 (features):** all checks except the leakage test (confirmed 2026-12-07).
 - **Checkpoint 4:** the remaining split checks.
 - **Checkpoint 6 (metrics):** all checks.
 
@@ -99,7 +100,7 @@ Confirmed by the team on 2026-11-30. Each check is compared against a source the
 | Question | Resolves |
 |---|---|
 | **Kaggle rules:** how the score is computed (MAPE over all rows or per group?), the submission format and sample file, which product groups and days are in the test file, submissions per day and selection of the final submission, whether external data (DWD, events) is allowed, the deadline. The agent cannot log in to Kaggle. The course handbook asks us to record these rules in the *Data* section of `AGENTS.md`. | Katharina / team (copy the text from Kaggle) |
-| **Checkpoint 3 (features):** which checks to keep. The options are lag spot checks against the raw turnover; a perturbation test (changing any turnover after the cut-off must not change any feature); a previous-year feature that only uses turnover up to the cut-off; missing values only where documented. The agent recommends at least the perturbation test and "missing only where documented". | Team |
+| **Checkpoint 3 (features):** which further checks to keep (the leakage test is confirmed). The options are lag spot checks against the raw turnover; a previous-year feature that only uses turnover up to the cut-off; missing values only where documented. The agent recommends all of them. | Team |
 | **Checkpoint 4 (split):** "latest training date before earliest validation date" and "sizes as defined" (4 training years, 1 validation year) | Team |
 | **Checkpoint 6 (metrics):** the baseline MAPE reproduces the recorded value; model and baselines are scored on the same rows; MAPE per group and overall; MAPE reported on the validation year only | Team |
 | **Sunshine in the test year:** missing for 88 test days. Drop it as a feature, or fill it from elsewhere. This also decides the weather check at checkpoint 2. | Team, before the first model with weather |
