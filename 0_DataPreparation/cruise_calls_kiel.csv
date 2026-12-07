@@ -1,0 +1,964 @@
+Datum,arrival_time,departure_date,departure_time,ship,berth
+2013-04-13,08:00,2013-04-13,17:00,AIDAcara,Ostseekai
+2013-04-17,08:00,2013-04-17,17:00,AIDAcara,Ostseekai
+2013-04-20,08:00,2013-04-20,17:00,AIDAcara,Ostseekai
+2013-04-23,07:30,2013-04-23,17:30,Astor,Norwegenkai
+2013-04-24,08:00,2013-04-24,17:00,AIDAcara,Ostseekai
+2013-04-25,10:00,2013-04-25,16:00,MSC Musica,Ostseekai
+2013-04-27,08:00,2013-04-27,17:00,AIDAcara,Ostseekai
+2013-04-28,10:00,2013-04-28,16:00,MSC Musica,Ostseekai
+2013-04-30,08:00,2013-04-30,23:00,Rotterdam,Ostseekai
+2013-05-01,08:00,2013-05-01,17:00,AIDAcara,Ostseekai
+2013-05-01,09:00,2013-05-01,17:00,Costa Pacifica,Ostseekai
+2013-05-04,08:00,2013-05-04,17:00,AIDAcara,Ostseekai
+2013-05-05,08:00,2013-05-05,16:00,MSC Musica,Ostseekai
+2013-05-05,08:00,2013-05-05,17:00,Delphin,Norwegenkai
+2013-05-07,10:00,2013-05-07,18:00,MSC Poesia,Ostseekai
+2013-05-10,08:00,2013-05-10,17:00,AIDAcara,Ostseekai
+2013-05-10,08:00,2013-05-10,18:00,MSC Poesia,Ostseekai
+2013-05-11,08:00,2013-05-11,16:00,MSC Musica,Ostseekai
+2013-05-11,08:00,2013-05-11,17:00,Costa Pacifica,Ostseekai
+2013-05-13,08:00,2013-05-13,16:00,Delphin,Norwegenkai
+2013-05-16,07:00,2013-05-16,22:00,Deutschland,Norwegenkai
+2013-05-18,08:00,2013-05-18,17:00,AIDAcara,Ostseekai
+2013-05-18,10:00,2013-05-18,18:00,MSC Poesia,Ostseekai
+2013-05-19,08:00,2013-05-19,16:00,MSC Musica,Ostseekai
+2013-05-23,08:00,2013-05-23,17:00,Costa Pacifica,Ostseekai
+2013-05-25,08:00,2013-05-25,17:00,AIDAcara,Ostseekai
+2013-05-25,10:00,2013-05-25,18:00,MSC Poesia,Ostseekai
+2013-05-26,08:00,2013-05-26,16:00,MSC Musica,Ostseekai
+2013-05-28,08:00,2013-05-28,23:00,Rotterdam,Ostseekai
+2013-05-29,07:00,2013-05-29,17:00,Mein Schiff 1,Ostseekai
+2013-05-29,10:00,2013-05-29,14:30,Ocean Majesty,Norwegenkai
+2013-05-30,07:00,2013-05-30,17:00,Eurodam,Ostseekai
+2013-05-31,08:00,2013-05-31,17:30,Hamburg,Ostseekai
+2013-06-01,08:00,2013-06-01,17:00,AIDAcara,Ostseekai
+2013-06-01,10:00,2013-06-01,18:00,MSC Poesia,Ostseekai
+2013-06-02,08:00,2013-06-02,16:00,MSC Musica,Ostseekai
+2013-06-03,09:00,2013-06-03,17:00,Costa Pacifica,Ostseekai
+2013-06-03,10:00,2013-06-03,19:00,Delphin,Norwegenkai
+2013-06-04,07:00,2013-06-04,19:00,Mein Schiff 1,Ostseekai
+2013-06-08,08:00,2013-06-08,15:00,Ocean Majesty,Norwegenkai
+2013-06-08,08:00,2013-06-08,17:00,AIDAcara,Ostseekai
+2013-06-08,10:00,2013-06-08,18:00,MSC Poesia,Ostseekai
+2013-06-09,07:00,2013-06-09,17:00,Eurodam,Ostuferhafen
+2013-06-09,07:00,2013-06-09,19:00,Mein Schiff 1,Ostseekai
+2013-06-09,08:00,2013-06-09,16:00,MSC Musica,Ostseekai
+2013-06-12,08:00,2013-06-12,17:00,AIDAcara,Ostseekai
+2013-06-13,09:00,2013-06-13,17:00,Costa Pacifica,Ostseekai
+2013-06-15,08:00,2013-06-15,17:00,AIDAcara,Ostseekai
+2013-06-15,10:00,2013-06-15,14:00,Ocean Majesty,Norwegenkai
+2013-06-15,10:00,2013-06-15,18:00,MSC Poesia,Ostseekai
+2013-06-16,07:00,2013-06-16,18:00,Columbus 2,Norwegenkai
+2013-06-16,08:00,2013-06-16,16:00,MSC Musica,Ostseekai
+2013-06-19,07:00,2013-06-19,17:00,Eurodam,Ostseekai
+2013-06-20,07:00,2013-06-20,19:00,Mein Schiff 1,Ostseekai
+2013-06-22,10:00,2013-06-22,18:00,MSC Poesia,Ostseekai
+2013-06-23,08:00,2013-06-23,16:00,MSC Musica,Ostseekai
+2013-06-24,12:00,2013-06-24,18:00,Amadea,Ostseekai
+2013-06-27,10:00,2013-06-27,15:00,Ocean Majesty,Norwegenkai
+2013-06-28,06:00,2013-06-28,18:00,Deutschland,Norwegenkai
+2013-06-28,07:00,2013-06-28,18:00,Columbus 2,Ostseekai
+2013-06-29,07:00,2013-06-29,17:00,Eurodam,Ostseekai
+2013-06-29,07:30,2013-06-29,17:30,Astor,Norwegenkai
+2013-06-29,08:00,2013-06-29,17:00,Black Watch,Ostuferhafen
+2013-06-29,10:00,2013-06-29,18:00,MSC Poesia,Ostseekai
+2013-06-30,08:00,2013-06-30,16:00,MSC Musica,Ostseekai
+2013-06-30,08:00,2013-06-30,23:59,Azamara Quest,Ostseekai
+2013-07-02,08:00,2013-07-02,17:00,AIDAcara,Ostseekai
+2013-07-04,07:00,2013-07-04,19:00,Mein Schiff 1,Ostseekai
+2013-07-06,10:00,2013-07-06,18:00,MSC Poesia,Ostseekai
+2013-07-07,08:00,2013-07-07,16:00,MSC Musica,Ostseekai
+2013-07-09,07:00,2013-07-09,17:00,Eurodam,Ostseekai
+2013-07-09,07:00,2013-07-09,18:00,Columbus 2,Norwegenkai
+2013-07-09,08:00,2013-07-09,23:00,Rotterdam,Ostseekai
+2013-07-11,10:00,2013-07-11,14:00,Ocean Majesty,Norwegenkai
+2013-07-13,07:30,2013-07-13,17:30,Astor,Norwegenkai
+2013-07-13,10:00,2013-07-13,18:00,MSC Poesia,Ostseekai
+2013-07-14,07:00,2013-07-14,19:00,Mein Schiff 1,Ostseekai
+2013-07-14,08:00,2013-07-14,16:00,MSC Musica,Ostseekai
+2013-07-17,09:00,2013-07-17,19:00,FTI Berlin,Ostseekai
+2013-07-18,07:00,2013-07-18,17:00,Rotterdam,Ostseekai
+2013-07-19,07:00,2013-07-19,17:00,Eurodam,Ostseekai
+2013-07-19,08:00,2013-07-19,17:00,AIDAcara,Ostseekai
+2013-07-20,10:00,2013-07-20,18:00,MSC Poesia,Ostseekai
+2013-07-21,07:00,2013-07-21,18:00,Columbus 2,Norwegenkai
+2013-07-21,08:00,2013-07-21,16:00,MSC Musica,Ostseekai
+2013-07-22,07:00,2013-07-22,19:00,Mein Schiff 1,Ostseekai
+2013-07-22,07:00,2013-07-22,18:00,Europa,Ostseekai
+2013-07-24,08:30,2013-07-24,15:00,Ocean Majesty,Norwegenkai
+2013-07-27,10:00,2013-07-27,18:00,MSC Poesia,Ostseekai
+2013-07-28,08:00,2013-07-28,16:00,MSC Musica,Ostseekai
+2013-08-02,07:00,2013-08-02,19:00,Mein Schiff 1,Ostseekai
+2013-08-03,10:00,2013-08-03,18:00,MSC Poesia,Ostseekai
+2013-08-04,08:00,2013-08-04,16:00,MSC Musica,Ostseekai
+2013-08-05,08:00,2013-08-05,17:00,AIDAcara,Ostseekai
+2013-08-10,08:00,2013-08-10,17:00,AIDAcara,Ostseekai
+2013-08-10,10:00,2013-08-10,18:00,MSC Poesia,Ostseekai
+2013-08-10,16:00,2013-08-10,18:00,Ocean Majesty,Norwegenkai
+2013-08-11,08:00,2013-08-11,16:00,MSC Musica,Ostseekai
+2013-08-12,07:00,2013-08-12,19:00,Mein Schiff 1,Ostseekai
+2013-08-15,08:00,2013-08-15,17:00,Costa Pacifica,Ostseekai
+2013-08-17,10:00,2013-08-17,18:00,MSC Poesia,Ostseekai
+2013-08-18,08:00,2013-08-18,16:00,MSC Musica,Ostseekai
+2013-08-21,07:00,2013-08-21,19:00,Europa,Ostseekai
+2013-08-22,07:00,2013-08-22,19:00,Mein Schiff 1,Ostseekai
+2013-08-24,08:00,2013-08-24,17:00,AIDAcara,Ostseekai
+2013-08-24,10:00,2013-08-24,18:00,MSC Poesia,Ostseekai
+2013-08-25,08:00,2013-08-25,16:00,MSC Musica,Ostseekai
+2013-08-25,08:00,2013-08-25,17:00,Costa Pacifica,Ostseekai
+2013-08-27,08:00,2013-08-27,18:00,Hamburg,Ostseekai
+2013-08-30,07:00,2013-08-30,19:00,Mein Schiff 1,Ostseekai
+2013-08-31,10:00,2013-08-31,18:00,MSC Poesia,Ostseekai
+2013-09-01,08:00,2013-09-01,16:00,MSC Musica,Ostseekai
+2013-09-03,08:00,2013-09-03,18:00,Deutschland,Norwegenkai
+2013-09-04,08:00,2013-09-04,17:00,Costa Pacifica,Ostseekai
+2013-09-07,08:00,2013-09-07,17:00,AIDAcara,Ostseekai
+2013-09-07,08:00,2013-09-07,17:00,Delphin,Norwegenkai
+2013-09-07,10:00,2013-09-07,18:00,MSC Poesia,Ostseekai
+2013-09-08,08:00,2013-09-08,16:00,MSC Musica,Ostseekai
+2013-09-09,07:00,2013-09-09,19:00,Mein Schiff 1,Ostseekai
+2013-09-14,08:00,2013-09-14,17:00,AIDAcara,Ostseekai
+2013-09-14,10:00,2013-09-14,18:00,MSC Poesia,Ostseekai
+2013-09-21,08:00,2013-09-21,17:00,AIDAcara,Ostseekai
+2013-09-28,08:00,2013-09-28,17:00,AIDAcara,Ostseekai
+2013-10-02,08:00,2013-10-02,17:00,AIDAcara,Ostseekai
+2013-12-04,07:00,2013-12-04,18:00,Black Watch,Ostseekai
+2014-04-05,08:00,2014-04-05,17:00,AIDAcara,Ostseekai
+2014-04-10,08:00,2014-04-10,17:00,AIDAcara,Ostseekai
+2014-04-12,08:00,2014-04-12,17:00,AIDAcara,Ostseekai
+2014-04-19,08:00,2014-04-19,17:00,AIDAcara,Ostseekai
+2014-04-26,08:00,2014-04-26,17:00,AIDAcara,Ostseekai
+2014-04-30,09:00,2014-04-30,17:00,Costa Pacifica,Ostseekai
+2014-05-03,08:00,2014-05-03,17:00,AIDAcara,Ostseekai
+2014-05-10,08:00,2014-05-10,17:00,AIDAcara,Ostseekai
+2014-05-10,08:00,2014-05-10,17:00,Delphin,Norwegenkai
+2014-05-10,10:00,2014-05-10,18:00,MSC Orchestra,Ostseekai
+2014-05-11,09:00,2014-05-11,17:00,Costa Pacifica,Ostseekai
+2014-05-14,10:00,2014-05-14,18:00,MSC Orchestra,Ostseekai
+2014-05-15,08:00,2014-05-15,17:00,Azores,Norwegenkai
+2014-05-17,08:00,2014-05-17,17:00,AIDAcara,Ostseekai
+2014-05-17,10:00,2014-05-17,18:00,MSC Orchestra,Ostseekai
+2014-05-19,07:00,2014-05-19,13:00,Saga Pearl II,Ostseekai
+2014-05-19,08:00,2014-05-19,16:00,Delphin,Norwegenkai
+2014-05-21,07:00,2014-05-21,17:00,Eurodam,Ostseekai
+2014-05-22,09:00,2014-05-22,17:00,Costa Pacifica,Ostseekai
+2014-05-24,08:00,2014-05-24,17:00,AIDAcara,Ostseekai
+2014-05-24,10:00,2014-05-24,18:00,MSC Orchestra,Ostseekai
+2014-05-25,09:00,2014-05-25,16:00,Azores,Norwegenkai
+2014-05-27,08:00,2014-05-27,18:00,Hamburg,Ostseekai
+2014-05-29,07:00,2014-05-29,19:00,Mein Schiff 2,Ostseekai
+2014-05-31,07:00,2014-05-31,16:00,Hamburg,Norwegenkai
+2014-05-31,08:00,2014-05-31,17:00,AIDAcara,Ostseekai
+2014-05-31,10:00,2014-05-31,18:00,MSC Orchestra,Ostseekai
+2014-06-01,07:00,2014-06-01,19:00,Mein Schiff 2,Ostseekai
+2014-06-01,07:30,2014-06-01,17:00,Azores,Norwegenkai
+2014-06-01,09:00,2014-06-01,18:00,Artania,Ostseekai
+2014-06-02,07:00,2014-06-02,19:00,Mein Schiff 1,Ostseekai
+2014-06-02,08:00,2014-06-02,17:00,Eurodam,Ostseekai
+2014-06-02,09:00,2014-06-02,17:00,Costa Pacifica,Ostuferhafen
+2014-06-03,08:00,2014-06-03,17:00,AIDAcara,Ostseekai
+2014-06-04,07:00,2014-06-04,19:00,Mein Schiff 3,Ostseekai
+2014-06-04,12:00,2014-06-04,16:30,Ocean Majesty,Norwegenkai
+2014-06-06,07:00,2014-06-07,19:00,Mein Schiff 3,Ostseekai
+2014-06-06,08:00,2014-06-06,17:00,AIDAcara,Ostseekai
+2014-06-07,10:00,2014-06-07,18:00,MSC Orchestra,Ostseekai
+2014-06-09,08:00,2014-06-09,17:00,AIDAcara,Ostseekai
+2014-06-09,08:00,2014-06-09,20:00,Delphin,Norwegenkai
+2014-06-11,07:00,2014-06-11,18:00,Europa 2,Ostseekai
+2014-06-11,07:00,2014-06-11,19:00,Mein Schiff 2,Ostseekai
+2014-06-11,08:00,2014-06-11,16:00,Hamburg,Norwegenkai
+2014-06-12,08:00,2014-06-12,17:00,AIDAcara,Ostseekai
+2014-06-12,09:00,2014-06-12,17:00,Costa Pacifica,Ostseekai
+2014-06-13,07:00,2014-06-13,19:00,Mein Schiff 1,Ostseekai
+2014-06-13,09:00,2014-06-13,18:00,Artania,Ostseekai
+2014-06-13,10:30,2014-06-27,17:00,Azores,Ostuferhafen
+2014-06-14,08:00,2014-06-14,15:00,Ocean Majesty,Norwegenkai
+2014-06-14,10:00,2014-06-14,18:00,MSC Orchestra,Ostseekai
+2014-06-15,07:00,2014-06-15,19:00,Europa 2,Ostseekai
+2014-06-19,07:00,2014-06-19,19:00,Europa 2,Ostseekai
+2014-06-21,10:00,2014-06-21,18:00,MSC Orchestra,Ostseekai
+2014-06-21,10:00,2014-06-21,14:00,Ocean Majesty,Norwegenkai
+2014-06-22,07:00,2014-06-22,19:00,Mein Schiff 2,Ostseekai
+2014-06-22,08:00,2014-06-22,16:00,Delphin,Norwegenkai
+2014-06-23,09:00,2014-06-23,17:00,Costa Pacifica,Ostseekai
+2014-06-24,08:00,2014-06-24,17:00,Eurodam,Ostseekai
+2014-06-25,09:00,2014-06-25,22:00,Artania,Ostseekai
+2014-06-25,12:00,2014-06-25,18:00,Amadea,Ostseekai
+2014-06-27,07:00,2014-06-27,19:00,Mein Schiff 1,Ostseekai
+2014-06-28,06:00,2014-06-28,16:00,Adonia,Norwegenkai
+2014-06-28,06:00,2014-06-28,23:00,Braemar,Ostseekai
+2014-06-28,10:00,2014-06-28,18:00,MSC Orchestra,Ostseekai
+2014-06-29,08:00,2014-06-29,17:00,AIDAcara,Ostseekai
+2014-06-30,07:00,2014-06-30,19:00,Mein Schiff 2,Ostseekai
+2014-07-02,07:00,2014-07-02,19:00,Mein Schiff 1,Ostseekai
+2014-07-03,10:00,2014-07-03,15:00,Ocean Majesty,Norwegenkai
+2014-07-05,10:00,2014-07-05,18:00,MSC Orchestra,Ostseekai
+2014-07-06,08:00,2014-07-06,17:00,Eurodam,Ostseekai
+2014-07-09,07:00,2014-07-09,19:00,Europa,Ostseekai
+2014-07-09,09:00,2014-07-09,17:00,Costa Pacifica,Ostseekai
+2014-07-10,10:00,2014-07-10,16:00,Azores,Norwegenkai
+2014-07-12,10:00,2014-07-12,18:00,MSC Orchestra,Ostseekai
+2014-07-13,09:00,2014-07-13,20:00,Deutschland,Ostseekai
+2014-07-14,07:00,2014-07-14,19:00,Mein Schiff 2,Ostseekai
+2014-07-16,08:00,2014-07-16,17:00,AIDAcara,Ostseekai
+2014-07-17,10:00,2014-07-17,14:00,Ocean Majesty,Norwegenkai
+2014-07-18,07:00,2014-07-18,17:00,Eurodam,Ostseekai
+2014-07-19,10:00,2014-07-19,18:00,MSC Orchestra,Ostseekai
+2014-07-20,09:00,2014-07-20,17:00,Costa Pacifica,Ostseekai
+2014-07-22,07:00,2014-07-22,19:00,Mein Schiff 2,Ostseekai
+2014-07-22,08:00,2014-07-22,16:00,Hamburg,Ostseekai
+2014-07-26,10:00,2014-07-26,18:00,MSC Orchestra,Ostseekai
+2014-07-29,07:00,2014-07-29,23:00,Europa,Ostseekai
+2014-07-31,10:00,2014-07-31,15:00,Ocean Majesty,Norwegenkai
+2014-08-01,07:00,2014-08-01,19:00,Mein Schiff 2,Ostseekai
+2014-08-02,08:00,2014-08-02,18:00,AIDAcara,Ostseekai
+2014-08-02,10:00,2014-08-02,18:00,MSC Orchestra,Ostseekai
+2014-08-03,08:00,2014-08-03,18:00,Hamburg,Ostseekai
+2014-08-03,09:00,2014-08-03,17:00,Costa Pacifica,Ostseekai
+2014-08-05,08:00,2014-08-05,18:00,Eurodam,Ostseekai
+2014-08-09,07:00,2014-08-09,19:00,Mein Schiff 2,Ostseekai
+2014-08-09,10:00,2014-08-09,18:00,MSC Orchestra,Ostseekai
+2014-08-14,09:00,2014-08-14,17:00,Costa Pacifica,Ostseekai
+2014-08-16,08:00,2014-08-16,18:00,AIDAcara,Ostseekai
+2014-08-16,10:00,2014-08-16,18:00,MSC Orchestra,Ostseekai
+2014-08-17,07:00,2014-08-17,19:00,Mein Schiff 2,Ostseekai
+2014-08-18,07:30,2014-08-18,17:30,Astor,Norwegenkai
+2014-08-19,07:00,2014-08-19,19:00,Europa,Ostseekai
+2014-08-23,10:00,2014-08-23,18:00,MSC Orchestra,Ostseekai
+2014-08-25,08:00,2014-08-25,18:00,Eurodam,Ostseekai
+2014-08-25,09:00,2014-08-25,17:00,Costa Pacifica,Ostseekai
+2014-08-27,07:00,2014-08-27,19:00,Mein Schiff 2,Ostseekai
+2014-08-30,08:00,2014-08-30,18:00,AIDAcara,Ostseekai
+2014-08-30,10:00,2014-08-30,18:00,MSC Orchestra,Ostseekai
+2014-09-04,09:00,2014-09-04,17:00,Costa Pacifica,Ostseekai
+2014-09-06,07:00,2014-09-06,19:00,Mein Schiff 2,Ostseekai
+2014-09-06,08:00,2014-09-06,17:00,AIDAcara,Schwedenkai
+2014-09-06,10:00,2014-09-06,18:00,MSC Orchestra,Ostseekai
+2014-09-13,08:00,2014-09-13,17:00,AIDAcara,Ostseekai
+2014-09-15,06:00,2014-09-15,16:00,Adonia,Norwegenkai
+2014-09-20,08:00,2014-09-20,17:00,AIDAcara,Ostseekai
+2014-09-22,07:30,2014-09-22,17:30,Astor,Norwegenkai
+2014-09-27,08:00,2014-09-27,17:00,AIDAcara,Ostseekai
+2014-10-04,08:00,2014-10-04,17:00,AIDAcara,Ostseekai
+2014-10-06,07:30,2014-10-06,21:00,Astor,Norwegenkai
+2014-10-11,08:00,2014-10-11,17:00,AIDAcara,Ostseekai
+2014-10-18,08:00,2014-10-18,17:00,AIDAcara,Ostseekai
+2015-04-04,08:00,2015-04-04,17:00,AIDAcara,Ostseekai
+2015-04-11,08:00,2015-04-11,17:00,AIDAcara,Ostseekai
+2015-04-18,08:00,2015-04-18,17:00,AIDAcara,Ostseekai
+2015-04-20,08:00,2015-04-20,18:00,AIDAcara,Ostseekai
+2015-04-24,08:00,2015-04-24,18:00,AIDAluna,Ostseekai
+2015-04-25,08:00,2015-04-25,17:00,AIDAcara,Ostseekai
+2015-04-28,08:00,2015-04-28,17:00,Costa Pacifica,Ostseekai
+2015-04-28,08:00,2015-04-28,18:00,AIDAluna,Ostseekai
+2015-05-02,08:00,2015-05-02,18:00,AIDAcara,Ostseekai
+2015-05-02,08:00,2015-05-02,18:00,AIDAluna,Ostseekai
+2015-05-09,07:00,2015-05-09,17:00,Eurodam,Ostseekai
+2015-05-09,08:00,2015-05-09,17:00,Costa Pacifica,Ostseekai
+2015-05-09,08:00,2015-05-09,18:00,AIDAluna,Ostuferhafen
+2015-05-12,08:00,2015-05-12,19:00,MSC Orchestra,Ostseekai
+2015-05-14,07:00,2015-05-14,19:00,Europa 2,Ostseekai
+2015-05-14,07:00,2015-05-14,23:00,Mein Schiff 4,Ostseekai
+2015-05-16,08:00,2015-05-16,18:00,AIDAcara,Ostseekai
+2015-05-16,08:00,2015-05-16,18:00,AIDAluna,Ostuferhafen
+2015-05-16,09:00,2015-05-16,19:00,MSC Orchestra,Ostseekai
+2015-05-17,07:00,2015-05-18,19:00,Mein Schiff 4,Ostseekai
+2015-05-17,11:30,2015-05-17,22:00,MSC Sinfonia,Ostseekai
+2015-05-20,07:00,2015-05-20,19:00,Mein Schiff 4,Ostseekai
+2015-05-20,08:00,2015-05-20,17:00,Costa Pacifica,Ostseekai
+2015-05-21,07:00,2015-05-21,17:00,Eurodam,Ostseekai
+2015-05-21,07:00,2015-05-21,19:00,Europa 2,Ostseekai
+2015-05-23,08:00,2015-05-23,18:00,AIDAluna,Ostseekai
+2015-05-23,09:00,2015-05-23,19:00,MSC Orchestra,Ostseekai
+2015-05-25,09:00,2015-05-26,19:00,Mein Schiff 4,Ostseekai
+2015-05-30,08:00,2015-05-30,18:00,AIDAcara,Ostseekai
+2015-05-30,08:00,2015-05-30,18:00,AIDAluna,Ostuferhafen
+2015-05-30,09:00,2015-05-30,19:00,MSC Orchestra,Ostseekai
+2015-05-31,08:00,2015-05-31,17:00,Costa Pacifica,Ostseekai
+2015-06-02,07:00,2015-06-02,17:00,Eurodam,Ostseekai
+2015-06-03,08:00,2015-06-03,18:00,AIDAluna,Ostseekai
+2015-06-03,11:30,2015-06-03,18:00,Ocean Majesty,Norwegenkai
+2015-06-04,06:30,2015-06-04,19:00,Mein Schiff 4,Ostseekai
+2015-06-06,09:00,2015-06-06,19:00,MSC Orchestra,Ostuferhafen
+2015-06-06,20:30,2015-06-09,16:00,Deutschland,Norwegenkai
+2015-06-07,08:00,2015-06-07,18:00,AIDAluna,Ostseekai
+2015-06-07,10:00,2015-06-07,18:00,Artania,Ostseekai
+2015-06-11,08:00,2015-06-11,17:00,Costa Pacifica,Ostseekai
+2015-06-11,08:00,2015-06-11,18:00,AIDAluna,Ostseekai
+2015-06-13,08:00,2015-06-13,18:00,AIDAcara,Ostseekai
+2015-06-13,09:00,2015-06-13,19:00,MSC Orchestra,Ostseekai
+2015-06-13,12:00,2015-06-13,17:00,Ocean Majesty,Norwegenkai
+2015-06-14,06:30,2015-06-14,19:00,Mein Schiff 4,Ostseekai
+2015-06-14,07:00,2015-06-14,17:00,Eurodam,Ostseekai
+2015-06-17,09:00,2015-06-17,18:00,Artania,Ostseekai
+2015-06-18,06:30,2015-06-18,19:00,Mein Schiff 4,Ostseekai
+2015-06-20,08:00,2015-06-20,17:00,Astor,Ostseekai
+2015-06-20,09:00,2015-06-20,19:00,MSC Orchestra,Ostseekai
+2015-06-20,14:00,2015-06-20,17:00,Ocean Majesty,Norwegenkai
+2015-06-22,08:00,2015-06-22,17:00,Costa Pacifica,Ostseekai
+2015-06-26,07:00,2015-06-26,17:00,Eurodam,Ostseekai
+2015-06-26,08:00,2015-06-27,08:00,Sea Cloud II,Schwedenkai
+2015-06-26,12:00,2015-06-26,18:00,Amadea,Ostseekai
+2015-06-27,08:00,2015-06-27,18:00,AIDAcara,Ostseekai
+2015-06-27,09:00,2015-06-27,19:00,MSC Orchestra,Ostseekai
+2015-06-28,08:00,2015-06-28,18:00,AIDAluna,Ostseekai
+2015-06-28,09:30,2015-06-28,17:00,Astor,Norwegenkai
+2015-06-29,06:30,2015-06-29,19:00,Mein Schiff 4,Ostseekai
+2015-07-02,09:00,2015-07-02,18:00,Artania,Ostseekai
+2015-07-02,10:00,2015-07-02,15:00,Ocean Majesty,Norwegenkai
+2015-07-03,08:00,2015-07-03,17:00,Costa Pacifica,Ostseekai
+2015-07-04,09:00,2015-07-04,19:00,MSC Orchestra,Ostseekai
+2015-07-05,07:00,2015-07-05,19:00,Europa,Ostseekai
+2015-07-07,06:30,2015-07-07,19:00,Mein Schiff 4,Ostseekai
+2015-07-08,07:00,2015-07-08,17:00,Eurodam,Ostseekai
+2015-07-10,05:00,2015-07-10,23:00,Regal Princess,Ostseekai
+2015-07-10,09:30,2015-07-10,20:00,Costa Favolosa,Ostseekai
+2015-07-11,08:00,2015-07-11,17:00,Queen Elizabeth,Ostseekai
+2015-07-11,08:00,2015-07-11,18:00,AIDAcara,Ostseekai
+2015-07-11,09:00,2015-07-11,19:00,MSC Orchestra,Ostuferhafen
+2015-07-14,08:00,2015-07-14,17:00,Costa Pacifica,Ostseekai
+2015-07-15,08:00,2015-07-15,18:00,AIDAluna,Ostseekai
+2015-07-17,06:30,2015-07-17,19:00,Mein Schiff 4,Ostseekai
+2015-07-18,09:00,2015-07-18,19:00,MSC Orchestra,Ostuferhafen
+2015-07-20,07:00,2015-07-20,17:00,Eurodam,Ostseekai
+2015-07-21,07:00,2015-07-21,18:00,Europa,Ostseekai
+2015-07-25,06:30,2015-07-25,19:00,Mein Schiff 4,Ostseekai
+2015-07-25,08:00,2015-07-25,17:00,Costa Pacifica,Ostseekai
+2015-07-25,08:00,2015-07-25,18:00,AIDAcara,Sartorikai
+2015-07-25,09:00,2015-07-25,19:00,MSC Orchestra,Ostuferhafen
+2015-07-26,11:30,2015-07-26,22:00,MSC Sinfonia,Ostseekai
+2015-08-01,08:00,2015-08-01,18:00,AIDAluna,Ostseekai
+2015-08-01,09:00,2015-08-01,19:00,MSC Orchestra,Ostuferhafen
+2015-08-02,06:30,2015-08-02,19:00,Mein Schiff 4,Ostseekai
+2015-08-05,08:00,2015-08-05,17:00,Costa Pacifica,Ostseekai
+2015-08-08,07:00,2015-08-08,17:00,Eurodam,Ostseekai
+2015-08-08,08:00,2015-08-08,18:00,AIDAcara,Sartorikai
+2015-08-08,08:00,2015-08-08,18:00,AIDAluna,Ostseekai
+2015-08-08,09:00,2015-08-08,19:00,MSC Orchestra,Ostuferhafen
+2015-08-10,10:00,2015-08-10,18:00,Deutschland,Ostseekai
+2015-08-10,10:00,2015-08-10,16:30,Hamburg,Norwegenkai
+2015-08-12,06:30,2015-08-12,19:00,Mein Schiff 4,Ostseekai
+2015-08-15,08:00,2015-08-15,18:00,AIDAluna,Ostseekai
+2015-08-15,09:00,2015-08-15,19:00,MSC Orchestra,Ostuferhafen
+2015-08-16,08:00,2015-08-16,17:00,Costa Pacifica,Ostseekai
+2015-08-20,08:00,2015-08-20,17:00,Queen Elizabeth,Ostseekai
+2015-08-22,06:30,2015-08-22,19:00,Mein Schiff 4,Ostseekai
+2015-08-22,08:00,2015-08-22,18:00,AIDAcara,Sartorikai
+2015-08-22,08:00,2015-08-22,18:00,AIDAluna,Ostseekai
+2015-08-22,09:00,2015-08-22,19:00,MSC Orchestra,Ostseekai
+2015-08-26,08:00,2015-08-26,18:00,AIDAluna,Ostseekai
+2015-08-27,06:30,2015-08-27,19:00,Mein Schiff 1,Ostseekai
+2015-08-27,07:00,2015-08-27,17:00,Eurodam,Ostseekai
+2015-08-27,08:00,2015-08-27,17:00,Costa Pacifica,Ostuferhafen
+2015-08-29,09:00,2015-08-29,19:00,MSC Orchestra,Ostuferhafen
+2015-08-30,06:30,2015-08-30,19:00,Mein Schiff 4,Ostseekai
+2015-08-30,08:00,2015-08-30,08:00,Astor,Norwegenkai
+2015-08-31,06:00,2015-08-31,06:00,Europa,Ostseekai
+2015-09-05,08:00,2015-09-05,18:00,AIDAcara,Ostseekai
+2015-09-05,09:00,2015-09-05,19:00,MSC Orchestra,Ostuferhafen
+2015-09-06,06:00,2015-09-06,19:00,MSC Sinfonia,Ostseekai
+2015-09-07,06:30,2015-09-07,19:00,Mein Schiff 4,Ostseekai
+2015-09-07,08:00,2015-09-07,17:00,Costa Pacifica,Ostseekai
+2015-09-09,08:00,2015-09-09,16:00,Astor,Ostseekai
+2015-09-12,09:00,2015-09-12,19:00,MSC Orchestra,Ostuferhafen
+2015-09-19,07:00,2015-09-19,20:00,Europa,Ostseekai
+2015-09-19,08:00,2015-09-19,18:00,AIDAcara,Ostseekai
+2015-09-19,09:00,2015-09-19,19:00,MSC Orchestra,Ostuferhafen
+2015-10-03,08:00,2015-10-03,18:00,AIDAcara,Ostseekai
+2015-10-17,08:00,2015-10-17,18:00,AIDAcara,Ostseekai
+2015-10-20,08:00,2015-10-20,18:00,AIDAcara,Ostseekai
+2016-04-25,08:00,2016-04-25,18:00,AIDAluna,Ostseekai
+2016-04-29,08:00,2016-04-29,18:00,AIDAluna,Ostseekai
+2016-04-30,10:00,2016-04-30,18:00,MSC Musica,Ostuferhafen
+2016-05-03,08:00,2016-05-03,18:00,AIDAluna,Ostseekai
+2016-05-07,08:00,2016-05-07,18:00,AIDAluna,Ostseekai
+2016-05-07,08:00,2016-05-07,18:00,MSC Musica,Ostuferhafen
+2016-05-07,08:00,2016-05-07,18:00,AIDAvita,Ostseekai
+2016-05-11,08:00,2016-05-11,18:00,AIDAluna,Ostseekai
+2016-05-14,07:00,2016-05-14,17:00,Zuiderdam,Ostseekai
+2016-05-14,10:00,2016-05-14,18:00,MSC Musica,Ostuferhafen
+2016-05-15,08:00,2016-05-15,18:00,AIDAaura,Ostseekai
+2016-05-15,08:00,2016-05-15,18:00,AIDAluna,Ostseekai
+2016-05-19,08:00,2016-05-19,18:00,AIDAluna,Ostseekai
+2016-05-21,06:30,2016-05-21,19:00,Mein Schiff 4,Ostseekai
+2016-05-21,08:00,2016-05-21,18:00,AIDAvita,Ostseekai
+2016-05-21,08:00,2016-05-21,18:00,MSC Musica,Ostuferhafen
+2016-05-22,07:00,2016-05-22,18:00,Europa,Ostseekai
+2016-05-22,08:00,2016-05-22,18:00,AIDAaura,Ostseekai
+2016-05-23,08:00,2016-05-23,18:00,AIDAluna,Ostseekai
+2016-05-28,10:00,2016-05-28,18:00,MSC Musica,Ostuferhafen
+2016-05-29,06:30,2016-05-29,19:00,Mein Schiff 4,Ostseekai
+2016-05-29,08:00,2016-05-29,18:00,AIDAaura,Ostseekai
+2016-05-30,21:30,2016-06-01,05:00,World,Ostseekai
+2016-05-31,08:00,2016-05-31,18:00,AIDAaura,Ostseekai
+2016-06-01,11:30,2016-06-01,16:30,Ocean Majesty,Norwegenkai
+2016-06-02,08:00,2016-06-02,18:00,AIDAaura,Ostseekai
+2016-06-04,07:00,2016-06-04,18:00,Europa,Ostseekai
+2016-06-04,08:00,2016-06-04,18:00,AIDAvita,Ostseekai
+2016-06-04,08:00,2016-06-04,18:00,MSC Musica,Ostuferhafen
+2016-06-05,10:00,2016-06-05,17:00,Astor,Ostseekai
+2016-06-06,08:00,2016-06-06,19:00,AIDAaura,Ostseekai
+2016-06-07,07:00,2016-06-07,17:00,Zuiderdam,Ostseekai
+2016-06-07,08:00,2016-06-07,18:00,AIDAvita,Ostseekai
+2016-06-08,06:30,2016-06-08,19:00,Mein Schiff 4,Ostseekai
+2016-06-09,08:00,2016-06-09,18:00,AIDAluna,Ostseekai
+2016-06-11,06:00,2016-06-12,10:00,Ocean Gala,Ostuferhafen
+2016-06-11,08:00,2016-06-11,15:00,Ocean Majesty,Norwegenkai
+2016-06-11,10:00,2016-06-11,18:00,MSC Musica,Ostuferhafen
+2016-06-12,06:00,2016-06-12,16:00,Queen Elizabeth,Ostseekai
+2016-06-13,09:30,2016-06-13,17:00,Hamburg,Norwegenkai
+2016-06-16,08:00,2016-06-16,18:00,AIDAaura,Ostseekai
+2016-06-18,06:30,2016-06-18,19:00,Mein Schiff 4,Ostseekai
+2016-06-18,07:00,2016-06-18,18:00,AIDAaura,Schwedenkai
+2016-06-18,08:00,2016-06-18,18:00,AIDAvita,Ostseekai
+2016-06-18,08:00,2016-06-18,18:00,MSC Musica,Ostuferhafen
+2016-06-18,10:00,2016-06-18,18:00,Ocean Majesty,Norwegenkai
+2016-06-19,07:00,2016-06-19,17:00,Zuiderdam,Ostseekai
+2016-06-22,08:00,2016-06-22,17:00,Arcadia,Ostseekai
+2016-06-23,10:00,2016-06-23,17:00,Albatros,Ostseekai
+2016-06-23,14:00,2016-06-24,23:00,Mein Schiff 5,Ostseekai
+2016-06-25,08:00,2016-06-25,18:00,AIDAaura,Ostseekai
+2016-06-25,10:00,2016-06-25,18:00,MSC Musica,Ostseekai
+2016-06-26,06:30,2016-06-26,19:00,Mein Schiff 1,Ostseekai
+2016-06-26,06:30,2016-06-26,19:00,Mein Schiff 4,Ostseekai
+2016-06-26,08:00,2016-06-26,18:00,AIDAluna,Ostuferhafen
+2016-06-26,20:00,2016-06-27,20:00,Artania,Ostseekai
+2016-06-29,08:00,2016-06-29,19:00,AIDAaura,Ostseekai
+2016-06-29,08:00,2016-06-29,19:00,Mein Schiff 5,Ostseekai
+2016-06-30,07:00,2016-06-30,17:00,Koningsdam,Ostseekai
+2016-06-30,09:00,2016-06-30,15:00,Ocean Majesty,Norwegenkai
+2016-07-02,08:00,2016-07-02,18:00,AIDAvita,Ostseekai
+2016-07-02,08:00,2016-07-02,18:00,MSC Musica,Ostseekai
+2016-07-03,06:30,2016-07-03,19:00,Mein Schiff 5,Ostseekai
+2016-07-03,07:00,2016-07-03,18:00,Europa 2,Ostseekai
+2016-07-06,06:30,2016-07-06,19:00,Mein Schiff 4,Ostseekai
+2016-07-06,06:30,2016-07-06,19:00,Mein Schiff 5,Ostseekai
+2016-07-07,06:30,2016-07-07,19:00,Mein Schiff 1,Ostseekai
+2016-07-07,07:00,2016-07-07,18:00,Europa,Ostseekai
+2016-07-09,09:00,2016-07-09,20:00,Artania,Ostseekai
+2016-07-09,10:00,2016-07-09,18:00,MSC Musica,Ostseekai
+2016-07-10,06:30,2016-07-10,19:00,Mein Schiff 5,Ostseekai
+2016-07-13,07:00,2016-07-13,17:00,Zuiderdam,Ostseekai
+2016-07-13,08:00,2016-07-13,18:00,AIDAluna,Ostuferhafen
+2016-07-14,06:30,2016-07-14,19:00,Mein Schiff 5,Ostseekai
+2016-07-15,08:00,2016-07-15,17:00,Costa Pacifica,Ostseekai
+2016-07-16,06:30,2016-07-16,19:00,Mein Schiff 5,Ostseekai
+2016-07-16,08:00,2016-07-16,18:00,AIDAvita,Sartorikai
+2016-07-16,08:00,2016-07-16,18:00,MSC Musica,Ostuferhafen
+2016-07-16,08:00,2016-07-16,18:00,AIDAaura,Ostseekai
+2016-07-18,06:30,2016-07-18,19:00,Mein Schiff 1,Ostseekai
+2016-07-21,09:00,2016-07-21,19:00,Artania,Ostseekai
+2016-07-23,06:30,2016-07-23,19:00,Mein Schiff 4,Ostseekai
+2016-07-23,10:00,2016-07-23,18:00,MSC Musica,Ostseekai
+2016-07-24,06:30,2016-07-24,19:00,Mein Schiff 5,Ostseekai
+2016-07-25,07:00,2016-07-25,18:00,Europa,Ostseekai
+2016-07-26,08:00,2016-07-26,17:00,Costa Pacifica,Ostseekai
+2016-07-29,06:30,2016-07-29,19:00,Mein Schiff 1,Ostseekai
+2016-07-29,09:00,2016-07-29,18:00,Artania,Ostseekai
+2016-07-30,08:00,2016-07-30,18:00,AIDAaura,Sartorikai
+2016-07-30,08:00,2016-07-30,18:00,AIDAluna,Ostuferhafen
+2016-07-30,08:00,2016-07-30,18:00,AIDAvita,Ostseekai
+2016-07-30,08:00,2016-07-30,18:00,MSC Musica,Ostseekai
+2016-08-01,06:30,2016-08-01,19:00,Mein Schiff 5,Ostseekai
+2016-08-05,08:00,2016-08-05,17:00,Costa Pacifica,Ostseekai
+2016-08-06,06:30,2016-08-06,19:00,Mein Schiff 4,Ostseekai
+2016-08-06,08:00,2016-08-06,18:00,AIDAluna,Ostuferhafen
+2016-08-06,08:00,2016-08-06,18:00,MSC Musica,Ostseekai
+2016-08-11,06:30,2016-08-11,19:00,Mein Schiff 5,Ostseekai
+2016-08-13,08:00,2016-08-13,18:00,AIDAluna,Ostuferhafen
+2016-08-13,08:00,2016-08-13,18:00,AIDAvita,Sartorikai
+2016-08-13,08:00,2016-08-13,18:00,MSC Musica,Ostseekai
+2016-08-13,08:00,2016-08-13,17:00,Queen Elizabeth,Ostseekai
+2016-08-14,06:30,2016-08-14,19:00,Mein Schiff 4,Ostseekai
+2016-08-17,08:00,2016-08-17,17:00,Costa Pacifica,Ostseekai
+2016-08-18,07:00,2016-08-18,17:00,Zuiderdam,Ostseekai
+2016-08-20,08:00,2016-08-20,18:00,AIDAaura,Sartorikai
+2016-08-20,08:00,2016-08-20,18:00,AIDAluna,Ostseekai
+2016-08-20,08:00,2016-08-20,18:00,MSC Musica,Ostseekai
+2016-08-21,10:30,2016-08-21,17:00,Astor,Norwegenkai
+2016-08-22,06:30,2016-08-22,19:00,Mein Schiff 4,Ostseekai
+2016-08-22,06:30,2016-08-22,19:00,Mein Schiff 5,Ostseekai
+2016-08-24,08:00,2016-08-24,18:00,AIDAluna,Ostseekai
+2016-08-26,09:30,2016-08-26,15:30,Hamburg,Norwegenkai
+2016-08-27,08:00,2016-08-27,18:00,AIDAaura,Sartorikai
+2016-08-27,08:00,2016-08-27,18:00,AIDAvita,Ostseekai
+2016-08-27,08:00,2016-08-27,18:00,MSC Musica,Ostseekai
+2016-08-28,08:00,2016-08-28,17:00,Costa Pacifica,Ostseekai
+2016-08-29,08:00,2016-08-29,15:00,Astor,Norwegenkai
+2016-08-30,06:30,2016-08-30,19:00,Mein Schiff 4,Ostseekai
+2016-09-03,10:00,2016-09-03,18:00,MSC Musica,Ostseekai
+2016-09-05,08:00,2016-09-05,18:00,AIDAaura,Ostseekai
+2016-09-06,06:30,2016-09-06,19:00,Mein Schiff 4,Ostseekai
+2016-09-06,08:00,2016-09-06,17:00,Costa Pacifica,Ostseekai
+2016-09-07,06:30,2016-09-07,19:00,Mein Schiff 1,Ostseekai
+2016-09-10,08:00,2016-09-10,18:00,AIDAaura,Sartorikai
+2016-09-10,08:00,2016-09-10,18:00,AIDAvita,Ostseekai
+2016-09-10,10:00,2016-09-10,18:00,MSC Musica,Ostseekai
+2016-09-12,08:00,2016-09-12,18:00,AIDAaura,Ostseekai
+2016-09-15,07:00,2016-09-15,17:00,Koningsdam,Ostseekai
+2016-09-16,08:00,2016-09-16,18:00,AIDAaura,Ostseekai
+2016-09-17,06:30,2016-09-17,19:00,Mein Schiff 4,Ostseekai
+2016-09-20,08:00,2016-09-20,18:00,AIDAaura,Ostseekai
+2016-09-24,08:00,2016-09-24,18:00,AIDAaura,Ostseekai
+2016-09-24,08:00,2016-09-24,20:00,AIDAvita,Ostseekai
+2016-09-27,08:00,2016-09-27,18:00,AIDAaura,Ostseekai
+2016-09-28,08:00,2016-09-28,18:00,AIDAaura,Ostseekai
+2016-10-08,08:00,2016-10-08,16:00,AIDAvita,Ostseekai
+2017-04-09,08:00,2017-04-09,17:00,AIDAcara,Ostseekai
+2017-04-16,08:00,2017-04-16,17:00,AIDAcara,Ostseekai
+2017-04-23,08:00,2017-04-23,17:00,AIDAcara,Ostseekai
+2017-04-25,02:00,2017-04-25,17:00,Astor,Norwegenkai
+2017-04-29,10:00,2017-04-29,18:00,MSC Fantasia,Ostseekai
+2017-04-30,08:00,2017-04-30,17:00,AIDAcara,Ostseekai
+2017-05-06,10:00,2017-05-06,18:00,MSC Fantasia,Ostseekai
+2017-05-06,11:00,2017-05-06,21:00,Zuiderdam,Ostseekai
+2017-05-07,08:00,2017-05-07,20:00,AIDAcara,Ostseekai
+2017-05-11,06:30,2017-05-11,20:00,Mein Schiff 6,Ostseekai
+2017-05-12,05:30,2017-05-12,19:00,Le Soleal,Norwegenkai
+2017-05-13,10:00,2017-05-13,19:00,MSC Fantasia,Ostseekai
+2017-05-16,08:00,2017-05-16,19:00,Mein Schiff 6,Ostseekai
+2017-05-17,10:00,2017-05-17,15:00,Ocean Majesty,Norwegenkai
+2017-05-18,08:00,2017-05-18,18:00,AIDAluna,Ostseekai
+2017-05-19,06:30,2017-05-19,19:00,Mein Schiff 3,Ostseekai
+2017-05-19,06:30,2017-05-19,19:00,Mein Schiff 6,Ostseekai
+2017-05-20,10:00,2017-05-20,18:00,MSC Fantasia,Ostseekai
+2017-05-21,08:00,2017-05-21,18:00,AIDAcara,Ostseekai
+2017-05-22,08:00,2017-05-22,18:00,AIDAluna,Ostseekai
+2017-05-23,06:30,2017-05-23,19:00,Mein Schiff 6,Ostseekai
+2017-05-23,08:00,2017-05-23,18:00,AIDAvita,Ostseekai
+2017-05-26,08:00,2017-05-26,17:00,Hamburg,Ostseekai
+2017-05-27,06:30,2017-05-27,19:00,Mein Schiff 3,Ostseekai
+2017-05-27,08:00,2017-05-27,18:00,AIDAvita,Ostseekai
+2017-05-27,10:00,2017-05-27,18:00,MSC Fantasia,Ostuferhafen
+2017-05-28,06:30,2017-05-28,19:00,Mein Schiff 6,Ostseekai
+2017-05-30,11:00,2017-05-30,21:00,Zuiderdam,Ostseekai
+2017-05-31,08:00,2017-05-31,18:00,AIDAvita,Ostseekai
+2017-06-01,07:00,2017-06-01,17:00,Koningsdam,Ostseekai
+2017-06-03,06:30,2017-06-03,19:00,Mein Schiff 6,Ostseekai
+2017-06-03,08:00,2017-06-03,18:00,AIDAvita,Ostseekai
+2017-06-03,09:00,2017-06-03,13:00,Ocean Majesty,Norwegenkai
+2017-06-03,10:00,2017-06-03,18:00,MSC Fantasia,Ostuferhafen
+2017-06-04,08:00,2017-06-04,18:00,AIDAcara,Ostseekai
+2017-06-06,06:30,2017-06-06,19:00,Mein Schiff 3,Ostseekai
+2017-06-06,08:30,2017-06-06,17:00,Hamburg,Ostseekai
+2017-06-08,08:00,2017-06-08,18:00,AIDAluna,Ostseekai
+2017-06-10,08:00,2017-06-10,15:00,Ocean Majesty,Norwegenkai
+2017-06-10,10:00,2017-06-10,18:00,MSC Fantasia,Ostseekai
+2017-06-11,11:00,2017-06-11,21:00,Zuiderdam,Ostseekai
+2017-06-14,06:30,2017-06-14,19:00,Mein Schiff 3,Ostseekai
+2017-06-14,06:30,2017-06-14,19:00,Mein Schiff 6,Ostseekai
+2017-06-17,08:00,2017-06-17,18:00,AIDAvita,Ostseekai
+2017-06-17,10:00,2017-06-17,18:00,MSC Fantasia,Ostseekai
+2017-06-18,06:30,2017-06-18,19:00,Mein Schiff 6,Ostseekai
+2017-06-18,08:00,2017-06-18,18:00,AIDAcara,Ostseekai
+2017-06-21,08:00,2017-06-21,17:00,Queen Elizabeth,Ostseekai
+2017-06-21,09:00,2017-06-21,17:00,Arcadia,Ostseekai
+2017-06-21,09:00,2017-06-21,17:00,Ocean Majesty,Norwegenkai
+2017-06-22,08:00,2017-06-22,18:00,AIDAbella,Ostseekai
+2017-06-23,09:00,2017-06-23,14:00,Albatros,Ostseekai
+2017-06-23,13:00,2017-06-23,22:00,Black Watch,Ostseekai
+2017-06-24,10:00,2017-06-24,18:00,MSC Fantasia,Ostseekai
+2017-06-25,08:00,2017-06-25,18:00,AIDAluna,Ostseekai
+2017-06-26,08:00,2017-06-26,18:00,AIDAbella,Ostseekai
+2017-06-26,10:00,2017-06-26,17:00,Hamburg,Ostseekai
+2017-06-28,06:30,2017-06-28,19:00,Mein Schiff 3,Ostseekai
+2017-06-28,06:30,2017-06-28,19:00,Mein Schiff 6,Ostseekai
+2017-06-30,08:00,2017-06-30,18:00,AIDAbella,Ostseekai
+2017-07-01,08:00,2017-07-01,18:00,AIDAvita,Ostseekai
+2017-07-01,10:00,2017-07-01,18:00,MSC Fantasia,Ostseekai
+2017-07-02,08:00,2017-07-02,18:00,AIDAcara,Ostseekai
+2017-07-03,10:00,2017-07-03,16:00,Ocean Majesty,Norwegenkai
+2017-07-05,11:00,2017-07-05,21:00,Zuiderdam,Ostseekai
+2017-07-07,08:00,2017-07-07,18:00,AIDAbella,Ostseekai
+2017-07-07,08:30,2017-07-07,16:00,Hamburg,Ostseekai
+2017-07-08,06:30,2017-07-08,06:00,Mein Schiff 6,Ostseekai
+2017-07-08,10:00,2017-07-08,18:00,MSC Fantasia,Ostseekai
+2017-07-10,09:00,2017-07-10,18:00,Deutschland,Ostseekai
+2017-07-11,09:00,2017-07-11,18:00,Artania,Ostseekai
+2017-07-12,08:00,2017-07-12,18:00,AIDAluna,Ostseekai
+2017-07-14,08:00,2017-07-14,18:00,AIDAbella,Ostseekai
+2017-07-15,06:30,2017-07-15,19:00,Mein Schiff 3,Ostseekai
+2017-07-15,08:00,2017-07-15,18:00,AIDAvita,Sartorikai
+2017-07-15,10:00,2017-07-15,18:00,MSC Fantasia,Ostseekai
+2017-07-18,06:30,2017-07-18,19:00,Mein Schiff 6,Ostseekai
+2017-07-20,09:00,2017-07-20,18:00,Artania,Ostseekai
+2017-07-22,10:00,2017-07-22,18:00,MSC Fantasia,Ostseekai
+2017-07-24,08:00,2017-07-24,18:00,AIDAbella,Ostseekai
+2017-07-26,06:30,2017-07-26,19:00,Mein Schiff 6,Ostseekai
+2017-07-26,09:00,2017-07-26,17:00,Costa Pacifica,Ostseekai
+2017-07-28,06:30,2017-07-28,19:00,Mein Schiff 3,Ostseekai
+2017-07-29,08:00,2017-07-29,18:00,AIDAluna,Ostseekai
+2017-07-29,08:00,2017-07-29,18:00,AIDAvita,Sartorikai
+2017-07-29,10:00,2017-07-29,18:00,MSC Fantasia,Ostseekai
+2017-08-01,07:00,2017-08-01,18:00,Europa,Ostseekai
+2017-08-02,08:00,2017-08-02,18:00,AIDAbella,Ostseekai
+2017-08-03,06:30,2017-08-03,19:00,Mein Schiff 6,Ostseekai
+2017-08-05,06:30,2017-08-05,19:00,Mein Schiff 3,Ostseekai
+2017-08-05,08:00,2017-08-05,18:00,AIDAluna,Ostseekai
+2017-08-05,10:00,2017-08-05,18:00,MSC Fantasia,Ostuferhafen
+2017-08-06,09:00,2017-08-06,17:00,Costa Pacifica,Ostseekai
+2017-08-11,08:00,2017-08-11,18:00,AIDAbella,Ostseekai
+2017-08-11,10:30,2017-08-11,17:00,Berlin,Ostseekai
+2017-08-12,08:00,2017-08-12,18:00,AIDAluna,Ostseekai
+2017-08-12,08:00,2017-08-12,18:00,AIDAvita,Ostseekai
+2017-08-12,10:00,2017-08-12,18:00,MSC Fantasia,Ostuferhafen
+2017-08-12,11:00,2017-08-12,21:00,Zuiderdam,Ostseekai
+2017-08-13,06:30,2017-08-13,19:00,Mein Schiff 6,Ostseekai
+2017-08-13,08:00,2017-08-13,18:00,Astor,Norwegenkai
+2017-08-16,06:30,2017-08-16,19:00,Mein Schiff 3,Ostseekai
+2017-08-16,13:30,2017-08-16,22:00,Balmoral,Ostseekai
+2017-08-17,09:00,2017-08-17,17:00,Costa Pacifica,Ostseekai
+2017-08-19,08:00,2017-08-19,18:00,AIDAluna,Ostseekai
+2017-08-19,10:00,2017-08-19,18:00,MSC Fantasia,Ostseekai
+2017-08-20,07:30,2017-08-20,16:00,Berlin,Ostseekai
+2017-08-21,08:00,2017-08-21,18:00,AIDAbella,Ostseekai
+2017-08-23,08:00,2017-08-23,18:00,AIDAluna,Ostseekai
+2017-08-24,06:30,2017-08-24,19:00,Mein Schiff 3,Ostseekai
+2017-08-26,08:00,2017-08-26,18:00,AIDAvita,Ostseekai
+2017-08-26,10:00,2017-08-26,18:00,MSC Fantasia,Ostseekai
+2017-08-28,09:00,2017-08-28,17:00,Costa Pacifica,Ostseekai
+2017-08-29,08:00,2017-08-29,15:00,Ocean Majesty,Norwegenkai
+2017-09-01,06:30,2017-09-01,19:00,Mein Schiff 3,Ostseekai
+2017-09-02,10:00,2017-09-02,18:00,MSC Fantasia,Ostseekai
+2017-09-05,06:30,2017-09-05,19:00,Mein Schiff 3,Ostseekai
+2017-09-06,07:00,2017-09-06,19:00,Europa 2,Ostseekai
+2017-09-08,09:00,2017-09-08,17:00,Costa Pacifica,Ostseekai
+2017-09-09,08:00,2017-09-09,18:00,AIDAvita,Ostseekai
+2017-09-09,10:00,2017-09-09,18:00,MSC Fantasia,Ostseekai
+2017-09-13,07:00,2017-09-13,18:00,Europa,Ostseekai
+2017-09-13,08:00,2017-09-13,18:00,AIDAvita,Ostseekai
+2017-09-14,07:00,2017-09-14,17:00,Koningsdam,Ostseekai
+2017-09-16,08:00,2017-09-16,18:00,AIDAvita,Ostseekai
+2017-09-16,10:00,2017-09-16,18:00,MSC Fantasia,Ostseekai
+2017-09-20,08:00,2017-09-20,18:00,AIDAvita,Ostseekai
+2017-09-23,08:00,2017-09-23,18:00,AIDAvita,Ostseekai
+2017-09-24,08:00,2017-09-24,18:00,AIDAcara,Ostseekai
+2017-09-27,08:00,2017-09-27,18:00,AIDAvita,Ostseekai
+2017-09-30,08:00,2017-09-30,18:00,AIDAvita,Ostseekai
+2017-10-02,08:00,2017-10-02,18:00,AIDAcara,Ostseekai
+2017-10-02,08:00,2017-10-02,14:00,Black Watch,Ostseekai
+2017-10-04,08:00,2017-10-04,18:00,AIDAvita,Ostseekai
+2017-10-07,08:00,2017-10-07,18:00,AIDAvita,Ostseekai
+2017-10-09,08:00,2017-10-09,18:00,AIDAcara,Ostseekai
+2017-10-14,08:00,2017-10-14,18:00,AIDAvita,Ostseekai
+2017-10-21,08:00,2017-10-21,18:00,AIDAvita,Ostseekai
+2018-04-06,11:30,2018-04-06,23:00,Boudicca,Ostseekai
+2018-04-08,08:00,2018-04-08,18:00,AIDAcara,Ostseekai
+2018-04-15,08:00,2018-04-15,18:00,AIDAcara,Ostseekai
+2018-04-22,08:00,2018-04-22,18:00,AIDAcara,Ostseekai
+2018-04-26,08:00,2018-04-26,18:00,AIDAluna,Ostseekai
+2018-04-27,06:30,2018-04-27,23:00,Mein Schiff 1,Ostseekai
+2018-04-28,08:00,2018-04-28,18:00,AIDAluna,Ostseekai
+2018-04-28,10:00,2018-04-28,18:00,MSC Preziosa,Ostseekai
+2018-04-29,06:30,2018-04-29,19:00,Mein Schiff 1,Ostseekai
+2018-04-29,08:00,2018-04-29,18:00,AIDAcara,Ostseekai
+2018-05-04,06:30,2018-05-04,19:00,Mein Schiff 1,Ostseekai
+2018-05-04,12:30,2018-05-04,20:30,Zenith,Ostseekai
+2018-05-05,08:00,2018-05-05,18:00,AIDAluna,Ostseekai
+2018-05-05,10:00,2018-05-05,18:00,MSC Preziosa,Ostseekai
+2018-05-09,08:00,2018-05-09,18:00,AIDAbella,Ostseekai
+2018-05-11,08:00,2018-05-11,15:00,Ocean Majesty,Norwegenkai
+2018-05-12,08:00,2018-05-12,18:00,AIDAluna,Ostseekai
+2018-05-12,10:00,2018-05-12,18:00,MSC Preziosa,Ostseekai
+2018-05-13,08:00,2018-05-13,18:00,AIDAbella,Ostseekai
+2018-05-13,08:00,2018-05-13,18:00,AIDAcara,Ostseekai
+2018-05-15,06:30,2018-05-15,19:00,Mein Schiff 4,Ostseekai
+2018-05-17,08:00,2018-05-17,17:00,Saga Sapphire,Ostseekai
+2018-05-17,14:00,2018-05-17,18:45,Le Soleal,Ostseekai
+2018-05-19,06:30,2018-05-19,19:00,Mein Schiff 1,Ostseekai
+2018-05-19,08:00,2018-05-19,16:00,Zuiderdam,Ostseekai
+2018-05-19,10:00,2018-05-19,18:00,MSC Preziosa,Ostuferhafen
+2018-05-19,14:30,2018-05-19,22:00,AIDAluna,Norwegenkai
+2018-05-20,08:00,2018-05-20,18:00,AIDAbella,Ostseekai
+2018-05-21,08:00,2018-05-21,18:00,AIDAluna,Ostseekai
+2018-05-21,08:00,2018-05-21,18:00,Ocean Majesty,Norwegenkai
+2018-05-21,09:00,2018-05-21,17:00,Queen Elizabeth,Ostseekai
+2018-05-23,06:30,2018-05-23,19:00,Mein Schiff 4,Ostseekai
+2018-05-25,08:00,2018-05-25,17:00,Astor,Norwegenkai
+2018-05-26,10:00,2018-05-26,18:00,MSC Preziosa,Ostseekai
+2018-05-27,08:00,2018-05-27,18:00,AIDAbella,Ostseekai
+2018-05-27,08:00,2018-05-27,18:00,AIDAcara,Ostseekai
+2018-05-29,06:30,2018-05-29,19:00,Mein Schiff 1,Ostseekai
+2018-05-29,08:00,2018-05-29,18:00,AIDAaura,Ostseekai
+2018-05-31,06:30,2018-05-31,19:00,Mein Schiff 4,Ostseekai
+2018-05-31,07:00,2018-05-31,17:00,Koningsdam,Ostseekai
+2018-06-01,06:30,2018-06-01,19:00,Mein Schiff 1,Ostseekai
+2018-06-02,08:00,2018-06-02,18:00,Ocean Majesty,Norwegenkai
+2018-06-02,10:00,2018-06-02,18:00,MSC Preziosa,Ostseekai
+2018-06-03,08:00,2018-06-03,18:00,AIDAbella,Ostseekai
+2018-06-03,10:00,2018-06-03,17:00,Saga Pearl II,Ostseekai
+2018-06-04,05:00,2018-06-04,23:00,Balmoral,Ostseekai
+2018-06-06,08:00,2018-06-06,18:00,AIDAcara,Ostseekai
+2018-06-07,08:00,2018-06-07,18:00,AIDAluna,Ostseekai
+2018-06-09,06:30,2018-06-09,19:00,Mein Schiff 1,Ostseekai
+2018-06-09,08:00,2018-06-09,15:00,Ocean Majesty,Norwegenkai
+2018-06-09,08:00,2018-06-09,18:00,AIDAcara,Ostseekai
+2018-06-09,10:00,2018-06-09,18:00,MSC Preziosa,Ostuferhafen
+2018-06-10,08:00,2018-06-10,18:00,AIDAbella,Ostseekai
+2018-06-11,06:30,2018-06-11,19:00,Mein Schiff 4,Ostseekai
+2018-06-12,08:00,2018-06-12,16:00,Zuiderdam,Ostseekai
+2018-06-16,08:00,2018-06-16,18:00,AIDAaura,Ostseekai
+2018-06-16,10:00,2018-06-16,18:00,MSC Preziosa,Ostseekai
+2018-06-17,06:30,2018-06-17,19:00,Mein Schiff 1,Ostseekai
+2018-06-17,08:00,2018-06-17,18:00,AIDAbella,Ostuferhafen
+2018-06-17,08:00,2018-06-17,18:00,AIDAcara,Ostseekai
+2018-06-19,08:00,2018-06-19,16:00,Ocean Majesty,Norwegenkai
+2018-06-23,10:00,2018-06-23,18:00,MSC Preziosa,Ostseekai
+2018-06-23,13:30,2018-06-23,23:59,Boudicca,Ostseekai
+2018-06-23,19:00,2018-06-24,23:00,Artania,Ostseekai
+2018-06-24,08:00,2018-06-24,18:00,AIDAbella,Ostuferhafen
+2018-06-24,08:00,2018-06-24,18:00,AIDAluna,Ostseekai
+2018-06-25,06:30,2018-06-25,19:00,Mein Schiff 4,Ostseekai
+2018-06-26,08:00,2018-06-26,17:00,Hamburg,Ostseekai
+2018-06-27,06:30,2018-06-27,19:00,Mein Schiff 1,Ostseekai
+2018-06-30,08:00,2018-06-30,18:00,AIDAaura,Ostseekai
+2018-06-30,10:00,2018-06-30,18:00,MSC Preziosa,Ostseekai
+2018-07-01,08:00,2018-07-01,18:00,AIDAbella,Ostseekai
+2018-07-01,08:00,2018-07-01,18:00,AIDAcara,Ostseekai
+2018-07-01,09:00,2018-07-01,15:00,Ocean Majesty,Norwegenkai
+2018-07-03,08:00,2018-07-03,17:00,Viking Sun,Ostseekai
+2018-07-05,06:30,2018-07-05,19:00,Mein Schiff 1,Ostseekai
+2018-07-06,06:30,2018-07-06,19:00,Mein Schiff 4,Ostseekai
+2018-07-06,08:00,2018-07-06,16:00,Zuiderdam,Ostseekai
+2018-07-06,09:00,2018-07-06,18:00,Artania,Ostuferhafen
+2018-07-07,08:30,2018-07-07,17:00,Hamburg,Ostseekai
+2018-07-07,10:00,2018-07-07,18:00,MSC Preziosa,Ostseekai
+2018-07-08,08:00,2018-07-08,18:00,AIDAbella,Ostseekai
+2018-07-09,07:00,2018-07-09,18:00,Europa,Ostseekai
+2018-07-11,08:00,2018-07-11,18:00,AIDAluna,Ostseekai
+2018-07-11,09:00,2018-07-11,15:00,Ocean Majesty,Norwegenkai
+2018-07-14,08:00,2018-07-14,18:00,AIDAaura,Ostseekai
+2018-07-14,10:00,2018-07-14,18:00,MSC Preziosa,Ostseekai
+2018-07-15,06:30,2018-07-15,19:00,Mein Schiff 1,Ostseekai
+2018-07-15,08:00,2018-07-15,18:00,AIDAbella,Ostseekai
+2018-07-17,06:30,2018-07-17,19:00,Mein Schiff 4,Ostseekai
+2018-07-17,09:00,2018-07-17,17:00,Queen Victoria,Ostseekai
+2018-07-18,08:00,2018-07-18,16:00,Hamburg,Ostseekai
+2018-07-20,09:00,2018-07-20,17:00,Costa Pacifica,Ostseekai
+2018-07-21,10:00,2018-07-21,18:00,MSC Preziosa,Ostseekai
+2018-07-22,08:00,2018-07-22,18:00,AIDAbella,Ostseekai
+2018-07-23,06:30,2018-07-23,19:00,Mein Schiff 1,Ostseekai
+2018-07-28,08:00,2018-07-28,18:00,AIDAaura,Sartorikai
+2018-07-28,08:00,2018-07-28,18:00,AIDAluna,Ostseekai
+2018-07-28,10:00,2018-07-28,18:00,MSC Preziosa,Ostseekai
+2018-07-29,06:30,2018-07-29,19:00,Mein Schiff 4,Ostseekai
+2018-07-29,08:00,2018-07-29,18:00,AIDAbella,Ostseekai
+2018-07-30,07:00,2018-07-30,18:00,Europa,Ostseekai
+2018-07-30,08:00,2018-07-30,16:00,Zuiderdam,Ostseekai
+2018-07-30,22:00,2018-07-31,16:30,Astor,Norwegenkai
+2018-07-31,06:30,2018-07-31,19:00,Mein Schiff 1,Ostseekai
+2018-07-31,09:00,2018-07-31,17:00,Costa Pacifica,Ostseekai
+2018-08-04,08:00,2018-08-04,18:00,AIDAluna,Ostseekai
+2018-08-04,10:00,2018-08-04,18:00,MSC Preziosa,Ostseekai
+2018-08-05,08:00,2018-08-05,18:00,AIDAbella,Ostseekai
+2018-08-10,06:30,2018-08-10,19:00,Mein Schiff 1,Ostseekai
+2018-08-11,08:00,2018-08-11,18:00,AIDAaura,Sartorikai
+2018-08-11,08:00,2018-08-11,18:00,AIDAluna,Ostseekai
+2018-08-11,09:00,2018-08-11,17:00,Costa Pacifica,Ostseekai
+2018-08-11,10:00,2018-08-11,18:00,MSC Preziosa,Ostuferhafen
+2018-08-11,10:30,2018-08-11,18:00,Astor,Norwegenkai
+2018-08-12,06:30,2018-08-12,19:00,Mein Schiff 4,Ostseekai
+2018-08-12,08:00,2018-08-12,18:00,AIDAbella,Ostseekai
+2018-08-17,08:00,2018-08-17,17:00,Astor,Norwegenkai
+2018-08-18,08:00,2018-08-18,18:00,AIDAluna,Ostseekai
+2018-08-18,10:00,2018-08-18,18:00,MSC Preziosa,Ostseekai
+2018-08-19,08:00,2018-08-19,18:00,AIDAbella,Ostseekai
+2018-08-20,06:30,2018-08-20,19:00,Mein Schiff 1,Ostseekai
+2018-08-20,07:00,2018-08-20,18:00,Europa 2,Ostseekai
+2018-08-22,09:00,2018-08-22,17:00,Costa Pacifica,Ostseekai
+2018-08-23,06:30,2018-08-23,19:00,Mein Schiff 4,Ostseekai
+2018-08-23,08:00,2018-08-23,16:00,Zuiderdam,Ostseekai
+2018-08-25,08:00,2018-08-25,18:00,AIDAaura,Sartorikai
+2018-08-25,08:00,2018-08-25,18:00,AIDAluna,Ostseekai
+2018-08-25,10:00,2018-08-25,18:00,MSC Preziosa,Ostseekai
+2018-08-26,08:00,2018-08-26,18:00,AIDAbella,Ostseekai
+2018-08-31,06:30,2018-08-31,19:00,Mein Schiff 4,Ostseekai
+2018-09-01,10:00,2018-09-01,18:00,MSC Preziosa,Ostseekai
+2018-09-02,08:00,2018-09-02,18:00,AIDAbella,Ostseekai
+2018-09-02,09:00,2018-09-02,17:00,Costa Pacifica,Ostseekai
+2018-09-06,07:00,2018-09-06,17:00,Berlin,Ostseekai
+2018-09-08,08:00,2018-09-08,18:00,AIDAaura,Ostseekai
+2018-09-08,10:00,2018-09-08,18:00,MSC Preziosa,Ostseekai
+2018-09-09,08:00,2018-09-09,18:00,AIDAbella,Ostseekai
+2018-09-10,08:00,2018-09-10,16:00,Berlin,Norwegenkai
+2018-09-10,13:30,2018-09-11,07:00,Saga Sapphire,Ostseekai
+2018-09-11,09:00,2018-09-11,17:00,Aurora,Ostseekai
+2018-09-13,07:00,2018-09-13,17:00,Koningsdam,Ostseekai
+2018-09-16,08:00,2018-09-16,18:00,AIDAbella,Ostseekai
+2018-09-17,08:00,2018-09-17,18:00,AIDAaura,Ostseekai
+2018-09-23,08:00,2018-09-23,18:00,AIDAbella,Ostseekai
+2018-09-26,08:00,2018-09-26,18:00,AIDAvita,Ostseekai
+2018-09-27,08:00,2018-09-27,18:00,AIDAaura,Ostseekai
+2018-09-30,08:00,2018-09-30,18:00,AIDAbella,Ostseekai
+2018-10-02,08:00,2018-10-02,17:00,Viking Sky,Ostseekai
+2018-10-06,03:30,2018-10-06,23:00,Saga Pearl II,Ostseekai
+2018-10-06,08:00,2018-10-06,18:00,AIDAaura,Ostseekai
+2018-10-07,08:00,2018-10-07,18:00,AIDAbella,Ostseekai
+2018-10-14,08:00,2018-10-14,18:00,AIDAbella,Ostseekai
+2018-10-21,08:00,2018-10-21,18:00,AIDAbella,Ostseekai
+2018-10-24,08:30,2018-10-24,23:00,Balmoral,Ostseekai
+2018-10-28,08:00,2018-10-28,18:00,AIDAbella,Ostseekai
+2018-10-30,08:00,2018-10-30,18:00,Braemar,Ostseekai
+2019-01-05,09:30,2019-01-23,19:00,Mein Schiff 2,Ostseekai
+2019-04-07,08:00,2019-04-07,17:00,AIDAcara,Ostseekai
+2019-04-12,08:00,2019-04-12,17:00,Viking Sky,Ostseekai
+2019-04-14,08:00,2019-04-14,18:00,AIDAcara,Ostseekai
+2019-04-20,08:00,2019-04-20,18:00,Viking Sky,Ostseekai
+2019-04-21,08:00,2019-04-21,18:00,AIDAcara,Ostseekai
+2019-04-24,06:00,2019-04-24,17:00,Astor,Ostseekai
+2019-04-27,07:00,2019-04-27,19:00,MSC Meraviglia,Ostuferhafen
+2019-04-28,08:00,2019-04-28,18:00,AIDAcara,Ostseekai
+2019-05-04,07:00,2019-05-04,19:00,MSC Meraviglia,Ostuferhafen
+2019-05-09,09:00,2019-05-09,17:00,Queen Victoria,Ostseekai
+2019-05-10,06:30,2019-05-10,19:00,Mein Schiff 1,Ostseekai
+2019-05-10,08:00,2019-05-11,06:00,Saga Sapphire,Ostseekai
+2019-05-11,07:00,2019-05-11,19:00,MSC Meraviglia,Ostuferhafen
+2019-05-11,08:00,2019-05-11,18:00,AIDAcara,Ostseekai
+2019-05-13,08:00,2019-05-13,17:00,Hamburg,Ostseekai
+2019-05-14,06:30,2019-05-14,19:00,Mein Schiff 1,Ostseekai
+2019-05-14,08:00,2019-05-14,18:00,AIDAluna,Ostseekai
+2019-05-16,07:00,2019-05-16,17:00,Zuiderdam,Ostseekai
+2019-05-16,08:00,2019-05-16,18:00,AIDAluna,Ostseekai
+2019-05-17,08:00,2019-05-17,18:00,AIDAprima,Ostseekai
+2019-05-18,07:00,2019-05-18,19:00,MSC Meraviglia,Ostuferhafen
+2019-05-19,06:30,2019-05-19,19:00,Mein Schiff 1,Ostseekai
+2019-05-20,06:30,2019-05-20,19:00,Mein Schiff 4,Ostseekai
+2019-05-20,08:00,2019-05-20,18:00,AIDAluna,Ostseekai
+2019-05-22,08:00,2019-05-22,18:00,AIDAprima,Ostseekai
+2019-05-24,06:30,2019-05-24,19:00,Mein Schiff 4,Ostseekai
+2019-05-24,07:00,2019-05-24,17:00,Nieuw Statendam,Ostseekai
+2019-05-24,12:30,2019-05-24,15:30,Ocean Majesty,Norwegenkai
+2019-05-26,07:00,2019-05-26,19:00,MSC Meraviglia,Ostuferhafen
+2019-05-27,08:00,2019-05-27,18:00,AIDAcara,Ostseekai
+2019-05-28,06:30,2019-05-28,19:00,Mein Schiff 1,Ostseekai
+2019-05-28,08:00,2019-05-28,18:00,AIDAprima,Ostseekai
+2019-05-29,06:30,2019-05-29,19:00,Mein Schiff 4,Ostseekai
+2019-05-30,08:00,2019-05-30,18:00,AIDAbella,Ostseekai
+2019-05-31,08:00,2019-05-31,15:30,Ocean Majesty,Norwegenkai
+2019-06-01,07:00,2019-06-01,19:00,MSC Meraviglia,Ostuferhafen
+2019-06-01,08:00,2019-06-01,18:00,AIDAprima,Ostseekai
+2019-06-02,08:00,2019-06-02,18:00,AIDAbella,Ostseekai
+2019-06-02,08:00,2019-06-02,16:30,Hamburg,Ostseekai
+2019-06-05,08:00,2019-06-05,18:00,AIDAcara,Ostseekai
+2019-06-06,06:30,2019-06-06,19:00,Mein Schiff 1,Ostseekai
+2019-06-06,08:00,2019-06-06,18:00,AIDAluna,Ostseekai
+2019-06-06,08:00,2019-06-06,15:00,Ocean Majesty,Norwegenkai
+2019-06-07,08:00,2019-06-07,17:00,Costa Pacifica,Ostseekai
+2019-06-08,06:30,2019-06-08,19:00,Mein Schiff 4,Ostseekai
+2019-06-08,07:00,2019-06-08,19:00,MSC Meraviglia,Ostuferhafen
+2019-06-08,08:00,2019-06-08,18:00,AIDAprima,Ostseekai
+2019-06-09,08:00,2019-06-09,16:00,Zuiderdam,Ostseekai
+2019-06-10,06:30,2019-06-10,19:00,Mein Schiff 1,Ostseekai
+2019-06-13,09:00,2019-06-13,17:00,Hamburg,Ostseekai
+2019-06-15,07:00,2019-06-15,19:00,MSC Meraviglia,Ostuferhafen
+2019-06-15,08:00,2019-06-15,18:00,AIDAcara,Ostseekai
+2019-06-15,08:00,2019-06-15,18:00,AIDAprima,Ostseekai
+2019-06-16,08:00,2019-06-16,15:00,Ocean Majesty,Norwegenkai
+2019-06-16,08:00,2019-06-16,18:00,AIDAbella,Ostseekai
+2019-06-18,08:00,2019-06-18,17:00,Costa Pacifica,Ostseekai
+2019-06-20,06:30,2019-06-20,19:00,Mein Schiff 1,Ostseekai
+2019-06-22,06:30,2019-06-22,19:00,Mein Schiff 4,Ostseekai
+2019-06-22,07:00,2019-06-22,19:00,MSC Meraviglia,Ostuferhafen
+2019-06-22,08:00,2019-06-22,18:00,AIDAprima,Ostseekai
+2019-06-23,08:00,2019-06-23,18:00,AIDAluna,Ostseekai
+2019-06-23,09:00,2019-06-23,15:00,Amadea,Norwegenkai
+2019-06-23,14:00,2019-06-23,23:00,Artania,Ostseekai
+2019-06-24,08:30,2019-06-24,17:00,Hamburg,Ostseekai
+2019-06-25,13:00,2019-06-25,23:00,Albatros,Ostseekai
+2019-06-28,08:00,2019-06-28,17:00,Costa Pacifica,Ostseekai
+2019-06-29,07:00,2019-06-29,19:00,MSC Meraviglia,Ostuferhafen
+2019-06-29,08:00,2019-06-29,18:00,AIDAcara,Ostseekai
+2019-06-29,08:00,2019-06-29,18:00,AIDAprima,Ostseekai
+2019-06-30,06:30,2019-06-30,19:00,Mein Schiff 4,Ostseekai
+2019-06-30,08:00,2019-06-30,18:00,AIDAbella,Ostseekai
+2019-07-01,06:30,2019-07-01,19:00,Mein Schiff 1,Ostseekai
+2019-07-01,09:00,2019-07-01,16:00,Ocean Majesty,Norwegenkai
+2019-07-03,08:00,2019-07-03,17:00,Boudicca,Ostseekai
+2019-07-04,08:00,2019-07-04,16:00,Zuiderdam,Ostseekai
+2019-07-06,07:00,2019-07-06,19:00,MSC Meraviglia,Ostuferhafen
+2019-07-06,08:00,2019-07-06,18:00,AIDAprima,Ostseekai
+2019-07-09,09:00,2019-07-09,17:30,Costa Pacifica,Ostseekai
+2019-07-09,09:00,2019-07-09,20:00,Artania,Ostseekai
+2019-07-10,08:00,2019-07-10,18:00,AIDAluna,Ostseekai
+2019-07-12,10:00,2019-07-12,15:00,Ocean Majesty,Norwegenkai
+2019-07-13,06:30,2019-07-13,19:00,Mein Schiff 1,Ostseekai
+2019-07-13,07:00,2019-07-13,19:00,MSC Meraviglia,Ostuferhafen
+2019-07-13,08:00,2019-07-13,18:00,AIDAprima,Scheerhafen
+2019-07-14,06:30,2019-07-14,19:00,Mein Schiff 4,Ostseekai
+2019-07-14,08:00,2019-07-14,18:00,AIDAbella,Ostseekai
+2019-07-15,07:00,2019-07-15,17:00,Europa,Ostseekai
+2019-07-16,08:00,2019-07-16,17:00,Marella Explorer,Ostseekai
+2019-07-19,09:00,2019-07-19,17:00,Costa Pacifica,Ostseekai
+2019-07-19,09:30,2019-07-19,16:00,Vasco Da Gama,Ostseekai
+2019-07-20,07:00,2019-07-20,19:00,MSC Meraviglia,Ostuferhafen
+2019-07-20,08:00,2019-07-20,18:00,AIDAprima,Ostseekai
+2019-07-21,06:30,2019-07-21,19:00,Mein Schiff 1,Ostseekai
+2019-07-22,10:30,2019-07-22,18:00,Vasco Da Gama,Ostseekai
+2019-07-25,09:00,2019-07-25,17:00,Queen Victoria,Ostseekai
+2019-07-27,07:00,2019-07-27,19:00,MSC Meraviglia,Ostuferhafen
+2019-07-27,08:00,2019-07-27,18:00,AIDAluna,Ostseekai
+2019-07-27,08:00,2019-07-27,18:00,AIDAprima,Ostseekai
+2019-07-28,06:30,2019-07-28,19:00,Mein Schiff 4,Ostseekai
+2019-07-28,08:00,2019-07-28,08:00,AIDAbella,Ostseekai
+2019-07-29,08:00,2019-07-29,08:00,AIDAluna,Ostseekai
+2019-07-30,09:00,2019-07-30,09:00,Costa Pacifica,Ostseekai
+2019-07-31,06:30,2019-07-31,06:30,Mein Schiff 1,Ostseekai
+2019-08-01,08:30,2019-08-01,19:00,Vasco Da Gama,Ostseekai
+2019-08-02,19:00,2019-08-02,23:00,Azamara Journey,Ostseekai
+2019-08-03,07:00,2019-08-03,19:00,MSC Meraviglia,Ostuferhafen
+2019-08-03,08:00,2019-08-03,18:00,AIDAprima,Ostseekai
+2019-08-05,09:00,2019-08-05,18:00,Astor,Norwegenkai
+2019-08-08,06:30,2019-08-08,19:00,Mein Schiff 1,Ostseekai
+2019-08-08,06:30,2019-08-08,19:00,Mein Schiff 4,Ostseekai
+2019-08-09,09:00,2019-08-09,17:00,Costa Pacifica,Ostseekai
+2019-08-10,07:00,2019-08-10,19:00,MSC Meraviglia,Ostuferhafen
+2019-08-10,08:00,2019-08-10,18:00,AIDAprima,Ostseekai
+2019-08-11,08:00,2019-08-11,18:00,AIDAbella,Ostseekai
+2019-08-13,08:30,2019-08-13,18:00,Vasco Da Gama,Ostseekai
+2019-08-15,08:00,2019-08-15,18:00,AIDAluna,Ostseekai
+2019-08-17,07:00,2019-08-17,19:00,MSC Meraviglia,Ostuferhafen
+2019-08-17,08:00,2019-08-17,18:00,AIDAluna,Ostseekai
+2019-08-17,08:00,2019-08-17,18:00,AIDAprima,Ostseekai
+2019-08-17,14:30,2019-08-17,20:00,Vasco Da Gama,Norwegenkai
+2019-08-18,06:30,2019-08-18,19:00,Mein Schiff 1,Ostseekai
+2019-08-20,06:30,2019-08-20,19:00,Mein Schiff 4,Ostseekai
+2019-08-20,09:00,2019-08-20,17:00,Costa Pacifica,Ostseekai
+2019-08-21,08:00,2019-08-21,18:00,AIDAprima,Ostseekai
+2019-08-22,08:00,2019-08-22,18:00,AIDAbella,Ostseekai
+2019-08-24,07:00,2019-08-24,19:00,MSC Meraviglia,Ostuferhafen
+2019-08-24,08:00,2019-08-24,18:00,AIDAprima,Ostseekai
+2019-08-25,08:00,2019-08-25,18:00,AIDAbella,Ostseekai
+2019-08-27,06:30,2019-08-27,19:00,Mein Schiff 1,Ostseekai
+2019-08-28,08:00,2019-08-28,18:00,AIDAluna,Ostseekai
+2019-08-30,06:30,2019-08-30,19:00,Mein Schiff 4,Ostseekai
+2019-08-30,09:00,2019-08-30,17:00,Costa Pacifica,Ostseekai
+2019-08-31,07:00,2019-08-31,19:00,MSC Meraviglia,Ostuferhafen
+2019-08-31,08:00,2019-08-31,18:00,AIDAprima,Ostseekai
+2019-09-01,07:00,2019-09-01,18:00,Europa 2,Ostseekai
+2019-09-01,08:00,2019-09-01,18:00,AIDAbella,Ostseekai
+2019-09-02,07:00,2019-09-02,19:00,Europa,Ostseekai
+2019-09-05,07:00,2019-09-05,17:00,Nieuw Statendam,Ostseekai
+2019-09-07,06:30,2019-09-07,19:00,Mein Schiff 3,Ostseekai
+2019-09-07,07:00,2019-09-07,19:00,MSC Meraviglia,Ostuferhafen
+2019-09-07,08:00,2019-09-07,18:00,AIDAprima,Ostseekai
+2019-09-08,08:00,2019-09-08,18:00,AIDAbella,Ostseekai
+2019-09-10,09:00,2019-09-10,17:00,Costa Pacifica,Ostseekai
+2019-09-11,06:30,2019-09-11,19:00,Mein Schiff 3,Ostseekai
+2019-09-12,08:00,2019-09-12,18:00,AIDAbella,Ostseekai
+2019-09-14,07:00,2019-09-14,19:00,MSC Meraviglia,Ostuferhafen
+2019-09-14,08:00,2019-09-14,18:00,AIDAprima,Ostseekai
+2019-09-15,08:00,2019-09-15,18:00,AIDAbella,Ostseekai
+2019-09-18,06:30,2019-09-18,19:00,Mein Schiff 3,Ostseekai
+2019-09-18,07:00,2019-09-18,18:00,Europa,Ostseekai
+2019-09-19,08:00,2019-09-19,18:00,AIDAbella,Ostseekai
+2019-09-21,07:00,2019-09-21,19:00,MSC Meraviglia,Ostuferhafen
+2019-09-26,08:00,2019-09-26,18:00,AIDAbella,Ostseekai
+2019-09-27,06:30,2019-09-27,19:00,Mein Schiff 3,Ostseekai
+2019-09-28,08:00,2019-09-28,18:00,AIDAprima,Ostseekai
+2019-09-29,06:30,2019-09-29,19:00,Mein Schiff 3,Ostseekai
+2019-09-29,08:00,2019-09-29,18:00,AIDAbella,Ostseekai
+2019-10-03,08:00,2019-10-03,18:00,AIDAbella,Ostseekai
+2019-10-05,08:00,2019-10-05,18:00,AIDAprima,Ostseekai
+2019-10-08,07:30,2019-10-08,14:00,Astor,Norwegenkai
+2019-10-12,08:00,2019-10-12,18:00,AIDAprima,Ostseekai

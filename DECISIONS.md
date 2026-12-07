@@ -2,6 +2,38 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-07: Seven more short-term events added (package 4)
+**Canvas block:** 5, 7
+**Decision:** New tags / features `kieler_umschlag`, `mothers_day`, `valentines_day`, `election_sunday`, `dst_start`, `dst_end`, `black_friday` (2013–2019; dates and sources in `0_DataPreparation/EVENTS.md`, checked by `checks/test_short_term_events.py`). Kieler Umschlag 2016 and 2017 are derived from its fixed rule (Thu–Sun up to the 1st Sunday of March), the other years are confirmed. Shopping Sundays and the CSD parade are **not** added: no complete date list for 2013–2019.
+**Reason:** Events that may raise (city-centre crowds, gift days) or lower (one hour less on the spring clock change, elections) sales. All dates are fixed months or years ahead. 1 May stays in the holiday package (package 2).
+**Alternatives considered:** Adding shopping Sundays / CSD only for the years found – rejected, because the missing years would count as normal days and blur the comparison.
+**Decided by:** Lennard Goronzy
+
+## 2026-12-07: Kiel.Lauf added (package 4)
+**Canvas block:** 5, 7
+**Decision:** New tag / feature `kiellauf`: the race Sunday of the Kiel.Lauf city run (start and finish in the city centre), 2013–2019, one day per year (dates and sources in `0_DataPreparation/EVENTS.md`). Built like the other short-term events by `short_term_events.py` and checked by `checks/test_short_term_events.py`.
+**Reason:** Thousands of runners and spectators in the city centre on one Sunday may change bakery sales. The date is fixed many months ahead (known in advance).
+**Alternatives considered:** Also tagging the Saturday before (registration / kids' runs) – not done, no reliable source on side events per year.
+**Decided by:** Lennard Goronzy
+
+## 2026-12-07: Cruise ship calls added (package 4)
+**Canvas block:** 5, 7
+**Decision:** Cruise calls are taken from the yearly Kiel call lists of kreuzfahrtschiffehamburg.de (2013–2019), parsed by `0_DataPreparation/cruise_calls.ipynb` into `cruise_calls_kiel.csv` (963 calls on 644 days). Two new tags / features: `cruise_call` (at least one ship, counted on the arrival day) and `cruise_call_multi` (two or more ships). All berths are kept. This replaces "cruise ship calls parked" of 2026-12-01.
+**Reason:** The lists give date, ship and berth per call. The 2019 list is dated 27.07.2018, so it is the schedule known before the test year (known in advance). They cover about 95 % of the official totals.
+**Alternatives considered:** Number of ships as a count feature; only city-centre berths (Ostseekai, Norwegenkai) – not chosen because the branch location is unknown; can be tested later from the CSV.
+**Decided by:** Lennard Goronzy
+
+## 2026-12-01: Short-term event features (package 4): tags, Germany group games only, cruise ships parked
+**Canvas block:** 6, 7
+**Decision:** Short-term event features are built by `0_DataPreparation/short_term_events.py` (explored in `Lennard-short_term_events.ipynb`, checked by `checks/test_short_term_events.py`):
+- New tags in `events.csv`: `bootshafensommer`, `football_tournament` (WC 2014, Euro 2016, WC 2018), `football_germany_group`, `handball_tournament` (men's WC/Euro, January 2014–2019), `handball_germany_group`. Together with the existing `match_holstein` and `match_thw` they become one 0/1 column each, same day only.
+- Germany's games count only in the **group stage / preliminary round** (fixed at the draw, about half a year ahead). Main-round and knockout games are left out, because whether Germany plays them depends on results – not known a year ahead.
+- The football flags are kept although there is no football tournament in the test year: they can absorb a tournament effect in the training summers instead of the model carrying it into summer 2019 (control for a confounder).
+- **Cruise ship calls parked:** no day-by-day list for 2013–2019 was found (only season totals); added to Open questions in CANVAS.md.
+**Reason:** Only dates known in advance may be used (2026-11-30). One flag per event keeps the effects separate; the exploration decides on use (see Open questions).
+**Alternatives considered:** All Germany games incl. knockout (leakage); every tournament day only; a cruise-season flag as stand-in (mostly the same as the month).
+**Decided by:** Lennard Goronzy
+
 ## 2026-12-01: Holiday features (package 2): one flag per tag, 1 May closed, 2016-05-01 out of training
 **Canvas block:** 6, 7
 **Decision:** Holiday features are built by `0_DataPreparation/holiday_features.py` (explained in `holiday_features.ipynb`, checked by `checks/test_holiday_features.py`):

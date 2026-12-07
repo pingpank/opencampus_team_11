@@ -95,6 +95,7 @@ See [`DECISIONS.md`](DECISIONS.md), entries of 2026-11-23. Summarised in the ana
 - **Holidays:** one tag per statutory holiday in Schleswig-Holstein (`holiday_*`); Christmas Eve, New Year's Eve, Easter and Whit Sunday kept apart as `special_*`.
 - **School holidays:** SH dates from the KMK calendars (`school_*`), every day from first to last holiday day, weekends included.
 - **Holiday features (package 2, 2026-12-01):** one 0/1 flag per open holiday / special day (`hol_*`) and per day before a holiday (`daybefore_*`), plus run-up, bridge-day and after-closure flags; built by `0_DataPreparation/holiday_features.py`. Closed holidays only via their day-before flag. 1 May counts as closed; **2016-05-01 removed from training** (one-off, the only open 1 May). Flags that coincide every year (e.g. 31 Dec = Silvester = day before Neujahr) are kept only once. See [`DECISIONS.md`](DECISIONS.md) 2026-12-01.
+- **Short-term event features (package 4, 2026-12-01):** one 0/1 flag each for Holstein Kiel and THW home games, Bootshafensommer, football WC/Euro days, Germany's football group games, handball WC/Euro days and Germany's handball preliminary-round games; built by `0_DataPreparation/short_term_events.py`. Germany's knockout games left out (not known a year ahead). Cruise ship calls (`cruise_call`, `cruise_call_multi`) from published Kiel call lists, `0_DataPreparation/cruise_calls.ipynb` (added 2026-12-07). See [`DECISIONS.md`](DECISIONS.md) 2026-12-01 and 2026-12-07.
 - **Feature packages:** 5 packages with one owner each ([`DECISIONS.md`](DECISIONS.md), 2026-11-30); each package records its own data decisions here (e.g. how the previous-year baseline is filled in the first year, how rain is defined).
 
 ### 8. Checks 🤖
@@ -118,6 +119,8 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 <!-- What we learned, how sure we are, and what the data cannot tell. -->
 - **Hypothesis 1 (warm & dry → croissants): partly supported** (draft, 2026-11-24, [`katharina-warm.ipynb`](1_DatasetCharacteristics/katharina-warm.ipynb)). Raw link with temperature is strong (Spearman 0.65; ~110 € below 5 °C vs. 261 € at ≥ 25 °C), but mostly season: within the same month and weekday it shrinks to rho 0.13 (days > 4 °C warmer than the month's average: ~+6.6 % vs. a typical comparable day). "Dry" not supported: at equal temperature rainy days are not lower (from 15 °C even higher); season-adjusted difference only 1.3 %-points, reversed in summer. Limits: observed weather, one daily rain code, 6 summers, exploration used all 2013–2018 data.
 
+- **Short-term events (package 4): no trustworthy effect found** (draft, updated 2026-12-07, [`Lennard-short_term_events.ipynb`](0_DataPreparation/Lennard-short_term_events.ipynb), training split only). Cruise ship calls: no effect on 187 call days (all groups within ±2 %), and more ships do not mean more turnover. Bootshafensommer days look +21–43 % higher for bread, rolls and croissants, but Thursdays/Sundays of the same weeks are almost as high (placebo check): it is the summer holiday season, not the festival. Football tournament days look lower (rolls −12.7 %), but the same window in years without a tournament is lower too (−10.4 %). Home games of Holstein Kiel / THW: no clear effect (72 / 88 days). Handball results not trustworthy (comparison reaches into Christmas). Limits: few events, weather not controlled, branch location unknown.
+
 ### 11. Recommendation 👤
 <!-- What the decision-maker should do, under which conditions. Signed off by the team. -->
 
@@ -125,6 +128,7 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 
 ## Open questions
 <!-- Parking lot. Each item names who resolves it. -->
+- **Which short-term event features go into the model (package 4):** the exploration found no trustworthy effect ([`Lennard-short_term_events.ipynb`](0_DataPreparation/Lennard-short_term_events.ipynb)). Proposal: compare validation MAPE with and without the event features and keep only those that help. *Resolves: team.*
 - **Staffing:** could the same forecast support staff planning? Parked; later use. *Resolves: team.*
 - **Current practice:** how does the branch decide baking quantities today without a model? Unknown; the naive rule "same weekday last week" serves as stand-in reference (block 4). *Resolves: team, if instructors can tell.*
 - **Rain / dry for hypotheses 1 and 3:** DWD rain amount (`Niederschlag_mm`) is now available and has no gaps in training or test. The Wettercode-based flag used for hypothesis 1 (DECISIONS 2026-11-24, missing code = dry; no clear effect on croissants) counts 23 % of missing-code days as dry although DWD measured rain. Define "rainy day" from DWD (threshold, e.g. > 0 mm or ≥ 1 mm?) and redo the rain explorations? *Resolves: team.*
