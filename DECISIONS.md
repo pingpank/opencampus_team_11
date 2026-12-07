@@ -2,6 +2,18 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-07: Experiment cards approved (issues 006–018)
+**Canvas block:** 9
+**Decision:** The 13 experiment cards from `experiments/CARDS-DRAFT.md` are published as `issues/006-…` to `issues/018-…` and listed in canvas block 9.
+- **Order:** the cards are chained (each feature card builds on the previous best), not run in parallel.
+- **Common decision rule:** adopt if the overall validation MAPE is at least 0.5 points lower than the current best and no group 1–5 gets worse by more than 1 point. Group 6 is reported but cannot veto.
+- **Card 1:** fits the linear-regression baseline in both versions, one model per product group and one model for all groups; the better one becomes the regression baseline.
+- **Neural network (card 12):** at most 20 configurations × 3 seeds, CPU, about 1 hour. Search space: 1–3 layers of 16–128 units, learning rate 1e-4 – 1e-2 (log scale), dropout 0–0.3. Early-stopping patience 20. Every run is logged in `experiments/nn_runs.csv`.
+
+**Reason:** Changing one thing per card shows what each change does to the MAPE. A fixed rule and a fixed tuning budget, set before any result is known, stop us from keeping changes that only look better by chance.
+**Alternatives considered:** Feature cards in parallel plus a combining card; a lower bar for weather; judging Kiel Week and gift days on their own days only; a smaller or open NN budget.
+**Decided by:** Team 11 (order, rule, both regression versions, NN budget as proposed by the agent).
+
 ## 2026-12-07: 2014-05-05 counts as unreliable and is left out of training
 **Canvas block:** 7
 **Decision:** All five rows of Monday 2014-05-05 are left out of training (issue 003). Days like this are collected in `0_DataPreparation/excluded_days.csv`, removed by `excluded_days.py` and checked by `checks/test_excluded_days.py`. The raw data stays untouched. The previous-year features ignore `unreliable` days too and use the neighbouring weeks instead (25 rows from April/May 2015 changed; validation and test rows unchanged).

@@ -116,6 +116,26 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 
 ### 9. Experiments 🤖
 <!-- Experiment cards and their status; best result so far vs. baseline. Link experiments/LOG.md. -->
+Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They are worked through in this order; each later card changes one thing compared with the current best. Results go to [`experiments/LOG.md`](experiments/LOG.md).
+**Common decision rule:** adopt if the overall validation MAPE is ≥ 0.5 points lower than the current best and no group 1–5 gets worse by more than 1 point (group 6 cannot veto).
+
+| Card | Issue | Change | Blocked by | Status |
+|---|---|---|---|---|
+| 1 | [006](issues/006-end-to-end-baseline.md) | End-to-end baseline: pipeline, all checks, previous-year rule, linear regression (per group and pooled), `submission_baseline.csv` | – | open |
+| 2 | [007](issues/007-previous-year-feature.md) | + previous-year feature (`prev_year_smooth` / `prev_year`; settles issue 005) | 006 | open |
+| 3 | [008](issues/008-holiday-features.md) | + holiday features (package 2) | 007 | open |
+| 4 | [009](issues/009-weather-features.md) | + weather features (package 5) | 008 | open |
+| 5 | [010](issues/010-kiel-week.md) | + Kiel Week (package 3) | 009 | open |
+| 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | open |
+| 7 | [012](issues/012-other-short-term-events.md) | + other short-term events (package 4; expected: reject) | 011 | open |
+| 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | waiting for tags |
+| 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | open |
+| 10 | [015](issues/015-log-target.md) | Log target | 008–014 | open |
+| 11 | [016](issues/016-gradient-boosting.md) | Gradient boosting | 015 | open |
+| 12 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |
+| 13 | [018](issues/018-final-submission.md) | Final submission; must beat both baselines overall and per group | 016, 017 | open |
+
+**Best so far:** – (no run yet).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->
