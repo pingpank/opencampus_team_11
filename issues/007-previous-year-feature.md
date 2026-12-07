@@ -7,7 +7,7 @@
 Last year's level of the same group is the strongest single signal for a forecast one year ahead. Used directly as a forecast, the smoothed value `prev_year_smooth` had a clearly lower MAPE than the single day `prev_year` for groups 1–5 (bread 25.0 → 19.7 %), but a higher one for seasonal bread (48.4 → 58.4 %) (`DECISIONS.md` 2026-12-03, issue 005).
 
 ## Change
-Add a previous-year feature (`0_DataPreparation/previous_year_features.csv`) to the best regression from card 1 (issue 006). Compare three variants:
+Add a previous-year feature (`0_DataPreparation/previous_year_features.csv`) to the best regression from card 1 (issue 006): the linear regression with one model per product group (20.48 % overall, DECISIONS.md 2026-12-07). Compare three variants:
 1. `prev_year_smooth` for all groups;
 2. `prev_year` for all groups;
 3. `prev_year` for group 6 and `prev_year_smooth` for groups 1–5 (issue 005, option B).

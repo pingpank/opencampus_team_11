@@ -121,7 +121,7 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 
 | Card | Issue | Change | Blocked by | Status |
 |---|---|---|---|---|
-| 1 | [006](issues/006-end-to-end-baseline.md) | End-to-end baseline: pipeline, all checks, previous-year rule, linear regression (per group and pooled), `submission_baseline.csv` | – | done 2026-12-07 (which regression counts: open) |
+| 1 | [006](issues/006-end-to-end-baseline.md) | End-to-end baseline: pipeline, all checks, previous-year rule, linear regression (per group and pooled), `submission_baseline.csv` | – | done 2026-12-07 (regression baseline: one model per group) |
 | 2 | [007](issues/007-previous-year-feature.md) | + previous-year feature (`prev_year_smooth` / `prev_year`; settles issue 005) | 006 | open |
 | 3 | [008](issues/008-holiday-features.md) | + holiday features (package 2) | 007 | open |
 | 4 | [009](issues/009-weather-features.md) | + weather features (package 5) | 008 | open |
@@ -135,7 +135,7 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | 12 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |
 | 13 | [018](issues/018-final-submission.md) | Final submission; must beat both baselines overall and per group | 016, 017 | open |
 
-**Best so far (validation MAPE, overall):** linear regression per group 20.5 %. Baselines to beat: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`), previous-year rule 22.7 %. Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.
+**Best so far (validation MAPE, overall):** linear regression per group 20.5 % (starting model for card 2). **Baselines to beat** (block 4): previous-year rule 22.7 % and linear regression per group 20.5 %, overall and per group. For reference only: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`). Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

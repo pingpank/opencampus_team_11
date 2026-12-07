@@ -2,12 +2,22 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-07: Regression baseline = one linear regression per product group; success criterion unchanged
+**Canvas block:** 4
+**Decision:**
+- The linear-regression baseline is the version with **one model per product group** (weekday + month + trend). It is also the starting model for card 2. Validation MAPE: 20.48 % overall (`experiments/LOG.md`, card 1).
+- The success criterion stays as in canvas block 4: the final model must beat the **previous-year rule** and **this linear regression**, overall and in every product group (group 6 with a caveat). The lag-free average (group × weekday × month, 21.49 %) is reported for reference, but it is not a third bar to beat.
+
+**Reason:** The per-group model is 10.6 points better overall than one model for all groups. It is worse only for croissants (+1.8) and cakes (+1.2), differences that a single validation year cannot clearly separate from chance.
+**Alternatives considered:** One model for all groups; the better of the two per group as the bar; the average as an additional bar.
+**Decided by:** Katharina Helzel
+
 ## 2026-12-07: Lag-free average baseline added; first Kaggle file uses it
 **Canvas block:** 4
 **Decision:** Besides the two baselines of the analysis plan (previous-year rule, linear regression), card 1 computes a third, lag-free forecast: the average training turnover per product group, weekday and month. `2_BaselineModel/submission_baseline.csv` is made from it.
 **Reason:** The test year has no sales, so the submission cannot use recent sales. The simplest forecast that respects this is a plain average by group, weekday and month.
 **Alternatives considered:** The submission from the per-group linear regression.
-**Open:** which linear regression (per group or pooled) counts as the regression baseline (experiments/LOG.md, card 1).
+**Settled 2026-12-07:** the regression baseline is the per-group version; the average is for reference only (entry above).
 **Decided by:** Katharina Helzel
 
 ## 2026-12-07: Experiment cards approved (issues 006–018)
