@@ -7,7 +7,7 @@ advance (CANVAS block 6). Kiel Week and home games are other packages and are no
 How to use it in a notebook (from the repository root or any project folder):
 
     import sys; sys.path.append("../0_DataPreparation")   # path to this folder
-    from holiday_features import add_holiday_features, drop_special_training_days
+    from thore_holiday_features import add_holiday_features, drop_special_training_days
 
     train = drop_special_training_days(sales)   # removes 2016-05-01 (see DECISIONS.md)
     train = add_holiday_features(train)          # adds the 0/1 columns, row count unchanged

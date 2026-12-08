@@ -1,6 +1,6 @@
 # Experiment cards: draft for team review
 
-**Status:** draft, 2026-12-07. Not yet approved. After approval each card becomes its own file `issues/NNN-<slug>.md` (labels `experiment`, `ready-for-agent`) and is listed in block 9 of `CANVAS.md`.
+**Status:** approved by the team on 2026-12-07 and published as `issues/006-…` to `issues/018-…` (card 1 = issue 006, card 13 = issue 018); see block 9 of `CANVAS.md` and `DECISIONS.md` 2026-12-07. This file is kept as the record of the review; the issue files are the version to work from. Team answers: question 1 resolved (module renamed to `thore_holiday_features.py`), question 2 keep the chained order, question 3 keep the rule, question 4 budget as proposed, question 5 try both regression versions (card 1).
 **Based on:** analysis plan `issues/001-analysis-plan-daily-forecast.md`, `CANVAS.md`, `DECISIONS.md` (up to the team decisions of 2026-12-07).
 
 ## What this is

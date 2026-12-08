@@ -2,6 +2,39 @@
 
 One entry per run that counts. Never delete entries; mark superseded ones.
 
+## 2026-12-07: Card 1 (issue 006) End-to-end baseline
+**Change vs. previous best:** first run. Pipeline built (`2_BaselineModel/pipeline.py`, notebook `2_BaselineModel/baseline.ipynb`) with checks for checkpoints 2–6 (`checks/test_pipeline.py`).
+**Data / features:** course sales file; `calendar_features.csv`, `previous_year_features.csv`, `weather_features.csv`, `events.csv` as of commit 8fd14bf. Training rows 2014-06-30 – 2017-07-31 without `excluded_days.csv` (5,663 rows); validation 2017-08-01 – 2018-07-31 (1,841 rows), turnover only up to 2017-07-31.
+**Config / seed(s):** no randomness. Four lag-free forecasts:
+- `average`: mean turnover per group × weekday × month (fallback group × weekday, then group). Added at the user's request, 2026-12-07.
+- `prev_year_rule`: same weekday 52 weeks back, or 104 weeks if after the cut-off, then one week further back until a value exists.
+- `lr_per_group`: linear regression on weekday + month + trend, one model per group.
+- `lr_pooled`: the same inputs, one model for all groups, group as one-hot.
+
+**Validation result:** MAPE overall: average 21.49 %, previous-year rule 22.71 %, LR per group 20.48 %, LR pooled 31.06 %.
+**By segment:**
+
+| Group | average | prev_year_rule | lr_per_group | lr_pooled |
+|---|---|---|---|---|
+| 1 Bread | 20.10 | 25.25 | 20.14 | 43.40 |
+| 2 Rolls | 17.34 | 14.02 | 13.35 | 23.63 |
+| 3 Croissants | 21.06 | 20.81 | 22.19 | 20.42 |
+| 4 Confectionery | 25.09 | 31.25 | 24.12 | 49.65 |
+| 5 Cakes | 18.89 | 17.68 | 16.16 | 14.98 |
+| 6 Seasonal bread | 53.33 | 51.68 | 61.61 | 51.53 |
+| Overall | 21.49 | 22.71 | 20.48 | 31.06 |
+
+Bias (mean of (forecast − actual)/actual): the average forecasts too high overall (+7.7 %; rolls +11.4 %, cakes +10.8 %, seasonal bread +34.3 %), because it has no trend. LR per group forecasts too low (−3.6 %).
+Exact values for the reproducible-baseline check: `experiments/baseline_mape.csv`.
+**Checks:** all passing (70 passed). New: `checks/test_pipeline.py` (16 checks). It went red first, as intended:
+- import error before `pipeline.py` existed;
+- recorded MAPE and submission missing before the notebook ran;
+- the average-baseline check before the function existed.
+
+One fix to the check itself: the leakage test first replaced turnover after 2017-07-31 for the Kaggle test rows too, although their cut-off is 2018-07-31. Each row is now tested against its own cut-off.
+**Verdict:** pipeline done; baselines recorded. Kaggle file `2_BaselineModel/submission_baseline.csv` uses the `average` forecast (user's choice). **Regression baseline (decided 2026-12-07, `DECISIONS.md`):** `lr_per_group` is *the* regression baseline and the starting model for card 2. It wins overall by 10.6 points over pooled, but is more than 1 point worse for croissants (+1.8) and cakes (+1.2), so under the card's rule the team decided. Bars for the final model (canvas block 4): `prev_year_rule` and `lr_per_group`; `average` is for reference only.
+**Commit:** see git log, "Card 1 (issue 006)".
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>

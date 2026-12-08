@@ -2,6 +2,43 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-07: Regression baseline = one linear regression per product group; success criterion unchanged
+**Canvas block:** 4
+**Decision:**
+- The linear-regression baseline is the version with **one model per product group** (weekday + month + trend). It is also the starting model for card 2. Validation MAPE: 20.48 % overall (`experiments/LOG.md`, card 1).
+- The success criterion stays as in canvas block 4: the final model must beat the **previous-year rule** and **this linear regression**, overall and in every product group (group 6 with a caveat). The lag-free average (group × weekday × month, 21.49 %) is reported for reference, but it is not a third bar to beat.
+
+**Reason:** The per-group model is 10.6 points better overall than one model for all groups. It is worse only for croissants (+1.8) and cakes (+1.2), differences that a single validation year cannot clearly separate from chance.
+**Alternatives considered:** One model for all groups; the better of the two per group as the bar; the average as an additional bar.
+**Decided by:** Katharina Helzel
+
+## 2026-12-07: Lag-free average baseline added; first Kaggle file uses it
+**Canvas block:** 4
+**Decision:** Besides the two baselines of the analysis plan (previous-year rule, linear regression), card 1 computes a third, lag-free forecast: the average training turnover per product group, weekday and month. `2_BaselineModel/submission_baseline.csv` is made from it.
+**Reason:** The test year has no sales, so the submission cannot use recent sales. The simplest forecast that respects this is a plain average by group, weekday and month.
+**Alternatives considered:** The submission from the per-group linear regression.
+**Settled 2026-12-07:** the regression baseline is the per-group version; the average is for reference only (entry above).
+**Decided by:** Katharina Helzel
+
+## 2026-12-07: Experiment cards approved (issues 006–018)
+**Canvas block:** 9
+**Decision:** The 13 experiment cards from `experiments/CARDS-DRAFT.md` are published as `issues/006-…` to `issues/018-…` and listed in canvas block 9.
+- **Order:** the cards are chained (each feature card builds on the previous best), not run in parallel.
+- **Common decision rule:** adopt if the overall validation MAPE is at least 0.5 points lower than the current best and no group 1–5 gets worse by more than 1 point. Group 6 is reported but cannot veto.
+- **Card 1:** fits the linear-regression baseline in both versions, one model per product group and one model for all groups; the better one becomes the regression baseline.
+- **Neural network (card 12):** at most 20 configurations × 3 seeds, CPU, about 1 hour. Search space: 1–3 layers of 16–128 units, learning rate 1e-4 – 1e-2 (log scale), dropout 0–0.3. Early-stopping patience 20. Every run is logged in `experiments/nn_runs.csv`.
+
+**Reason:** Changing one thing per card shows what each change does to the MAPE. A fixed rule and a fixed tuning budget, set before any result is known, stop us from keeping changes that only look better by chance.
+**Alternatives considered:** Feature cards in parallel plus a combining card; a lower bar for weather; judging Kiel Week and gift days on their own days only; a smaller or open NN budget.
+**Decided by:** Team 11 (order, rule, both regression versions, NN budget as proposed by the agent).
+
+## 2026-12-07: 2014-05-05 counts as unreliable and is left out of training
+**Canvas block:** 7
+**Decision:** All five rows of Monday 2014-05-05 are left out of training (issue 003). Days like this are collected in `0_DataPreparation/excluded_days.csv`, removed by `excluded_days.py` and checked by `checks/test_excluded_days.py`. The raw data stays untouched. The previous-year features ignore `unreliable` days too and use the neighbouring weeks instead (25 rows from April/May 2015 changed; validation and test rows unchanged).
+**Reason:** There are no sales for the weekend before, and the turnover is 2.8 to 4.1 times a usual Monday. It probably includes the weekend's sales.
+**Alternatives considered:** Keep the day; spread the turnover over 3–5 May; keep it with a flag feature.
+**Decided by:** Team 11 (leave out). The agent proposed the structure of the list.
+
 ## 2026-12-07: External data is allowed on Kaggle
 **Canvas block:** 5
 **Decision:** DWD weather and the event calendar stay in as model inputs. This settles the open point of the weather decision of 2026-12-01.
@@ -185,7 +222,7 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-01: Holiday features (package 2): one flag per tag, 1 May closed, 2016-05-01 out of training
 **Canvas block:** 6, 7
-**Decision:** Holiday features are built by `0_DataPreparation/holiday_features.py` (explained in `holiday_features.ipynb`, checked by `checks/test_holiday_features.py`):
+**Decision:** Holiday features are built by `0_DataPreparation/thore_holiday_features.py` (explained in `thore_holiday_features.ipynb`, checked by `checks/test_holiday_features.py`):
 - One 0/1 flag per holiday / special day on which the bakery is open (`hol_*`), one flag for the calendar day before each holiday / special day (`daybefore_*`), run-up flags 2 and 3 days before a holiday (`dtnh_2`, `dtnh_3`), `bridge_day` and `after_closed_day`. No grouped version.
 - Closed holidays (Neujahr, Karfreitag, Maifeiertag, 1st and 2nd Christmas Day, Reformationstag) get no same-day flag, because they have no sales rows; their effect is in the `daybefore_*` flags.
 - **Maifeiertag counts as closed**, because the bakery is closed on 1 May in the period we predict.
