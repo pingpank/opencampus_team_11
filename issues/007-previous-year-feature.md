@@ -1,7 +1,7 @@
 # Card 2: + previous-year feature
 
 **Labels:** experiment, ready-for-agent
-**Status:** open
+**Status:** done 2026-12-08. Adopted: variant 3 (19.50 % overall). Result: `experiments/LOG.md` (2026-12-08, card 2).
 
 ## Hypothesis
 Last year's level of the same group is the strongest single signal for a forecast one year ahead. Used directly as a forecast, the smoothed value `prev_year_smooth` had a clearly lower MAPE than the single day `prev_year` for groups 1–5 (bread 25.0 → 19.7 %), but a higher one for seasonal bread (48.4 → 58.4 %) (`DECISIONS.md` 2026-12-03, issue 005).
