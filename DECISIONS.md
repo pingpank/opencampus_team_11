@@ -8,6 +8,12 @@ Newest first. One entry per decision taken at a stop point.
 **Reason:** All 70 checks pass. The review found no blocking issue: no leakage, and all methods are scored on the same 1,841 validation rows. Its one note is that a single validation year cannot separate differences of 1–2 points from chance.
 **Alternatives considered:** Redo with a bootstrap interval first.
 **Decided by:** Katharina Helzel
+## 2026-12-08: Previous-year feature adopted: single day for seasonal bread, smoothed for groups 1–5 (card 2)
+**Canvas block:** 9
+**Decision:** The model gets last year's turnover as an input: `prev_year` for group 6 and `prev_year_smooth` for groups 1–5. This settles issue 005 (option B). New best model: 19.50 % overall on the validation year (card 1: 20.48 %).
+**Reason:** It follows card 2's decision rule (issue 007): all three variants pass, and this one has the lowest overall MAPE. The group-6 choice rests on one season of 56 days and could be chance.
+**Alternatives considered:** `prev_year_smooth` for all groups (19.65 %); `prev_year` for all groups (19.73 %); aligning by stage of the season (issue 005, option C) was not tested.
+**Decided by:** the rule the team approved on 2026-12-07. The agent chose to fill the one empty `prev_year_smooth` value (2015-01-06, group 6) with `prev_year` of the same row.
 
 ## 2026-12-07: Regression baseline = one linear regression per product group; success criterion unchanged
 **Canvas block:** 4

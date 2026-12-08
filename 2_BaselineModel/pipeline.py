@@ -210,6 +210,33 @@ def bias_table(preds, methods=None):
     return pd.DataFrame.from_dict(rows, orient="index")[methods]
 
 
+# --- Card 2: previous-year input (issues/007) -------------------------------------------------------
+
+PREV_YEAR_INPUT = "prev_year_input"
+PREV_YEAR_GAP = (pd.Timestamp("2015-01-06"), 6)  # the one documented empty prev_year_smooth value
+
+
+def add_prev_year_input(rows, variant):
+    """Add the column `prev_year_input`: last year's turnover level, in one of three variants.
+      smooth: prev_year_smooth for all groups
+      single: prev_year for all groups
+      mixed:  prev_year for seasonal bread (group 6), prev_year_smooth for groups 1-5
+    The one documented empty smooth value is filled with prev_year of the same row; any other gap is an error."""
+    gap = rows["prev_year_smooth"].isna()
+    documented = (rows["Datum"] == PREV_YEAR_GAP[0]) & (rows["Warengruppe"] == PREV_YEAR_GAP[1])
+    smooth = rows["prev_year_smooth"].where(~(gap & documented), rows["prev_year"])
+    single = rows["prev_year"]
+    values = {"smooth": smooth, "single": single, "mixed": smooth.where(rows["Warengruppe"] != 6, single)}[variant]
+    assert values.notna().all(), "undocumented empty previous-year values"
+    return rows.assign(**{PREV_YEAR_INPUT: values})
+
+
+def lr_prev_year(train, rows, variant):
+    """Card 2 model: one linear regression per group on weekday, month, trend and the previous-year input."""
+    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT]
+    return lr_per_group(add_prev_year_input(train, variant), add_prev_year_input(rows, variant), inputs)
+
+
 # --- Kaggle submission -----------------------------------------------------------------------------
 
 def kaggle_submission(method, path=SUBMISSION):

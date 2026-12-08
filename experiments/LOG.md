@@ -35,6 +35,29 @@ One fix to the check itself: the leakage test first replaced turnover after 2017
 **Verdict:** **accepted** by Katharina Helzel, 2026-12-08, after review (`/review-results`: no blocking findings; note that one validation year cannot separate 1–2 point differences from chance). Pipeline done; baselines recorded. Kaggle file `2_BaselineModel/submission_baseline.csv` uses the `average` forecast (user's choice). **Regression baseline (decided 2026-12-07, `DECISIONS.md`):** `lr_per_group` is *the* regression baseline and the starting model for card 2. It wins overall by 10.6 points over pooled, but is more than 1 point worse for croissants (+1.8) and cakes (+1.2), so under the card's rule the team decided. Bars for the final model (canvas block 4): `prev_year_rule` and `lr_per_group`; `average` is for reference only.
 **Commit:** see git log, "Card 1 (issue 006)".
 
+## 2026-12-08: Card 2 (issue 007) + previous-year feature
+**Change vs. previous best:** one extra input, last year's turnover of the same group, added to `lr_per_group` (card 1). Three variants: `smooth` = `prev_year_smooth` for all groups; `single` = `prev_year` for all groups; `mixed` = `prev_year` for group 6, `prev_year_smooth` for groups 1–5.
+**Data / features:** as card 1, plus `previous_year_features.csv`. Same rows (5,663 training, 1,841 validation). The one empty `prev_year_smooth` value (2015-01-06, group 6) is filled with `prev_year` of the same row.
+**Config / seed(s):** linear regression, no randomness (seed 0 for the bootstrap interval only). Notebook `3_Model/card2_previous_year.ipynb`; code `lr_prev_year` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall: mixed **19.50 %**, smooth 19.65 %, single 19.73 % (card 1: 20.48 %).
+**By segment:**
+
+| Group | card 1 | smooth | single | mixed |
+|---|---|---|---|---|
+| 1 Bread | 20.14 | 19.92 | 20.08 | 19.92 |
+| 2 Rolls | 13.35 | 12.89 | 13.02 | 12.89 |
+| 3 Croissants | 22.19 | 20.04 | 20.69 | 20.04 |
+| 4 Confectionery | 24.12 | 23.39 | 23.77 | 23.39 |
+| 5 Cakes | 16.16 | 16.07 | 15.98 | 16.07 |
+| 6 Seasonal bread | 61.61 | 57.38 | 52.43 | 52.43 |
+| Overall | 20.48 | 19.65 | 19.73 | 19.50 |
+
+Uncertainty (weeks of the validation year resampled): mixed vs. card 1 −0.99 points, 95 % interval −1.52 to −0.50; groups 1–5 alone −0.73. Mixed vs. smooth: −0.56 to +0.14, so the group-6 choice (56 days, one season) could be chance.
+Exact values: `experiments/card2_mape.csv`.
+**Checks:** all passing (74 passed). 4 new in `checks/test_pipeline.py`, all red before the code existed.
+**Verdict:** adopted, `mixed`. All three variants pass the rule (≥ 0.5 points better overall, no group 1–5 worse by more than 1 point); `mixed` has the lowest overall MAPE. It is the starting model for card 3 and settles issue 005 (option B).
+**Commit:** see git log, "Card 2 (issue 007)".
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>

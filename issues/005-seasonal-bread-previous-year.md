@@ -1,6 +1,7 @@
 # Previous-year value is a weak forecast for seasonal bread (group 6)
 
 **Labels:** analysis-plan
+**Status:** decided 2026-12-08: option B (`DECISIONS.md`, card 2). Still open: the next submission has to follow it.
 
 ## What the problem is
 
@@ -20,7 +21,7 @@ Source: `0_DataPreparation/katharina-previous-year.ipynb`. Even the better value
 ## Options
 
 - [ ] **A: keep `prev_year_smooth` for all groups.** Simplest; accepts the weaker value for group 6.
-- [ ] **B: use `prev_year` for group 6** and `prev_year_smooth` for groups 1–5.
+- [x] **B: use `prev_year` for group 6** and `prev_year_smooth` for groups 1–5.
 - [ ] **C: align by stage of the season** instead of by calendar date, e.g. compare days by their distance from the season start. The manager knows in advance when seasonal bread is on sale (`CANVAS.md`).
 
 ## How to decide
