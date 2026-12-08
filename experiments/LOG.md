@@ -32,7 +32,7 @@ Exact values for the reproducible-baseline check: `experiments/baseline_mape.csv
 - the average-baseline check before the function existed.
 
 One fix to the check itself: the leakage test first replaced turnover after 2017-07-31 for the Kaggle test rows too, although their cut-off is 2018-07-31. Each row is now tested against its own cut-off.
-**Verdict:** pipeline done; baselines recorded. Kaggle file `2_BaselineModel/submission_baseline.csv` uses the `average` forecast (user's choice). **Regression baseline (decided 2026-12-07, `DECISIONS.md`):** `lr_per_group` is *the* regression baseline and the starting model for card 2. It wins overall by 10.6 points over pooled, but is more than 1 point worse for croissants (+1.8) and cakes (+1.2), so under the card's rule the team decided. Bars for the final model (canvas block 4): `prev_year_rule` and `lr_per_group`; `average` is for reference only.
+**Verdict:** **accepted** by Katharina Helzel, 2026-12-08, after review (`/review-results`: no blocking findings; note that one validation year cannot separate 1–2 point differences from chance). Pipeline done; baselines recorded. Kaggle file `2_BaselineModel/submission_baseline.csv` uses the `average` forecast (user's choice). **Regression baseline (decided 2026-12-07, `DECISIONS.md`):** `lr_per_group` is *the* regression baseline and the starting model for card 2. It wins overall by 10.6 points over pooled, but is more than 1 point worse for croissants (+1.8) and cakes (+1.2), so under the card's rule the team decided. Bars for the final model (canvas block 4): `prev_year_rule` and `lr_per_group`; `average` is for reference only.
 **Commit:** see git log, "Card 1 (issue 006)".
 
 <!--

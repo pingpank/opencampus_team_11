@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-08: Card 1 result accepted
+**Canvas block:** 9, 10
+**Decision:** The result of card 1 (issue 006, `experiments/LOG.md` 2026-12-07) is accepted. The baseline MAPEs in `experiments/baseline_mape.csv` are the reference values for all later cards. The finding is added to canvas block 10.
+**Reason:** All 70 checks pass. The review found no blocking issue: no leakage, and all methods are scored on the same 1,841 validation rows. Its one note is that a single validation year cannot separate differences of 1–2 points from chance.
+**Alternatives considered:** Redo with a bootstrap interval first.
+**Decided by:** Katharina Helzel
+
 ## 2026-12-07: Regression baseline = one linear regression per product group; success criterion unchanged
 **Canvas block:** 4
 **Decision:**
