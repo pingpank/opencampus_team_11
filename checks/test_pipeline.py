@@ -553,3 +553,35 @@ def test_cards_6_to_8_mape_reproduces_recorded_values(card):
     now = pl.mape_table(pred, ["forecast"])["forecast"]
     now.index = now.index.astype(str)
     assert (now - recorded.reindex(now.index)).abs().max() < 0.01
+
+
+# --- Card plots (3_Model/card_plots.py) ---------------------------------------------------------------
+
+def _card_plots():
+    sys.path.append(str(ROOT / "3_Model"))
+    import card_plots
+    return card_plots
+
+
+CARD_FUNCTIONS = {
+    "card1": lambda tr, va: pl.lr_per_group(tr, va),
+    "card2": lambda tr, va: pl.lr_prev_year(tr, va, "mixed"),
+    "card3": pl.lr_holidays, "card4": pl.lr_card4_weather, "card5": pl.lr_kiwo,
+    "card6": pl.lr_card6_gift_days, "card7": pl.lr_card7_short_term, "card8": pl.lr_card8_school,
+}
+
+
+def test_card_plots_use_the_same_models_as_the_cards():
+    """The plots refit each card from its input list; the forecasts must equal the card's pipeline function."""
+    cp = _card_plots()
+    assert set(cp.CARDS) == set(CARD_FUNCTIONS)
+    train, valid = pl.split(table())
+    for card, fn in CARD_FUNCTIONS.items():
+        refit, _ = cp.fit_card(card, train, valid)
+        assert np.allclose(refit, fn(train, valid)), card
+
+
+def test_card_plot_writes_one_file_per_group(tmp_path):
+    cp = _card_plots()
+    files = cp.plot_card("card5", out_dir=tmp_path, table=table())
+    assert len(files) == 6 and all(f.exists() and f.stat().st_size > 0 for f in files)
