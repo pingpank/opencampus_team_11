@@ -135,6 +135,12 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | 12 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |
 | 13 | [018](issues/018-final-submission.md) | Final submission; must beat both baselines overall and per group | 016, 017 | open |
 
+**Week-6 homework cards** (one change to card 2 per person, `DECISIONS.md` 2026-12-14):
+
+| Owner | Issue | Change | Blocked by | Status |
+|---|---|---|---|---|
+| Katharina | [019](issues/019-katharina-weather.md) | card 2 + weather (`rainy_day`, `temp_mean`, `cloud_cover`) | 007 | done 2026-12-14, rejected by rule: 19.55 % (card 2: 19.50 %); finding verdict open |
+
 **Best so far (validation MAPE, overall):** linear regression per group + previous-year feature 19.5 % (card 2; starting model for card 3). **Baselines to beat** (block 4): previous-year rule 22.7 % and linear regression per group 20.5 %, overall and per group. For reference only: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`). Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.
 
 ### 10. Findings 🤖

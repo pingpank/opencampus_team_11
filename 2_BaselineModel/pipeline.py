@@ -237,11 +237,22 @@ def lr_prev_year(train, rows, variant):
     return lr_per_group(add_prev_year_input(train, variant), add_prev_year_input(rows, variant), inputs)
 
 
+# --- Katharina: card 2 + weather (issues/019-katharina-weather.md) -----------------------------------
+
+def lr_weather(train, rows):
+    """Card 2 (variant mixed) plus rainy_day, temp_mean and cloud_cover, one linear regression per group.
+    No scaling: it would not change the forecasts of a plain linear regression."""
+    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT] + WEATHER_COLS
+    return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
+
+
 # --- Kaggle submission -----------------------------------------------------------------------------
 
 def kaggle_submission(method, path=SUBMISSION):
-    """Retrain `method` (average, lr_per_group or lr_pooled) on all data up to 2018-07-31 and write the submission."""
-    fit = {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled}[method]
+    """Retrain `method` (average, lr_per_group, lr_pooled or lr_weather) on all data up to 2018-07-31
+    and write the submission."""
+    fit = {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled,
+           "lr_weather": lr_weather}[method]
     table = build_table()
     train = drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])
     test = test_table()

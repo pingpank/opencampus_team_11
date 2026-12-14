@@ -2,6 +2,16 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-14: Week-6 homework: one change to the linear model per person; Katharina takes weather
+**Canvas block:** 9
+**Decision:** Following the course's week-6 homework, each team member adds one change to the best linear card so far (card 2, 19.50 %) in their own card and notebook (`3_Model/<name>-<change>.ipynb`, card file with the name in it, own Kaggle file).
+- **Katharina Helzel:** card 2 + weather features (`rainy_day`, `temp_mean`, `cloud_cover`, package 5): `issues/019-katharina-weather.md`, team-default decision rule against card 2.
+- Thore, Anne and Lennard add their own line when they pick their change.
+
+**Reason:** Course homework, week 6. The weather features were built in week 4 but not yet tested in a model.
+**Alternatives considered:** Weekday × product group (already covered, since every group has its own regression); day of year (sin/cos) instead of month.
+**Decided by:** Katharina Helzel (own change and rule). How these parallel cards relate to the chained order of 2026-12-07 (issue 009 is the chained weather card) is for the team to settle.
+
 ## 2026-12-08: Card 1 result accepted
 **Canvas block:** 9, 10
 **Decision:** The result of card 1 (issue 006, `experiments/LOG.md` 2026-12-07) is accepted. The baseline MAPEs in `experiments/baseline_mape.csv` are the reference values for all later cards. The finding is added to canvas block 10.

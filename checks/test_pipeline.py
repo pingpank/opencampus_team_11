@@ -260,7 +260,10 @@ def test_baseline_mape_reproduces_recorded_values():
 # --- Checkpoint 5: predictions (format: test_submission.py) -----------------------------------------
 
 def test_baseline_submission_is_plausible():
-    path = pl.SUBMISSION
+    _check_plausible_submission(pl.SUBMISSION)
+
+
+def _check_plausible_submission(path):
     assert path.exists(), f"{path.name} has not been written yet"
     sub = pd.read_csv(path)
     sub["Warengruppe"] = sub["id"] % 10
@@ -321,3 +324,47 @@ def test_card2_mape_reproduces_recorded_values():
         now = pl.mape_table(pred, ["forecast"])["forecast"]
         now.index = now.index.astype(str)
         assert (now - recorded[variant].reindex(now.index)).abs().max() < 0.01, variant
+
+
+# --- Katharina: card 2 + weather (issues/019-katharina-weather.md) -----------------------------------
+
+WEATHER_INPUTS = ["rainy_day", "temp_mean", "cloud_cover"]  # DECISIONS.md 2026-12-03
+
+
+def test_weather_card_uses_card2_inputs_plus_weather():
+    """Independent refit: per group, a linear regression on the card-2 inputs (variant mixed) plus the
+    three weather columns gives the same forecasts as the pipeline."""
+    from sklearn.linear_model import LinearRegression
+    train, valid = pl.split(table())
+    tr, va = pl.add_prev_year_input(train, "mixed"), pl.add_prev_year_input(valid, "mixed")
+    inputs = pl.BASELINE_INPUTS + [pl.PREV_YEAR_INPUT] + WEATHER_INPUTS
+    expected = pd.Series(np.nan, index=valid.index)
+    for g in pl.GROUPS:
+        t, v = tr[tr["Warengruppe"] == g], va[va["Warengruppe"] == g]
+        expected[v.index] = LinearRegression().fit(t[inputs], t["Umsatz"]).predict(v[inputs])
+    got = pl.lr_weather(train, valid)
+    assert np.allclose(got, expected)
+    # and it is not simply card 2 again
+    assert not np.allclose(got, pl.lr_prev_year(train, valid, "mixed"))
+
+
+def test_weather_card_ignores_validation_turnover():
+    train, valid = pl.split(table())
+    pred = pl.lr_weather(train, valid)
+    assert pred.notna().all() and len(pred) == len(valid)
+    assert pred.equals(pl.lr_weather(train, valid.assign(Umsatz=1e6)))
+
+
+def test_weather_card_mape_reproduces_recorded_values():
+    path = ROOT / "experiments" / "katharina_weather_mape.csv"
+    assert path.exists(), "not recorded yet (run 3_Model/katharina-weather.ipynb)"
+    recorded = pd.read_csv(path, dtype={"segment": str}).set_index("segment")["mape"]
+    train, valid = pl.split(table())
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_weather(train, valid))
+    now = pl.mape_table(pred, ["forecast"])["forecast"]
+    now.index = now.index.astype(str)
+    assert (now - recorded.reindex(now.index)).abs().max() < 0.01
+
+
+def test_weather_card_submission_is_plausible():
+    _check_plausible_submission(ROOT / "3_Model" / "submission_katharina_weather.csv")

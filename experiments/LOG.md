@@ -58,6 +58,28 @@ Exact values: `experiments/card2_mape.csv`.
 **Verdict:** adopted, `mixed`. All three variants pass the rule (≥ 0.5 points better overall, no group 1–5 worse by more than 1 point); `mixed` has the lowest overall MAPE. It is the starting model for card 3 and settles issue 005 (option B).
 **Commit:** see git log, "Card 2 (issue 007)".
 
+## 2026-12-14: Issue 019 (Katharina, week-6 homework) card 2 + weather
+**Change vs. previous best:** `rainy_day`, `temp_mean`, `cloud_cover` (`weather_features.csv`) added to card 2 (`lr_prev_year`, variant `mixed`). No scaling (does not change a plain linear regression).
+**Data / features:** as card 2, plus `weather_features.csv`. Same rows (5,663 training, 1,841 validation).
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/katharina-weather.ipynb`; code `lr_weather` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall **19.55 %** (card 2: 19.50 %, card 1: 20.48 %; average baseline 21.49 %).
+**By segment:**
+
+| Group | card 1 | card 2 | + weather | vs card 2 |
+|---|---|---|---|---|
+| 1 Bread | 20.14 | 19.92 | 19.94 | +0.02 |
+| 2 Rolls | 13.35 | 12.89 | 12.81 | −0.09 |
+| 3 Croissants | 22.19 | 20.04 | 20.01 | −0.03 |
+| 4 Confectionery | 24.12 | 23.39 | 23.57 | +0.18 |
+| 5 Cakes | 16.16 | 16.07 | 16.22 | +0.15 |
+| 6 Seasonal bread | 61.61 | 52.43 | 52.57 | +0.14 |
+| Overall | 20.48 | 19.50 | 19.55 | +0.05 |
+
+Uncertainty (weeks resampled): weather vs. card 2 −0.15 to +0.24 points (95 %), contains 0. Learned effects: a rainy day lowers cakes by 5.0 %, bread by 4.1 %, croissants by 2.3 %; temperature and cloud cover under 1 % per unit for groups 1–5. Exact values: `experiments/katharina_weather_mape.csv`.
+**Checks:** all passing (79 passed). 4 new in `checks/test_pipeline.py`, all red before the code existed.
+**Verdict:** Forecast: **rejected** by the card's rule (+0.05 points overall, needed −0.5 or better); card 2 stays the best linear card. Finding: **open**, Katharina's decision (review found nothing blocking; recommendation: accept). Kaggle file `3_Model/submission_katharina_weather.csv`.
+**Commit:** see git log, "Issue 019".
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>
