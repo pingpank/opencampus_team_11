@@ -176,7 +176,7 @@ All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Ann
 
 ## 2026-12-07: Cruise ship calls added (package 4)
 **Canvas block:** 5, 7
-**Decision:** Cruise calls are taken from the yearly Kiel call lists of kreuzfahrtschiffehamburg.de (2013–2019), parsed by `0_DataPreparation/cruise_calls.ipynb` into `cruise_calls_kiel.csv` (963 calls on 644 days). Two new tags / features: `cruise_call` (at least one ship, counted on the arrival day) and `cruise_call_multi` (two or more ships). All berths are kept. This replaces "cruise ship calls parked" of 2026-12-01.
+**Decision:** Cruise calls are taken from the yearly Kiel call lists of kreuzfahrtschiffehamburg.de (2013–2019), parsed by `0_DataPreparation/features/cruise_calls.ipynb` into `cruise_calls_kiel.csv` (963 calls on 644 days). Two new tags / features: `cruise_call` (at least one ship, counted on the arrival day) and `cruise_call_multi` (two or more ships). All berths are kept. This replaces "cruise ship calls parked" of 2026-12-01.
 **Reason:** The lists give date, ship and berth per call. The 2019 list is dated 27.07.2018, so it is the schedule known before the test year (known in advance). They cover about 95 % of the official totals.
 **Alternatives considered:** Number of ships as a count feature; only city-centre berths (Ostseekai, Norwegenkai) – not chosen because the branch location is unknown; can be tested later from the CSV.
 **Decided by:** Lennard Goronzy
@@ -193,7 +193,7 @@ All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Ann
 **Decided by:** Lennard Goronzy
 ## 2026-12-03: Previous-year features (package 1): single day and smoothed, event days left out, one cut-off-safe column each
 **Canvas block:** 6, 7
-**Decision:** Two previous-year features are built in `0_DataPreparation/katharina-previous-year.ipynb`, Part 3. They are saved as `0_DataPreparation/previous_year_features.csv`, one row per training row from 2014-06-30 and per Kaggle test id. Which one goes into the model is decided in the model step.
+**Decision:** Two previous-year features are built in `0_DataPreparation/features/katharina-previous-year.ipynb`, Part 3. They are saved as `0_DataPreparation/previous_year_features.csv`, one row per training row from 2014-06-30 and per Kaggle test id. Which one goes into the model is decided in the model step.
 
 | Column | Rule |
 |---|---|
@@ -223,7 +223,7 @@ All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Ann
 
 ## 2026-12-03: Calendar features (package 1); first year left out for now
 **Canvas block:** 6, 7
-**Decision:** Calendar features are saved as `0_DataPreparation/calendar_features.csv` (built in `0_DataPreparation/katharina-previous-year.ipynb`, Part 1), one row per day:
+**Decision:** Calendar features are saved as `0_DataPreparation/calendar_features.csv` (built in `0_DataPreparation/features/katharina-previous-year.ipynb`, Part 1), one row per day:
 
 | Feature | Encoding |
 |---|---|
@@ -243,7 +243,7 @@ All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Ann
 
 ## 2026-12-03: Weather features (package 5): rainy_day (≥ 2 mm), mean temperature, cloud cover
 **Canvas block:** 6, 7
-**Decision:** The model gets three weather features, saved as `0_DataPreparation/weather_features.csv`. The file has one row per day, 2013-07-01 – 2019-07-30. It is built in `0_DataPreparation/katharina-weather.ipynb`, Part 3, from `dwd_weather_filled.csv`.
+**Decision:** The model gets three weather features, saved as `0_DataPreparation/weather_features.csv`. The file has one row per day, 2013-07-01 – 2019-07-30. It is built in `0_DataPreparation/features/katharina-weather.ipynb`, Part 3, from `dwd_weather_filled.csv`.
 
 | Feature | Encoding |
 |---|---|
@@ -295,7 +295,7 @@ All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Ann
 
 - Temperature and rain have no gaps; snow depth is not filled and not used.
 - The result is saved as `0_DataPreparation/dwd_weather_filled.csv`, with a column `gefuellt` naming the filled columns per day (124 days have at least one filled value). `dwd_weather.csv` stays unchanged.
-- Made in `0_DataPreparation/katharina-weather.ipynb`.
+- Made in `0_DataPreparation/features/katharina-weather.ipynb`.
 
 **Reason:** These stations had values on all gap days and the closest match per variable. The Leuchtturm Kiel lighthouse is windier, at +4.4 m/s. Schönhagen reports on average 0.49 eighths more cloud than Kiel, hence the −0.5 correction. Dörnick's offsets are small (at most 0.6 in the variable's unit), so none is corrected.
 **Alternatives considered:** Leuchtturm Kiel for sunshine (correlation 0.977, but +0.5 h offset); offset correction for every variable; Open-Meteo reanalysis.
@@ -303,7 +303,7 @@ All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Ann
 
 ## 2026-12-01: Missing weather not filled with the previous day's value; fill from neighbouring DWD stations
 **Canvas block:** 7
-**Decision:** Missing weather values are **not** filled with the previous day's value. This replaces the forward-fill rule of 2026-11-23. Instead, gaps are to be filled with real measurements from neighbouring DWD stations, e.g. Schönhagen (Ostseebad, 30 km) or Dörnick (28 km). Which station fills which column is decided after checking how closely each station tracks Kiel-Holtenau in the training years (`0_DataPreparation/katharina-weather.ipynb`).
+**Decision:** Missing weather values are **not** filled with the previous day's value. This replaces the forward-fill rule of 2026-11-23. Instead, gaps are to be filled with real measurements from neighbouring DWD stations, e.g. Schönhagen (Ostseebad, 30 km) or Dörnick (28 km). Which station fills which column is decided after checking how closely each station tracks Kiel-Holtenau in the training years (`0_DataPreparation/features/katharina-weather.ipynb`).
 **Reason:** The gaps usually come as several days in a row, mostly in the test year. Examples: 6 days without any course weather (2018-09-15 – 09-20); cloud cover missing for up to 11 days (2017-10-30 – 11-09); DWD sunshine missing for 87 days (2019-05-05 – 07-30). Forward fill would repeat the same weather for days or weeks. The course file and DWD Kiel-Holtenau are mostly missing on the same days, so they can hardly fill each other (except temperature, where DWD has no gaps).
 **Alternatives considered:** Forward fill (previous day's value); Open-Meteo reanalysis (modelled, not measured; kept as fallback); dropping columns with gaps.
 **Open:** whether Kaggle allows external data (DWD) at all.
@@ -311,7 +311,7 @@ All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Ann
 
 ## 2026-12-01: Holiday features (package 2): one flag per tag, 1 May closed, 2016-05-01 out of training
 **Canvas block:** 6, 7
-**Decision:** Holiday features are built by `0_DataPreparation/thore_holiday_features.py` (explained in `thore_holiday_features.ipynb`, checked by `checks/test_holiday_features.py`):
+**Decision:** Holiday features are built by `0_DataPreparation/thore_holiday_features.py` (explained in `0_DataPreparation/features/thore_holiday_features.ipynb`, checked by `checks/test_holiday_features.py`):
 - One 0/1 flag per holiday / special day on which the bakery is open (`hol_*`), one flag for the calendar day before each holiday / special day (`daybefore_*`), run-up flags 2 and 3 days before a holiday (`dtnh_2`, `dtnh_3`), `bridge_day` and `after_closed_day`. No grouped version.
 - Closed holidays (Neujahr, Karfreitag, Maifeiertag, 1st and 2nd Christmas Day, Reformationstag) get no same-day flag, because they have no sales rows; their effect is in the `daybefore_*` flags.
 - **Maifeiertag counts as closed**, because the bakery is closed on 1 May in the period we predict.

@@ -21,7 +21,7 @@ Feature columns (one row per calendar date 2012-01-01 - 2019-12-31), named like 
 - `football_germany_group`  Germany plays a group-stage game that day
 - `handball_tournament`     any day of a men's handball World / European Championship (January)
 - `handball_germany_group`  Germany plays a preliminary-round game that day
-- `cruise_call`             at least one cruise ship calls at Kiel (scheduled list, see cruise_calls.ipynb)
+- `cruise_call`             at least one cruise ship calls at Kiel (scheduled list, see features/cruise_calls.ipynb)
 - `cruise_call_multi`       two or more cruise ships call at Kiel that day
 - `kiellauf`                race day (Sunday) of the Kiel.Lauf city run, 2nd Sunday of September
 - `kieler_umschlag`         Kieler Umschlag city-centre festival, Thu-Sun ending on the 1st Sunday of March

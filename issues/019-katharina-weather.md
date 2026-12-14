@@ -5,7 +5,7 @@
 **Owner:** Katharina Helzel (week-6 homework: one change to the linear model per person, `DECISIONS.md` 2026-12-14)
 
 ## Hypothesis
-Beyond weekday, month, trend and last year's level, weather changes turnover by a few percent. Rainy days (≥ 2 mm) sell less (cakes −5 %, mean of groups 1–5 −2 %), and warm days sell more croissants and rolls (`DECISIONS.md` 2026-12-03, `0_DataPreparation/katharina-weather.ipynb`). The gain will be small.
+Beyond weekday, month, trend and last year's level, weather changes turnover by a few percent. Rainy days (≥ 2 mm) sell less (cakes −5 %, mean of groups 1–5 −2 %), and warm days sell more croissants and rolls (`DECISIONS.md` 2026-12-03, `0_DataPreparation/features/katharina-weather.ipynb`). The gain will be small.
 
 ## Change
 Add `rainy_day`, `temp_mean` and `cloud_cover` (`0_DataPreparation/weather_features.csv`) as inputs to the card-2 model (one linear regression per product group on weekday, month, trend and the previous-year input, variant `mixed`). Everything else as in card 2.

@@ -12,7 +12,7 @@ The smoothed previous-year feature (`prev_year_smooth`) helps groups 1–5 but m
 | Single day (`prev_year`) | 48.4 % | 47.8 % |
 | Smoothed (`prev_year_smooth`) | 58.4 % | 58.3 % |
 
-Source: `0_DataPreparation/katharina-previous-year.ipynb`. Even the better value is off by almost half.
+Source: `0_DataPreparation/features/katharina-previous-year.ipynb`. Even the better value is off by almost half.
 
 - **Likely reason** (from the notebook): the season starts and ends on different days each year and turnover changes steeply within weeks, so a ±2-week window mixes in days from another stage of the season.
 - **Affected in the Kaggle test:** 56 of 1,830 rows (2018-11-01 – 2018-12-28), about 3 %. `submission_prev_year_smooth.csv` uses the smoothed value for them.

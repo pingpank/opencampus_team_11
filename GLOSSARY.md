@@ -24,10 +24,10 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | Bridge day (`bridge_day`) | Working day squeezed between a holiday and the weekend: Friday after a Thursday holiday, Monday before a Tuesday holiday; also 27–29 Dec | 1 / 0 | Many people take the day off. |
 | after_closed_day | First open day after the bakery was closed for a holiday (e.g. 2 Jan, 27 Dec) | 1 / 0 | Restocking after the closure. |
 | dtnh_2, dtnh_3 | "Days to next holiday": the next holiday or special day is 2 / 3 days away | 1 / 0 | 1 day away is covered by `daybefore_*`. |
-| rainy_day | Weather feature: DWD rain (`Niederschlag_mm`, measured 06–06 UTC) of the day is at least 2 mm | 1 / 0 | 28 % of training days. Built in `katharina-weather.ipynb` (DECISIONS 2026-12-03). |
+| rainy_day | Weather feature: DWD rain (`Niederschlag_mm`, measured 06–06 UTC) of the day is at least 2 mm | 1 / 0 | 28 % of training days. Built in `0_DataPreparation/features/katharina-weather.ipynb` (DECISIONS 2026-12-03). |
 | temp_mean | Weather feature: DWD daily mean temperature at Kiel-Holtenau | °C | Not the course `Temperatur` (that one averages ~2 °C higher). |
 | cloud_cover | Weather feature: DWD daily mean cloud cover; 36 gap days filled from Schönhagen − 0.5 | eighths, 0 = clear … 8 = overcast | Not integer (daily mean). |
-| wd_\<Mon…Sun\> | Calendar feature: weekday as one-hot columns (one column per weekday, exactly one is 1) | 1 / 0 | Ordered Monday to Sunday. Built in `katharina-previous-year.ipynb` (DECISIONS 2026-12-03). |
+| wd_\<Mon…Sun\> | Calendar feature: weekday as one-hot columns (one column per weekday, exactly one is 1) | 1 / 0 | Ordered Monday to Sunday. Built in `0_DataPreparation/features/katharina-previous-year.ipynb` (DECISIONS 2026-12-03). |
 | month_\<01…12\> | Calendar feature: month as one-hot columns | 1 / 0 | Linear regression: drop one column per block in the model step. |
 | doy_sin, doy_cos | Calendar feature: day of the year as a point on a circle, so 31 Dec and 1 Jan lie next to each other | −1 … 1 | Always used as a pair. |
 | trend | Calendar feature: years since 2013-07-01 | years (float) | Lets a model follow the slow change in turnover level (e.g. rolls −15 % from 2013/14 to 2016/17). |

@@ -374,7 +374,7 @@ FIRST_SALES_DAY = pd.Timestamp("2013-07-01")
 
 
 def calendar_columns(dates):
-    """Calendar inputs for any dates, with the formulas of 0_DataPreparation/katharina-previous-year.ipynb
+    """Calendar inputs for any dates, with the formulas of 0_DataPreparation/features/katharina-previous-year.ipynb
     (weekday and month one-hot, day-of-year sin/cos, trend in years since 2013-07-01). Index as `dates`."""
     dates = pd.Series(pd.to_datetime(dates))
     out = pd.DataFrame(index=dates.index)

@@ -14,7 +14,7 @@ The previous-year feature takes the turnover of the same product group on the sa
 
 ## What we do for now
 
-The first year is left out: `calendar_features.csv` starts on 2014-06-30 (`DECISIONS.md` 2026-12-03, `0_DataPreparation/katharina-previous-year.ipynb`). This is provisional.
+The first year is left out: `calendar_features.csv` starts on 2014-06-30 (`DECISIONS.md` 2026-12-03, `0_DataPreparation/features/katharina-previous-year.ipynb`). This is provisional.
 
 ## Options
 

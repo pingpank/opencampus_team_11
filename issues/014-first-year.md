@@ -9,7 +9,7 @@ Leaving out the first year (2013-07-01 – 2014-06-29) throws away about a quart
 ## Change
 Compare on the current best model, **card 3** (card 2 `mixed` + holiday flags; since 2026-12-14 card 2 uses the day-of-year wave instead of months: 18.62 %):
 - **A:** leave the first year out (current = card 3 itself).
-- **C (linear form):** keep the first year (2013-07-01 – 2014-06-29) in training. Its missing previous-year value is set to 0 and a 0/1 column `no_prev_year` (1 only in the first year) is added. This is the missing-indicator method: the flag lets the model learn its own level for these rows, while weekday, month, trend, holidays are learned from all years. The calendar columns of the first year (missing in `calendar_features.csv`) are computed with the same formulas as `0_DataPreparation/katharina-previous-year.ipynb`; `calendar_features.csv` itself is not changed.
+- **C (linear form):** keep the first year (2013-07-01 – 2014-06-29) in training. Its missing previous-year value is set to 0 and a 0/1 column `no_prev_year` (1 only in the first year) is added. This is the missing-indicator method: the flag lets the model learn its own level for these rows, while weekday, month, trend, holidays are learned from all years. The calendar columns of the first year (missing in `calendar_features.csv`) are computed with the same formulas as `0_DataPreparation/features/katharina-previous-year.ipynb`; `calendar_features.csv` itself is not changed.
 
 **Variant choice (Lennard Goronzy, 2026-12-14, before any result):** only A vs C. B (fill with a typical value) and D (two models) are not run: B risks putting a row's own turnover into its feature, D is more work for the same question. In the validation year and the Kaggle test year `no_prev_year` is always 0.
 
