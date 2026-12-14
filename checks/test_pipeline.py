@@ -321,3 +321,59 @@ def test_card2_mape_reproduces_recorded_values():
         now = pl.mape_table(pred, ["forecast"])["forecast"]
         now.index = now.index.astype(str)
         assert (now - recorded[variant].reindex(now.index)).abs().max() < 0.01, variant
+
+
+# --- Card 3: holidays (issues/008) -----------------------------------------------------------------
+
+def test_card3_features_keep_rows_and_have_no_gaps():
+    """Adding the holiday flags keeps row count and key, and no flag is empty, on all rows incl. Kaggle test."""
+    for name, rows in [("table", table()), ("test", pl.test_table())]:
+        assert not rows.duplicated(KEY).any(), name
+        assert rows[pl.holiday_columns()].notna().all().all(), name
+    assert len(table()) == 9334
+
+
+def test_card3_forecasts_ignore_validation_turnover():
+    train, valid = pl.split(table())
+    pred = pl.lr_holidays(train, valid)
+    assert pred.notna().all() and len(pred) == len(valid)
+    assert pred.equals(pl.lr_holidays(train, valid.assign(Umsatz=1e6)))
+
+
+def test_card3_mape_reproduces_recorded_values():
+    path = ROOT / "experiments" / "card3_mape.csv"
+    assert path.exists(), "card 3 has not been recorded yet (run 3_Model/card3_holidays.ipynb)"
+    recorded = pd.read_csv(path, dtype={"segment": str}).set_index("segment")["mape"]
+    train, valid = pl.split(table())
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_holidays(train, valid))
+    now = pl.mape_table(pred, ["forecast"])["forecast"]
+    now.index = now.index.astype(str)
+    assert (now - recorded.reindex(now.index)).abs().max() < 0.01
+
+
+# --- Card 4: weather (issues/009) ------------------------------------------------------------------
+
+def test_card4_forecasts_ignore_validation_turnover():
+    """Card 4 forecasts every validation row, and nonsense turnover in the validation year changes nothing."""
+    train, valid = pl.split(table())
+    pred = pl.lr_weather(train, valid)
+    assert pred.notna().all() and len(pred) == len(valid)
+    assert pred.equals(pl.lr_weather(train, valid.assign(Umsatz=1e6)))
+
+
+def test_card4_weather_complete_on_all_rows():
+    """No empty weather value on any training, validation or Kaggle test row."""
+    train, valid = pl.split(table())
+    for name, rows in [("train", train), ("valid", valid), ("test", pl.test_table())]:
+        assert rows[pl.WEATHER_COLS].notna().all().all(), name
+
+
+def test_card4_mape_reproduces_recorded_values():
+    path = ROOT / "experiments" / "card4_mape.csv"
+    assert path.exists(), "card 4 has not been recorded yet (run 3_Model/card4_weather.ipynb)"
+    recorded = pd.read_csv(path, dtype={"segment": str}).set_index("segment")["mape"]
+    train, valid = pl.split(table())
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_weather(train, valid))
+    now = pl.mape_table(pred, ["forecast"])["forecast"]
+    now.index = now.index.astype(str)
+    assert (now - recorded.reindex(now.index)).abs().max() < 0.01

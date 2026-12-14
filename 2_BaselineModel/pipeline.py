@@ -231,17 +231,42 @@ def add_prev_year_input(rows, variant):
     return rows.assign(**{PREV_YEAR_INPUT: values})
 
 
-def lr_prev_year(train, rows, variant):
-    """Card 2 model: one linear regression per group on weekday, month, trend and the previous-year input."""
-    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT]
+def lr_prev_year(train, rows, variant, extra_inputs=()):
+    """Card 2 model: one linear regression per group on weekday, month, trend and the previous-year input.
+    `extra_inputs` adds further feature columns (used by later cards, e.g. card 4: weather)."""
+    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT] + list(extra_inputs)
     return lr_per_group(add_prev_year_input(train, variant), add_prev_year_input(rows, variant), inputs)
+
+
+# --- Card 3: holidays (issues/008) -----------------------------------------------------------------
+
+def lr_holidays(train, rows):
+    """Card 3 model: card 2 (`mixed`) plus the holiday flags of thore_holiday_features.py
+    (hol_*, daybefore_*, dtnh_2, dtnh_3, bridge_day, after_closed_day)."""
+    return lr_prev_year(train, rows, "mixed", holiday_columns())
+
+
+def holiday_related(rows):
+    """True for rows where any holiday flag is 1 (the card's 'holiday-related days')."""
+    return rows[holiday_columns()].eq(1).any(axis=1)
+
+
+# --- Card 4: weather (issues/009) ------------------------------------------------------------------
+# Unscaled on purpose: an ordinary linear regression gives the same forecasts with or without scaling,
+# so there is no scaler that could be fitted on the wrong rows.
+
+def lr_weather(train, rows):
+    """Card 4 model: card 3 (card 2 `mixed` + holiday flags) plus rainy_day, temp_mean and cloud_cover."""
+    return lr_prev_year(train, rows, "mixed", holiday_columns() + WEATHER_COLS)
 
 
 # --- Kaggle submission -----------------------------------------------------------------------------
 
 def kaggle_submission(method, path=SUBMISSION):
     """Retrain `method` (average, lr_per_group or lr_pooled) on all data up to 2018-07-31 and write the submission."""
-    fit = {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled}[method]
+    fit = {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled,
+           "card2_mixed": lambda tr, ro: lr_prev_year(tr, ro, "mixed"), "card3_holidays": lr_holidays,
+           "card4_weather": lr_weather}[method]
     table = build_table()
     train = drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])
     test = test_table()

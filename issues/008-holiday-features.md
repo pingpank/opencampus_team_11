@@ -1,7 +1,7 @@
 # Card 3: + holiday features (package 2)
 
 **Labels:** experiment, ready-for-agent
-**Status:** open
+**Status:** done, adopted (`DECISIONS.md` 2026-12-14), see `experiments/LOG.md` 2026-12-14
 
 ## Hypothesis
 Holidays, the days before them and bridge days cause large peaks and dips that come back every year (`thore-holidays.ipynb`). The New Year's Eve peak in cakes is the largest single value. A model without these flags must miss them.

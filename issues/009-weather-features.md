@@ -1,7 +1,7 @@
 # Card 4: + weather features (package 5)
 
 **Labels:** experiment, ready-for-agent
-**Status:** open
+**Status:** done, rejected against card 3 (pending team review), see `experiments/LOG.md` 2026-12-14
 
 ## Hypothesis
 Beyond month and weekday, weather changes turnover by a few percent. Rainy days (≥ 2 mm) sell less (cakes −5 %), and warm days sell more croissants and rolls (`DECISIONS.md` 2026-12-03). The gain will be small.
