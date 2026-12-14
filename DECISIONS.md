@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-14: Holiday features adopted (card 3)
+**Canvas block:** 9
+**Decision:** The model gets the 21 holiday flags from `0_DataPreparation/thore_holiday_features.py` (`hol_*`, `daybefore_*`, `dtnh_2`, `dtnh_3`, `bridge_day`, `after_closed_day`) on top of card 2. New best model: 18.64 % overall on the validation year (card 2: 19.50 %); on holiday-related days 20.74 % (card 2: 28.38 %). It is the starting point for the next cards (`experiments/LOG.md` 2026-12-14, `3_Model/card3_holidays.ipynb`).
+**Reason:** It passes card 3's decision rule (issue 008): 0.85 points better overall, and no group 1–5 worse by more than 1 point (croissants +0.31 is the worst). The bootstrap interval over the weeks of the validation year (−1.58 to −0.25 points) stays below 0.
+**Alternatives considered:** Keep card 2. Dropping the flags that do not help (`dtnh_2`, `dtnh_3`, slightly worse on their days) was not tested. `daybefore_reformationstag` is kept although it cannot be learned yet (holiday in SH only since 2018).
+**Decided by:** Thore Pingpank
+
 ## 2026-12-08: Card 1 result accepted
 **Canvas block:** 9, 10
 **Decision:** The result of card 1 (issue 006, `experiments/LOG.md` 2026-12-07) is accepted. The baseline MAPEs in `experiments/baseline_mape.csv` are the reference values for all later cards. The finding is added to canvas block 10.
