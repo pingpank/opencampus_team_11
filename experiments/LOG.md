@@ -268,28 +268,98 @@ Exact values: `experiments/card8_mape.csv`. Kaggle file: `3_Model/submission_car
 **Verdict:** **rejected** (+0.24 points; croissants +1.11 also breaks the group limit). Card 3 stays the best model.
 **Commit:** not committed yet.
 
+## 2026-12-14: Card 2.1 (issue 020, Katharina) card 2 + day of year
+**Change vs. previous best:** reference is card 2 (`mixed`). Two variants with the calendar features `doy_sin`, `doy_cos` (day of year as a wave, `calendar_features.csv`): **A `add_doy`** = card 2 + wave; **B `doy_not_month`** = card 2 with the wave instead of the 11 month columns (10 inputs per group instead of 19).
+**Data / features:** as card 2. Same rows (5,663 training, 1,841 validation).
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/katharina-card2.1-calendar.ipynb`; code `lr_card2_1` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall: A 19.42 %, **B 18.97 %** (card 2: 19.50 %; card 1: 20.48 %; card 3, current best: 18.64 %).
+**By segment:**
+
+| Group | card 2 | A add_doy | B doy_not_month | B vs card 2 | card 3 |
+|---|---|---|---|---|---|
+| 1 Bread | 19.92 | 19.90 | 19.09 | −0.83 | 18.11 |
+| 2 Rolls | 12.89 | 12.88 | 12.48 | −0.41 | 12.57 |
+| 3 Croissants | 20.04 | 20.40 | 19.72 | −0.32 | 20.35 |
+| 4 Confectionery | 23.39 | 23.43 | 23.19 | −0.20 | 23.03 |
+| 5 Cakes | 16.07 | 16.28 | 15.61 | −0.45 | 14.34 |
+| 6 Seasonal bread | 52.43 | 46.16 | 49.43 | −3.00 | 49.35 |
+| Overall | 19.50 | 19.42 | 18.97 | −0.52 | 18.64 |
+
+Uncertainty (weeks resampled, vs. card 2): A −0.54 to +0.29, B −1.23 to +0.16 points (both contain 0). By month, B is better in Feb, May, Aug, Dec and worse in Jan, Apr, Jul, Sep, Oct. Exact values: `experiments/katharina_card2_1_mape.csv`. Kaggle file (variant B): `3_Model/submission_katharina_card2_1.csv`.
+**Checks:** all passing (114 passed). 4 new in `checks/test_pipeline.py`, all red before the code existed.
+**Verdict:** by the card's rule, **B passes** (−0.52 overall, needed −0.50; no group 1–5 worse) and A fails (−0.08; croissants +0.36). B passes only just and its interval contains 0. Not tested on card 3, the current best. Forecast and finding verdicts: open, Katharina's decision.
+**Commit:** see git log, "Card 2.1 (issue 020)".
+
+## 2026-12-14: Chain of cards 3–8 replayed on card 2.1 B (Katharina)
+**Change vs. previous best:** start of the chain replaced: card 2.1 B (weekday, day-of-year wave, trend, previous year `mixed`; 18.97 %) instead of card 2 (months; 19.50 %). Cards 3–8 then added one by one under the common rule, as in the existing chain. Katharina's request, 2026-12-14.
+**Data / features:** as cards 2–8. Same rows (5,663 training, 1,841 validation).
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/katharina-chain-on-card2.1.ipynb`; code `lr_chain`, `chain_inputs` in `2_BaselineModel/pipeline.py`. Thore's notebooks and results unchanged; the old chain is replayed alongside and reproduces them exactly.
+**Validation result (overall):**
+
+| Card | old chain (card 2) | new chain (card 2.1 B) |
+|---|---|---|
+| start | 19.50 | 18.97 |
+| 3 holidays | 18.64 adopted | 18.62 rejected (−0.35) |
+| 4 weather | 18.64 rejected | 18.97 rejected |
+| 5 Kiel Week | 18.66 rejected | 18.93 rejected |
+| 6 gift days | 18.63 rejected | 18.95 rejected |
+| 7 other events | 19.48 rejected | 19.91 rejected |
+| 8 school holidays | 18.88 rejected | 19.92 rejected |
+| final | 18.64 (card 3) | 18.97 (card 2.1 B) |
+
+**By segment (final models):** new vs. old: bread +0.97, rolls −0.09, croissants −0.63, confectionery +0.16, cakes +1.28, seasonal bread +0.07. Both final models beat both baselines in every group. Bootstrap new vs. old final: −0.47 to +1.25 points.
+Exact values: `experiments/katharina_chain_card2_1_mape.csv`. Kaggle file `3_Model/submission_katharina_chain_card2_1.csv` (identical to `submission_katharina_card2_1.csv`, since the chain ends at card 2.1 B).
+**Checks:** all passing (121 passed). 4 new in `checks/test_pipeline.py`, all red before the code existed; one of them confirms `lr_chain` rebuilds card 3, card 8 and card 2.1 B exactly.
+**Verdict:** replacing card 2 by card 2.1 B does **not** improve the best model: the new chain ends at 18.97 %, 0.33 points worse than card 3 (18.64 %), because on the wave base the holidays add only 0.35 points and fail the rule. Wave + holidays (18.62 %) ≈ months + holidays (18.64 %). Card 3 stays the best model. Verdict on whether to keep the chain on card 2: Katharina / team.
+**Commit:** not committed yet.
+
+## 2026-12-14: Re-run of all cards on the new card 2, under the 0.1 rule
+**Change vs. previous best:** two team decisions (`DECISIONS.md` 2026-12-14): card 2 now uses the day-of-year wave instead of the month columns (card 2.1 B), and the rule needs 0.1 instead of 0.5 points. Every notebook built on card 2 was re-run; it **supersedes the MAPE values of the entries above** for card 2, cards 3–8, card 019 (Lennard), Anne's card and issue 019 (Katharina). Card 1 and card 2.1 are unchanged.
+**Data / features:** unchanged. Same rows (5,663 training, 1,841 validation).
+**Config / seed(s):** as before; rule in `pipeline.py` (`passes_rule`). Each re-run notebook has a note at the top.
+**Validation result (overall):**
+
+| Card | before (card 2 with months, 0.5 rule) | now (card 2 with wave, 0.1 rule) | verdict now |
+|---|---|---|---|
+| 2 previous year (`mixed`) | 19.50 | **18.97** | adopted |
+| 3 + holidays | 18.64 | **18.62** (−0.35 vs. card 2; interval −1.14 to +0.31) | **adopted, best model** |
+| 4 + weather | 18.64 | 18.61 (−0.02) | rejected |
+| 5 + Kiel Week | 18.66 | 18.59 (−0.04) | rejected |
+| 6 + gift days | 18.63 | 18.60 (−0.02) | rejected |
+| 7 + other short-term events | 19.48 | 19.59 (+0.96) | rejected |
+| 8 + school holidays | 18.88 | 18.85 (+0.22; croissants +1.42) | rejected |
+| 019 Lennard: card 2 + gift days | 19.48 | 18.95 (−0.02 vs. card 2) | rejected |
+| Anne: card 2 + school vacations | 20.08 | 19.92 (+0.94; croissants +2.23) | rejected |
+| 019 Katharina: card 2 + weather | 19.55 | 18.97 (−0.00) | rejected |
+
+**By segment (best model, card 3):** bread 17.79, rolls 12.61, croissants 20.00, confectionery 22.89, cakes 14.90, seasonal bread 50.11 (before: 18.11, 12.57, 20.35, 23.03, 14.34, 49.35). Beats the previous-year rule and the regression baseline in every group.
+Exact values: `experiments/card2_mape.csv` … `card8_mape.csv`, `lennard-gift-days_mape.csv`, `katharina_weather_mape.csv`, `katharina_chain_card2_1_mape.csv` (all re-recorded). Kaggle files re-written; card plots in `plots_for_testing/` regenerated.
+**Checks:** all passing (123 passed). New: card 2 inputs and card 1 written out from the decision; the rule (0.1 / 1 point, group 6 no veto). The 10 reproducibility checks went red after the redefinition, as intended, and green again after the re-run.
+**Verdict:** same verdicts as before: only the holidays are adopted. Best model card 3, 18.62 % (before 18.64 %; difference −0.02, interval −0.60 to +0.54).
+**Commit:** not committed yet.
+
 ## 2026-12-14: Card 9 (issue 014, Lennard Goronzy) first year kept with a `no_prev_year` flag
-**Change vs. previous best:** card 3 trained from 2013-07-01 instead of 2014-06-30. In the first year the missing previous-year values are set to 0 and a 0/1 input `no_prev_year` (1 only there) is added (missing-indicator method, option C of issue 004). The first-year calendar columns are computed in `pipeline.calendar_columns` with the formulas of `katharina-previous-year.ipynb`; `calendar_features.csv` is unchanged.
-**Data / features:** as card 3 (commit 8777d16 + this card). Training 7,483 rows (card 3: 5,663; +1,820 first-year rows, excluded day 2014-05-05 removed); same 1,841 validation rows.
-**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card9_first_year.ipynb`; code `lr_first_year`, `split_first_year` in `2_BaselineModel/pipeline.py`. Variant choice (only A vs C; B and D not run) by Lennard Goronzy before the run.
-**Validation result:** MAPE overall **19.68 %** (A = card 3: 18.64 %; card 2: 19.50 %; card 1: 20.48 %).
+**Change vs. previous best:** card 3 (as redefined 2026-12-14: weekday, day-of-year wave, trend, previous year `mixed`, holiday flags) trained from 2013-07-01 instead of 2014-06-30. In the first year the missing previous-year values are set to 0 and a 0/1 input `no_prev_year` (1 only there) is added (missing-indicator method, option C of issue 004). The first-year calendar columns are computed in `pipeline.calendar_columns` with the formulas of `katharina-previous-year.ipynb`; `calendar_features.csv` is unchanged.
+**Data / features:** as card 3 (merge of commit 9f5f5e6 + this card). Training 7,483 rows (card 3: 5,663; +1,820 first-year rows, excluded day 2014-05-05 removed); same 1,841 validation rows.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card9_first_year.ipynb`; code `lr_first_year`, `split_first_year` in `2_BaselineModel/pipeline.py`. Variant choice (only A vs C; B and D not run) by Lennard Goronzy before the run. First run on the old card 3 (months, 18.64 %) gave C 19.68 %; it was re-run after merging the redefinition of card 2 and the 0.1 rule, numbers below.
+**Validation result:** MAPE overall **20.41 %** (A = card 3: 18.62 %; card 2: 18.97 %; card 1: 20.48 %).
 **By segment:**
 
 | Group | card 1 | card 2 | A = card 3 | C = card 9 | C vs A |
 |---|---|---|---|---|---|
-| 1 Bread | 20.14 | 19.92 | 18.11 | 17.81 | −0.30 |
-| 2 Rolls | 13.35 | 12.89 | 12.57 | 13.80 | +1.23 |
-| 3 Croissants | 22.19 | 20.04 | 20.35 | 22.76 | +2.41 |
-| 4 Confectionery | 24.12 | 23.39 | 23.03 | 24.34 | +1.31 |
-| 5 Cakes | 16.16 | 16.07 | 14.34 | 14.64 | +0.30 |
-| 6 Seasonal bread | 61.61 | 52.43 | 49.35 | 51.73 | +2.38 |
-| Overall | 20.48 | 19.50 | 18.64 | 19.68 | +1.03 |
+| 1 Bread | 20.14 | 19.09 | 17.79 | 17.81 | +0.02 |
+| 2 Rolls | 13.35 | 12.48 | 12.61 | 15.39 | +2.78 |
+| 3 Croissants | 22.19 | 19.72 | 20.00 | 25.59 | +5.60 |
+| 4 Confectionery | 24.12 | 23.19 | 22.89 | 23.22 | +0.33 |
+| 5 Cakes | 16.16 | 15.61 | 14.90 | 15.38 | +0.49 |
+| 6 Seasonal bread | 61.61 | 49.43 | 50.11 | 50.16 | +0.05 |
+| Overall | 20.48 | 18.97 | 18.62 | 20.41 | +1.79 |
 
-Uncertainty (weeks resampled): C vs A +0.56 to +1.50 points (95 %), entirely above zero; groups 1–5 alone +0.99.
-Why worse: turnover fell in a step (mean daily rolls 438 € in 2013/14, 440 € in 2014/15, 385 € in 2015/16, 363 € in 2017/18), and the model's single straight `trend` line gets steeper downwards with the high first year (rolls −26.6 → −32.7 €/year, croissants −8.3 → −11.9, cakes −19.1 → −22.2). Extended into the validation year it forecasts too low (bias overall −4.4 → −5.4 %, croissants −11.6 → −15.1 %). The learned previous-year effect also shrinks (e.g. confectionery 0.36 → 0.10), because trend and last year's level describe the same thing.
+Uncertainty (weeks resampled): C vs A +1.15 to +2.48 points (95 %), entirely above zero; groups 1–5 alone +1.84.
+Why worse: turnover fell in a step (mean daily rolls 438 € in 2013/14, 440 € in 2014/15, 385 € in 2015/16, 363 € in 2017/18), and the model's single straight `trend` line gets steeper downwards with the high first year (rolls −20.8 → −31.7 €/year, croissants −4.9 → −11.3, cakes −16.1 → −20.6). Extended into the validation year it forecasts too low (bias overall −4.5 → −7.2 %, croissants −10.1 → −17.7 %). The learned previous-year effect shrinks too (e.g. rolls 0.49 → 0.21), because trend and last year's level describe the same thing.
 Exact values: `experiments/card9_mape.csv`. Kaggle file: `3_Model/submission_card9_first_year.csv` (trained 2013-07-01 – 2018-07-31; Kaggle score: *to be added after upload*).
-**Checks:** all passing (119 passed). 7 new in `checks/test_pipeline.py`, all red before the code and notebook existed: first-year calendar equals `calendar_features.csv` on all saved dates; training rows counted from the raw file minus `excluded_days.csv`; `no_prev_year` exactly on the first year and 0 in validation and test; inputs = card 3 + flag; same validation rows as card 3 and no leakage from validation turnover; recorded MAPE reproduces; Kaggle file plausible. One fix to a check itself: the flag check first looked for `prev_year_input` in the table, but that column is only built inside the model; it now builds the inputs the same way.
-**Verdict:** **rejected**: keep A (first year left out). C is 1.03 points worse overall, and croissants (+2.41), confectionery (+1.31) and rolls (+1.23) break the group limit. Card 3 stays the best model.
+**Checks:** all passing (131 passed). 7 new in `checks/test_pipeline.py`, all red before the code and notebook existed: first-year calendar equals `calendar_features.csv` on all saved dates; training rows counted from the raw file minus `excluded_days.csv`; `no_prev_year` exactly on the first year and 0 in validation and test; without the flag the inputs rebuild card 3's forecasts exactly; same validation rows as card 3 and no leakage from validation turnover; recorded MAPE reproduces; Kaggle file plausible. Two fixes to checks: the flag check first looked for `prev_year_input` in the table (only built inside the model); the input check compared against the old card 3 inputs and now rebuilds card 3 instead.
+**Verdict:** **rejected**: keep A (first year left out). Under the team rule (0.1 points, since 2026-12-14) and under the card's original 0.5 rule: C is 1.79 points worse overall, and croissants (+5.60) and rolls (+2.78) break the group limit. Card 3 stays the best model.
 - *Validity verdict* (review 2026-12-14, `/review-results`, run inline): **trustworthy**, no blocking findings. Same validation rows as card 3, no leakage (calendar from dates only; nonsense-turnover check), independent checks against `calendar_features.csv` and the raw sales file, interval excludes zero. Note: the card mixes "more data" with "trend fitted over a longer period"; the result shows the second dominates.
 - *Question verdict:* **answers issue 004 for the current model: keep the first year out.** The cost is not the missing value but the straight trend line, which cannot follow the 2015 step. Whether the first year helps with a different trend description (e.g. level per year) is open and would be a new card. B (typical value) and D (two models) were not tested.
 Result accepted by Lennard Goronzy, 2026-12-14.

@@ -4,10 +4,27 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-14: First year stays out of training (card 9, closes issue 004)
 **Canvas block:** 7, 9
-**Decision:** Training keeps starting on 2014-06-30 (option A of issue 004); the provisional decision of 2026-12-03 becomes final for the linear model. Card 3 (18.64 %) stays the best model.
-**Reason:** Card 9 kept the first year with a `no_prev_year` flag (option C): 19.68 % overall (+1.03 points; 95 % interval +0.56 to +1.50), croissants +2.41, confectionery +1.31, rolls +1.23, so it fails the card's rule. Turnover fell in a step in 2015/16; with the high first year the straight trend line gets steeper and the validation year is forecast too low.
+**Decision:** Training keeps starting on 2014-06-30 (option A of issue 004); the provisional decision of 2026-12-03 becomes final for the linear model. Card 3 (18.62 %) stays the best model.
+**Reason:** Card 9 kept the first year with a `no_prev_year` flag (option C) on the redefined card 3: 20.41 % overall (+1.79 points; 95 % interval +1.15 to +2.48), croissants +5.60, rolls +2.78, so it fails the rule (0.1 points and the 1-point group limit). Turnover fell in a step in 2015/16; with the high first year the straight trend line gets steeper and the validation year is forecast too low.
 **Alternatives considered:** B (fill with a typical value) and D (two models): not run, chosen by Lennard Goronzy before the result. A different trend description (level per year) with the first year: open, would be a new card.
-**Decided by:** the card's rule; result accepted by Lennard Goronzy.
+**Decided by:** the team rule; result accepted by Lennard Goronzy.
+
+## 2026-12-14: Decision rule lowered from 0.5 to 0.1 points
+**Canvas block:** 9
+**Decision:** From now on a card is adopted if its overall validation MAPE is **at least 0.1 points lower** than the current best (before: 0.5) and no group 1–5 gets worse by more than 1 point (unchanged); group 6 cannot veto (unchanged). Stored once in `2_BaselineModel/pipeline.py` (`ADOPT_POINTS`, `GROUP_LIMIT`, `passes_rule`), checked by `checks/test_pipeline.py`. All cards were re-run under it (`experiments/LOG.md` 2026-12-14, re-run).
+**Reason:** On the new card 2 (entry below) the holidays improve the forecast by 0.35 points, which the 0.5 rule would have rejected, although they clearly help on holiday days.
+**Note:** The change was made after the results of card 2.1 and the chain replay were known. The bootstrap intervals of single cards are about ±0.1 to ±0.5 points wide, so a gain of 0.1 points alone may be chance. Under the new rule the verdicts of cards 3–8 and the week-6 cards are the same as before.
+**Alternatives considered:** Keep 0.5 (then the new chain ends without holidays at 18.97 %); keep card 2 with months instead.
+**Decided by:** Team 11
+
+## 2026-12-14: Card 2 redefined: day-of-year wave instead of month columns (card 2.1 B)
+**Canvas block:** 9
+**Decision:** Card 2 keeps its name but now uses weekday, trend, the day-of-year wave (`doy_sin`, `doy_cos`) and last year's turnover (`mixed`) – the 11 month columns are dropped (card 2.1 variant B, `issues/020-katharina-card2.1-calendar.md`). Defined once in `pipeline.py` (`CARD2_CALENDAR`); every later card builds on it. Card 1 keeps the month columns. The old card 2 stays reproducible (`lr_prev_year(..., calendar=BASELINE_INPUTS)`, chain base `card2_months`).
+All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Anne's school vacations, Katharina's weather, card plots); each got a note at the top, and their recorded MAPE files were re-recorded.
+**Reason:** Card 2.1 B was 0.52 points better than the old card 2 (19.50 → 18.97 %), in every group. With holidays on top: 18.62 % (before: 18.64 %).
+**Alternatives considered:** Keep months (card 3 18.64 %); wave added to the months (variant A, 19.42 %).
+**Decided by:** Team 11
+
 
 ## 2026-12-14: Week-6 homework: one change to the linear model per person; Katharina takes weather
 **Canvas block:** 9

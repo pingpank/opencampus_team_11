@@ -42,13 +42,13 @@ NEW_COLOR, BEST_COLOR = "#257de0", "#f47230"
 ACTUAL_COLOR, ZERO_COLOR = "#a6a6a6", "#b3b3b3"
 TEXT, TEXT_2, GRID = "#1a1a1a", "#595959", "#e6e6e6"
 
-CARD2 = pl.BASELINE_INPUTS + [pl.PREV_YEAR_INPUT]
+CARD2 = pl.CARD2_CALENDAR + [pl.PREV_YEAR_INPUT]  # card 2 since 2026-12-14: weekday, trend, wave, last year
 CARD3 = CARD2 + pl.holiday_columns()
 
 # Every card decision: its inputs, the previous best it was compared with, and the verdict (experiments/LOG.md).
 CARDS = {
     "card1": dict(title="Weekday, month, trend", inputs=pl.BASELINE_INPUTS),
-    "card2": dict(title="+ last year's turnover", inputs=CARD2, base="card1", verdict="adopted",
+    "card2": dict(title="+ last year's turnover, wave instead of months", inputs=CARD2, base="card1", verdict="adopted",
                   folder="card2_previous_year"),
     "card3": dict(title="+ holiday flags", inputs=CARD3, base="card2", verdict="adopted", folder="card3_holidays"),
     "card4": dict(title="+ weather", inputs=CARD3 + pl.WEATHER_COLS, base="card3", verdict="rejected",

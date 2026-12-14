@@ -1,7 +1,7 @@
 # First year has no previous year (package 1)
 
 **Labels:** analysis-plan
-**Status:** done 2026-12-14. Decided: A (first year left out), after card 9 tested C (+1.03 points worse). B and D not tested. `DECISIONS.md` 2026-12-14.
+**Status:** done 2026-12-14. Decided: A (first year left out), after card 9 tested C (+1.79 points worse). B and D not tested. `DECISIONS.md` 2026-12-14.
 
 ## What the problem is
 
