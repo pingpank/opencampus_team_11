@@ -1,7 +1,7 @@
 # Card 6: + gift days (package 4)
 
 **Labels:** experiment, ready-for-agent
-**Status:** replaced by [019](019-lennard-gift-days.md) (week 6, on top of card 2); done there 2026-12-14, rejected.
+**Status:** done 2026-12-14, rejected on top of card 3 (first replaced by [019](019-lennard-gift-days.md) on card 2, also rejected); see `experiments/LOG.md` 2026-12-14
 
 ## Hypothesis
 Confectionery (group 4) sells much more on gift days, in every training year: Valentine's Day +82 %, Mother's Day +41 %, Black Friday +29 % (`Lennard-short_term_events.ipynb`). These are the only short-term events with a trustworthy effect.

@@ -359,9 +359,9 @@ def test_card3_mape_reproduces_recorded_values():
 def test_card4_forecasts_ignore_validation_turnover():
     """Card 4 forecasts every validation row, and nonsense turnover in the validation year changes nothing."""
     train, valid = pl.split(table())
-    pred = pl.lr_weather(train, valid)
+    pred = pl.lr_card4_weather(train, valid)
     assert pred.notna().all() and len(pred) == len(valid)
-    assert pred.equals(pl.lr_weather(train, valid.assign(Umsatz=1e6)))
+    assert pred.equals(pl.lr_card4_weather(train, valid.assign(Umsatz=1e6)))
 
 
 def test_card4_weather_complete_on_all_rows():
@@ -376,7 +376,7 @@ def test_card4_mape_reproduces_recorded_values():
     assert path.exists(), "card 4 has not been recorded yet (run 3_Model/card4_weather.ipynb)"
     recorded = pd.read_csv(path, dtype={"segment": str}).set_index("segment")["mape"]
     train, valid = pl.split(table())
-    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_weather(train, valid))
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_card4_weather(train, valid))
     now = pl.mape_table(pred, ["forecast"])["forecast"]
     now.index = now.index.astype(str)
     assert (now - recorded.reindex(now.index)).abs().max() < 0.01
@@ -483,3 +483,73 @@ def test_weather_card_mape_reproduces_recorded_values():
 
 def test_weather_card_submission_is_plausible():
     _check_plausible_submission(ROOT / "3_Model" / "submission_katharina_weather.csv")
+
+
+# --- Card 5: Kiel Week (issues/010) ----------------------------------------------------------------
+# kiwo being 0/1 on exactly the course's 45 Kiel Week days is covered by test_kiel_week_flag_matches_course_file.
+
+def test_card5_kiwo_flag_on_test_rows():
+    """The Kaggle test rows carry the flag too: 0/1, and set on the 2019 Kiel Week days that are in the test file."""
+    test = pl.test_table()
+    assert set(test["kiwo"].unique()) <= {0, 1} and test["kiwo"].sum() > 0
+
+
+def test_card5_forecasts_ignore_validation_turnover():
+    train, valid = pl.split(table())
+    pred = pl.lr_kiwo(train, valid)
+    assert pred.notna().all() and len(pred) == len(valid)
+    assert pred.equals(pl.lr_kiwo(train, valid.assign(Umsatz=1e6)))
+
+
+def test_card5_mape_reproduces_recorded_values():
+    path = ROOT / "experiments" / "card5_mape.csv"
+    assert path.exists(), "card 5 has not been recorded yet (run 3_Model/card5_kiel_week.ipynb)"
+    recorded = pd.read_csv(path, dtype={"segment": str}).set_index("segment")["mape"]
+    train, valid = pl.split(table())
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_kiwo(train, valid))
+    now = pl.mape_table(pred, ["forecast"])["forecast"]
+    now.index = now.index.astype(str)
+    assert (now - recorded.reindex(now.index)).abs().max() < 0.01
+
+
+# --- Cards 6-8 (issues/011-013), each on top of card 3 ------------------------------------------------
+# Gift-day flags "one day per year" is covered by test_gift_day_flags_one_day_per_year (card 019).
+
+CARDS_6_TO_8 = {"card6": "lr_card6_gift_days", "card7": "lr_card7_short_term", "card8": "lr_card8_school"}
+
+
+def test_card7_uses_every_other_short_term_flag():
+    assert len(pl.OTHER_SHORT_TERM_COLS) == 14
+    assert not set(pl.OTHER_SHORT_TERM_COLS) & set(pl.GIFT_DAY_COLS)
+
+
+def test_card8_school_flags_complete_and_exclusive():
+    """No empty school flag on any training, validation or Kaggle test row; at most one flag per day;
+    rows and index unchanged."""
+    for name, rows in [("table", table()), ("test", pl.test_table())]:
+        out = pl.add_school_vacation(rows)
+        assert len(out) == len(rows) and out.index.equals(rows.index), name
+        assert out[pl.SCHOOL_VACATION_COLS].notna().all().all(), name
+        assert out[pl.SCHOOL_VACATION_COLS].sum(axis=1).max() <= 1, name
+        assert out[pl.SCHOOL_VACATION_COLS].sum().gt(0).all(), name
+
+
+@pytest.mark.parametrize("card", CARDS_6_TO_8)
+def test_cards_6_to_8_ignore_validation_turnover(card):
+    model = getattr(pl, CARDS_6_TO_8[card])
+    train, valid = pl.split(table())
+    pred = model(train, valid)
+    assert pred.notna().all() and len(pred) == len(valid)
+    assert pred.equals(model(train, valid.assign(Umsatz=1e6)))
+
+
+@pytest.mark.parametrize("card", CARDS_6_TO_8)
+def test_cards_6_to_8_mape_reproduces_recorded_values(card):
+    path = ROOT / "experiments" / f"{card}_mape.csv"
+    assert path.exists(), f"{card} has not been recorded yet (run its notebook in 3_Model)"
+    recorded = pd.read_csv(path, dtype={"segment": str}).set_index("segment")["mape"]
+    train, valid = pl.split(table())
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=getattr(pl, CARDS_6_TO_8[card])(train, valid))
+    now = pl.mape_table(pred, ["forecast"])["forecast"]
+    now.index = now.index.astype(str)
+    assert (now - recorded.reindex(now.index)).abs().max() < 0.01

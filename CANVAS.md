@@ -124,11 +124,11 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | 1 | [006](issues/006-end-to-end-baseline.md) | End-to-end baseline: pipeline, all checks, previous-year rule, linear regression (per group and pooled), `submission_baseline.csv` | – | done 2026-12-07 (regression baseline: one model per group) |
 | 2 | [007](issues/007-previous-year-feature.md) | + previous-year feature (`prev_year_smooth` / `prev_year`; settles issue 005) | 006 | done 2026-12-08, adopted: 19.5 % |
 | 3 | [008](issues/008-holiday-features.md) | + holiday features (package 2) | 007 | done 2026-12-14, adopted: 18.6 % |
-| 4 | [009](issues/009-weather-features.md) | + weather features (package 5) | 008 | open |
-| 5 | [010](issues/010-kiel-week.md) | + Kiel Week (package 3) | 009 | open |
-| 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | replaced by 019 |
-| 7 | [012](issues/012-other-short-term-events.md) | + other short-term events (package 4; expected: reject) | 011 | open |
-| 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | waiting for tags |
+| 4 | [009](issues/009-weather-features.md) | + weather features (package 5) | 008 | done 2026-12-14, rejected: 18.64 % (no change vs card 3) |
+| 5 | [010](issues/010-kiel-week.md) | + Kiel Week (package 3) | 009 | done 2026-12-14, rejected: 18.66 % (Kiel Week days 27.6 → 21.8 %) |
+| 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | 019 on card 2; rerun on card 3 2026-12-14, rejected: 18.63 % |
+| 7 | [012](issues/012-other-short-term-events.md) | + other short-term events (package 4; expected: reject) | 011 | done 2026-12-14, rejected: 19.48 % (worse) |
+| 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | done 2026-12-14 (Anne's flags), rejected: 18.88 % |
 | 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | open |
 | 10 | [015](issues/015-log-target.md) | Log target | 008–014 | open |
 | 11 | [016](issues/016-gradient-boosting.md) | Gradient boosting | 015 | open |
@@ -163,7 +163,7 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 
 ## Open questions
 <!-- Parking lot. Each item names who resolves it. -->
-- **Which short-term event features go into the model (package 4):** the exploration found no trustworthy effect ([`Lennard-short_term_events.ipynb`](0_DataPreparation/Lennard-short_term_events.ipynb)). Proposal: compare validation MAPE with and without the event features and keep only those that help. *Resolves: team.*
+- ~~**Which short-term event features go into the model (package 4)**~~ **Answered 2026-12-14 by cards 6 and 7: none.** Gift days change nothing overall and make confectionery worse on the gift days (card 6, also card 019); the other 14 flags make the forecast worse by 0.84 points (card 7). See [`DECISIONS.md`](DECISIONS.md) 2026-12-14 (confirmed by Thore Pingpank).
 - **Staffing:** could the same forecast support staff planning? Parked; later use. *Resolves: team.*
 - **Current practice:** how does the branch decide baking quantities today without a model? Unknown; the naive rule "same weekday last week" serves as stand-in reference (block 4). *Resolves: team, if instructors can tell.*
 - **Rain / dry for hypotheses 1 and 3:** DWD rain amount (`Niederschlag_mm`) is now available and has no gaps in training or test. The Wettercode-based flag used for hypothesis 1 (DECISIONS 2026-11-24, missing code = dry; no clear effect on croissants) counts 23 % of missing-code days as dry although DWD measured rain. Define "rainy day" from DWD (threshold, e.g. > 0 mm or ≥ 1 mm?) and redo the rain explorations? *Resolves: team.*

@@ -238,7 +238,6 @@ def lr_prev_year(train, rows, variant, extra_inputs=()):
     return lr_per_group(add_prev_year_input(train, variant), add_prev_year_input(rows, variant), inputs)
 
 
-<<<<<<< HEAD
 # --- Card 3: holidays (issues/008) -----------------------------------------------------------------
 
 def lr_holidays(train, rows):
@@ -256,10 +255,18 @@ def holiday_related(rows):
 # Unscaled on purpose: an ordinary linear regression gives the same forecasts with or without scaling,
 # so there is no scaler that could be fitted on the wrong rows.
 
-def lr_weather(train, rows):
+def lr_card4_weather(train, rows):
     """Card 4 model: card 3 (card 2 `mixed` + holiday flags) plus rainy_day, temp_mean and cloud_cover."""
     return lr_prev_year(train, rows, "mixed", holiday_columns() + WEATHER_COLS)
-=======
+
+
+# --- Card 5: Kiel Week (issues/010) ----------------------------------------------------------------
+
+def lr_kiwo(train, rows):
+    """Card 5 model: card 3 (the current best; card 4 was rejected) plus the 0/1 flag `kiwo`."""
+    return lr_prev_year(train, rows, "mixed", holiday_columns() + ["kiwo"])
+
+
 # --- Card 019 (Lennard): card 2 + gift days (issues/019-lennard-gift-days.md) -------------------------
 
 GIFT_DAY_COLS = ["valentines_day", "mothers_day", "black_friday"]
@@ -275,7 +282,6 @@ def kaggle_training_rows(table=None):
     """All rows with known turnover up to 2018-07-31 (from 2014-06-30, excluded days removed), for a Kaggle file."""
     table = build_table() if table is None else table
     return drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])
->>>>>>> cf3531e25cc31b27cb299975e1c964f654f14e48
 
 
 # --- Katharina: card 2 + weather (issues/019-katharina-weather.md) -----------------------------------
@@ -287,13 +293,41 @@ def lr_weather(train, rows):
     return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
 
 
-# --- Katharina: card 2 + weather (issues/019-katharina-weather.md) -----------------------------------
+# --- Cards 6-8 (issues/011-013), each on top of card 3, the best model when they ran --------------------
+# Cards 4 (weather) and 5 (Kiel Week) were rejected, and so was each of cards 6-8, so all three are compared
+# with card 3 (experiments/LOG.md 2026-12-14).
 
-def lr_weather(train, rows):
-    """Card 2 (variant mixed) plus rainy_day, temp_mean and cloud_cover, one linear regression per group.
-    No scaling: it would not change the forecasts of a plain linear regression."""
-    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT] + WEATHER_COLS
-    return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
+CARD3_EXTRA = holiday_columns()
+OTHER_SHORT_TERM_COLS = [c for c in short_term_columns() if c not in ("valentines_day", "mothers_day", "black_friday")]
+
+# School vacations (package 3, Anne): encoding as in DECISIONS.md 2026-12-14 and 3_Model/anne-vacation.ipynb.
+SCHOOL_VACATION_FILE = PREP / "anne-school-vacation-features.csv"
+SCHOOL_VACATION_FLAGS = {2: "school_easter_spring", 3: "school_summer", 4: "school_autumn", 5: "school_christmas"}
+SCHOOL_VACATION_COLS = list(SCHOOL_VACATION_FLAGS.values())
+
+
+def add_school_vacation(rows):
+    """Add four 0/1 school-vacation flags (all 0 = no vacation). Row count and index stay the same."""
+    vacation = pd.read_csv(SCHOOL_VACATION_FILE, parse_dates=["Datum"])[["Datum", "vacation"]]
+    codes = rows[["Datum"]].merge(vacation, on="Datum", how="left", validate="many_to_one")["vacation"]
+    assert codes.notna().all(), "a date is outside the school-vacation calendar"
+    flags = {col: codes.eq(code).astype(int).to_numpy() for code, col in SCHOOL_VACATION_FLAGS.items()}
+    return rows.assign(**flags)
+
+
+def lr_card6_gift_days(train, rows):
+    """Card 6 model: card 3 plus valentines_day, mothers_day, black_friday."""
+    return lr_prev_year(train, rows, "mixed", CARD3_EXTRA + GIFT_DAY_COLS)
+
+
+def lr_card7_short_term(train, rows):
+    """Card 7 model: card 3 plus the 14 other short-term event flags (home games, tournaments, cruise calls, ...)."""
+    return lr_prev_year(train, rows, "mixed", CARD3_EXTRA + OTHER_SHORT_TERM_COLS)
+
+
+def lr_card8_school(train, rows):
+    """Card 8 model: card 3 plus the four school-vacation flags."""
+    return lr_prev_year(add_school_vacation(train), add_school_vacation(rows), "mixed", CARD3_EXTRA + SCHOOL_VACATION_COLS)
 
 
 # --- Kaggle submission -----------------------------------------------------------------------------
@@ -303,7 +337,9 @@ def kaggle_submission(method, path=SUBMISSION):
     and write the submission."""
     fit = {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled,
            "card2_mixed": lambda tr, ro: lr_prev_year(tr, ro, "mixed"), "card3_holidays": lr_holidays,
-           "card4_weather": lr_weather,
+           "card4_weather": lr_card4_weather, "card5_kiwo": lr_kiwo,
+           "card6_gift_days": lr_card6_gift_days, "card7_short_term": lr_card7_short_term,
+           "card8_school": lr_card8_school,
            "lr_weather": lr_weather}[method]
     table = build_table()
     train = drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])

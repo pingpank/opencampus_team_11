@@ -84,7 +84,7 @@ Exact values: `experiments/card3_mape.csv`. Kaggle file: `3_Model/submission_car
 ## 2026-12-14: Card 4 (issue 009) + weather features
 **Change vs. previous best:** `rainy_day`, `temp_mean`, `cloud_cover` added to card 3 (card 2 `mixed` + 21 holiday flags). A first run on the same day compared card 4 with card 2 by mistake (+0.05 points, would have been rejected); superseded by this run.
 **Data / features:** as card 3, plus `0_DataPreparation/weather_features.csv`. Same rows (5,663 training, 1,841 validation); no empty weather value on any row incl. Kaggle test rows. Inputs not scaled (OLS forecasts do not change with scaling, so there is no scaler to fit).
-**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card4_weather.ipynb`; code `lr_weather` in `2_BaselineModel/pipeline.py`.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card4_weather.ipynb`; code `lr_card4_weather` in `2_BaselineModel/pipeline.py` (renamed from `lr_weather` on 2026-12-14, because Katharina's card-2 weather model uses that name).
 **Validation result:** MAPE overall: card 4 18.64 % (card 3: 18.64 %; −0.01 points).
 **By segment:**
 
@@ -175,6 +175,98 @@ Uncertainty (weeks resampled): weather vs. card 2 −0.15 to +0.24 points (95 %)
 **Checks:** all passing (79 passed). 4 new in `checks/test_pipeline.py`, all red before the code existed.
 **Verdict:** Forecast: **rejected** by the card's rule (+0.05 points overall, needed −0.5 or better); card 2 stays the best linear card. Finding: **open**, Katharina's decision (review found nothing blocking; recommendation: accept). Kaggle file `3_Model/submission_katharina_weather.csv`.
 **Commit:** see git log, "Issue 019".
+
+## 2026-12-14: Card 5 (issue 010) + Kiel Week
+**Change vs. previous best:** the 0/1 flag `kiwo` added to card 3 (the current best; card 4 was rejected). Card 4 is shown alongside for comparison (user's request).
+**Data / features:** as card 3, plus `kiwo` from `events.csv`. Same rows (5,663 training, 1,841 validation). Training holds 3 Kiel Weeks (2015–2017, 27 days), validation 1 (2018-06-16 – 06-24, 9 days, 45 rows); the Kaggle test rows include Kiel Week 2019.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card5_kiel_week.ipynb`; code `lr_kiwo` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall: card 5 18.66 % (card 3: 18.64 %; card 4: 18.64 %). Kiel Week days 2018 only: 21.8 % (card 3: 27.6 %; card 4: 27.8 %).
+**By segment:**
+
+| Group | card 3 | card 4 | card 5 | 5 vs 3 | Kiel Week days card 3 → card 5 |
+|---|---|---|---|---|---|
+| 1 Bread | 18.11 | 18.15 | 18.12 | +0.01 | 28.2 → 21.2 |
+| 2 Rolls | 12.57 | 12.41 | 12.61 | +0.04 | 24.1 → 10.7 |
+| 3 Croissants | 20.35 | 20.38 | 20.31 | −0.04 | 28.0 → 14.4 |
+| 4 Confectionery | 23.03 | 23.14 | 23.08 | +0.06 | 27.0 → 34.2 |
+| 5 Cakes | 14.34 | 14.38 | 14.38 | +0.04 | 30.9 → 28.4 |
+| 6 Seasonal bread | 49.35 | 48.75 | 49.35 | −0.00 | (not sold in June) |
+| Overall | 18.64 | 18.64 | 18.66 | +0.02 | 27.6 → 21.8 |
+
+Uncertainty (weeks resampled): card 5 vs. card 3 −0.27 to +0.26 points. Learned Kiel Week effect per day: rolls +24 %, croissants +27 %, bread +13 %, confectionery +9 %, cakes +6 % (matches hypothesis 2, "a fifth more rolls"). Why not better overall: normal June days get 2.5 points worse (17.9 → 20.4 %), because without the flag the June input carried the Kiel Week boost and lifted all June forecasts, which helped a model that forecasts too low anyway.
+Exact values: `experiments/card5_mape.csv`. Kaggle file (for comparison): `3_Model/submission_card5_kiel_week.csv`.
+**Checks:** all passing (92 passed; local Anaconda Python). 3 new in `checks/test_pipeline.py`: flag present on test rows, no leakage from validation turnover, recorded MAPE reproduces. The 45-day / 0-1 check on `kiwo` already existed. Before this run, unresolved merge-conflict markers in `2_BaselineModel/pipeline.py` (from merging card 4 with card 019) were removed, keeping both sides.
+**Verdict:** **rejected** under the common rule (+0.02 points overall). Card 3 stays the best model. Open for the team: the card asked whether Kiel Week should be judged on its own days instead (there it is −5.8 points).
+**Commit:** not committed yet.
+
+## 2026-12-14: Card 6 (issue 011) + gift days, on card 3
+**Change vs. previous best:** `valentines_day`, `mothers_day`, `black_friday` added to card 3. (Card 019, Lennard, tested the same flags on card 2: rejected.)
+**Data / features:** as card 3, plus the three flags from `short_term_events.py`. 3 training days and 1 validation day per gift day.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only); same rows as cards 2–5 (5,663 training, 1,841 validation). Base: card 3, the best model (cards 4 and 5 rejected). Notebook `3_Model/card6_gift_days.ipynb`; code `lr_card6_gift_days` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall 18.63 % (card 3: 18.64 %). Confectionery on the 3 gift days: 47.8 % (card 3: 21.6 %).
+**By segment:**
+
+| Group | card 3 | card 6 | change |
+|---|---|---|---|
+| 1 Bread | 18.11 | 18.13 | +0.02 |
+| 2 Rolls | 12.57 | 12.55 | −0.03 |
+| 3 Croissants | 20.35 | 20.36 | +0.01 |
+| 4 Confectionery | 23.03 | 23.05 | +0.03 |
+| 5 Cakes | 14.34 | 14.30 | −0.03 |
+| 6 Seasonal bread | 49.35 | 48.94 | −0.41 |
+| Overall | 18.64 | 18.63 | −0.01 |
+
+Uncertainty: −0.07 to +0.05 points. Confectionery per gift day (actual / card 3 / card 6, €): Black Friday 71 / 72 / 91; Valentine's 108 / 99 / 126; Mother's Day 80 / 124 / 159.
+Exact values: `experiments/card6_mape.csv`. Kaggle file: `3_Model/submission_card6_gift_days.csv`.
+**Checks:** all passing (local Anaconda Python).
+**Verdict:** **rejected** (−0.01 points; needs −0.5). Card 3 stays the best model. Same conclusion as card 019: 3 examples per gift day are too few.
+**Commit:** not committed yet.
+
+## 2026-12-14: Card 7 (issue 012) + other short-term events, on card 3
+**Change vs. previous best:** the 14 other flags of `short_term_events.py` (`match_holstein`, `match_thw`, `bootshafensommer`, `football_tournament`, `football_germany_group`, `handball_tournament`, `handball_germany_group`, `cruise_call`, `cruise_call_multi`, `kiellauf`, `kieler_umschlag`, `election_sunday`, `dst_start`, `dst_end`) added to card 3 (card 6 rejected).
+**Data / features:** as card 3, plus the 14 flags; scheduled dates only.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only); same rows as cards 2–5 (5,663 training, 1,841 validation). Base: card 3, the best model (cards 4 and 5 rejected). Notebook `3_Model/card7_short_term_events.ipynb`; code `lr_card7_short_term` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall 19.48 % (card 3: 18.64 %; +0.84).
+**By segment:**
+
+| Group | card 3 | card 7 | change |
+|---|---|---|---|
+| 1 Bread | 18.11 | 18.60 | +0.49 |
+| 2 Rolls | 12.57 | 13.64 | +1.07 |
+| 3 Croissants | 20.35 | 21.89 | +1.54 |
+| 4 Confectionery | 23.03 | 23.71 | +0.68 |
+| 5 Cakes | 14.34 | 14.83 | +0.50 |
+| 6 Seasonal bread | 49.35 | 49.58 | +0.23 |
+| Overall | 18.64 | 19.48 | +0.84 |
+
+Uncertainty: +0.40 to +1.32 points (does not contain 0: clearly worse). Per event day: football tournament 22.1 → 28.1 %, Kieler Umschlag 15.6 → 22.4 %, election Sundays 11.8 → 17.1 %; only THW home games, Bootshafensommer, clock change (spring) and Germany's handball group games slightly better (≤ 0.9 points).
+Exact values: `experiments/card7_mape.csv`. Kaggle file: `3_Model/submission_card7_short_term.csv`.
+**Checks:** all passing.
+**Verdict:** **rejected**, as expected (+0.84 points; croissants +1.54 also breaks the group limit). Answers the canvas open question: no short-term event flags in the model (`DECISIONS.md` 2026-12-14, confirmed by Thore Pingpank).
+**Commit:** not committed yet.
+
+## 2026-12-14: Card 8 (issue 013) + school holidays, on card 3
+**Change vs. previous best:** four school-holiday flags (`school_easter_spring`, `school_summer`, `school_autumn`, `school_christmas`; Anne's encoding, `DECISIONS.md` 2026-12-14) added to card 3 (card 7 rejected). (Anne's card tested the same flags on card 2: rejected.)
+**Data / features:** as card 3, plus `0_DataPreparation/anne-school-vacation-features.csv` (via `add_school_vacation`). No empty flag on any row incl. Kaggle test rows.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only); same rows as cards 2–5 (5,663 training, 1,841 validation). Base: card 3, the best model (cards 4 and 5 rejected). Notebook `3_Model/card8_school_holidays.ipynb`; code `lr_card8_school` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall 18.88 % (card 3: 18.64 %; +0.24). Summer-holiday days 17.8 % (19.3 %), Easter/spring 15.3 % (16.9 %); days without school holidays 19.25 % (18.49 %).
+**By segment:**
+
+| Group | card 3 | card 8 | change |
+|---|---|---|---|
+| 1 Bread | 18.11 | 17.98 | −0.13 |
+| 2 Rolls | 12.57 | 12.67 | +0.10 |
+| 3 Croissants | 20.35 | 21.46 | +1.11 |
+| 4 Confectionery | 23.03 | 23.11 | +0.08 |
+| 5 Cakes | 14.34 | 14.35 | +0.01 |
+| 6 Seasonal bread | 49.35 | 49.74 | +0.39 |
+| Overall | 18.64 | 18.88 | +0.24 |
+
+Uncertainty: −0.27 to +0.70 points. Learned summer-holiday effect: croissants +40 %, rolls +23 %, bread +15 %. As with Kiel Week (card 5): better on the event days, worse on the other days, because the month inputs no longer carry the holiday boost.
+Exact values: `experiments/card8_mape.csv`. Kaggle file: `3_Model/submission_card8_school.csv`.
+**Checks:** all passing.
+**Verdict:** **rejected** (+0.24 points; croissants +1.11 also breaks the group limit). Card 3 stays the best model.
+**Commit:** not committed yet.
 
 <!--
 ## YYYY-MM-DD: <card id> <short title>

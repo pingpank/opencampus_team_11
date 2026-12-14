@@ -1,7 +1,7 @@
 # Card 8: + school holidays (package 3)
 
 **Labels:** experiment
-**Status:** open, waiting for the school-holiday tags (not `ready-for-agent` yet)
+**Status:** done 2026-12-14 with Anne's school-vacation flags, rejected against card 3; see `experiments/LOG.md` 2026-12-14
 
 ## Hypothesis
 During the Schleswig-Holstein school holidays, families travel and tourists arrive, which shifts demand over several weeks. The month features catch part of this, but the holidays move from year to year.

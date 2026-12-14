@@ -1,7 +1,7 @@
 # Card 7: + other short-term events (package 4)
 
 **Labels:** experiment, ready-for-agent
-**Status:** open
+**Status:** done 2026-12-14, rejected; no short-term event flags in the model (`DECISIONS.md` 2026-12-14, confirmed by Thore Pingpank); see `experiments/LOG.md`
 
 ## Hypothesis
 Expected: **no gain.** The exploration found no trustworthy effect for home games, tournaments, cruise ship calls or Bootshafensommer; their large raw differences were mostly season (`Lennard-short_term_events.ipynb`, placebo checks). This card answers the canvas open question "which short-term event features go into the model" with the validation MAPE.

@@ -11,6 +11,13 @@ Newest first. One entry per decision taken at a stop point.
 **Reason:** Course homework, week 6. The weather features were built in week 4 but not yet tested in a model.
 **Alternatives considered:** Weekday × product group (already covered, since every group has its own regression); day of year (sin/cos) instead of month.
 **Decided by:** Katharina Helzel (own change and rule). How these parallel cards relate to the chained order of 2026-12-07 (issue 009 is the chained weather card) is for the team to settle.
+## 2026-12-14: No short-term event flags in the model (cards 6 and 7)
+**Canvas block:** 9, open questions
+**Decision:** None of the 17 short-term event flags of package 4 go into the model: not the gift days (card 6, issue 011) and not the other 14 (home games, tournaments, cruise calls, Bootshafensommer, Kiel.Lauf, Kieler Umschlag, election Sundays, clock changes; card 7, issue 012). This answers the canvas open question "which short-term event features go into the model". Card 3 (18.64 %) stays the best model.
+**Reason:** Both cards fail the common rule, run on top of card 3 (`experiments/LOG.md` 2026-12-14). Card 6: 18.63 % (−0.01; interval −0.07 to +0.05), and confectionery on the gift days gets worse (21.6 → 47.8 %), as in card 019. Card 7: 19.48 % (+0.84; interval +0.40 to +1.32), croissants +1.54; football tournament days worst (22.1 → 28.1 %), because the learned "effect" copies the season of earlier tournaments, as the exploration's placebo checks predicted.
+**Alternatives considered:** Keeping single flags that helped on their own days (THW home games, Bootshafensommer, −0.2 points there): too small to matter and not tested alone.
+**Decided by:** the common rule the team approved on 2026-12-07; confirmed by Thore Pingpank, 2026-12-14.
+
 ## 2026-12-14: Gift days not used as model input (card 019, Lennard)
 **Canvas block:** 9, 10
 **Decision:** The flags `valentines_day`, `mothers_day`, `black_friday` are not added to the model. Card 2 (19.50 %) was the reference for this card; card 3 (18.64 %, adopted the same day in parallel) is now the best. The result of card 019 (`experiments/LOG.md` 2026-12-14) is accepted.
