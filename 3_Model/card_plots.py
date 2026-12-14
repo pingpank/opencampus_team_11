@@ -4,8 +4,9 @@ For each card, one PNG per product group, saved in `plots_for_testing/<card fold
 
   1. What the new inputs add to the forecast, day by day (in €). For 0/1 flags this is the jump on flagged days;
      for numbers (last year's turnover, temperature, ...) it is measured from their training average.
-  2. Forecast of the card's model vs. actual turnover in the validation year, with its MAPE.
-  3. Forecast of the previous best model vs. actual turnover, with its MAPE.
+  2. Daily error of the card's model in the validation year: APE = |forecast - actual| / actual, in %.
+     The dashed line is its MAPE (the average of these daily errors).
+  3. The same for the previous best model, on the same axis.
 
 Usage (from 3_Model/):
 
@@ -63,19 +64,17 @@ CARDS = {
 }
 DECIDED = [c for c in CARDS if "base" in CARDS[c]]
 
-# Turnover axis of the two forecast panels. "auto": per product group, from the 1st to the 99th percentile of the
-# group's actual turnover in the validation year, plus a margin, so normal days fill the panel and outliers are cut
-# off (each panel says how many days are cut off). The same group gets the same axis in every card.
-# A (low, high) tuple fixes the axis; None shows everything.
+# Error axis (APE, %) of the two error panels. "auto": from 0 to the 99th percentile of both models' daily errors in
+# this group, plus a margin, so normal days fill the panel and outliers are cut off (each panel says how many days
+# are cut off). Both panels share the axis. A (low, high) tuple fixes it; None shows everything.
 YLIM = "auto"
-YLIM_QUANTILES = (0.01, 0.99)
+YLIM_QUANTILE = 0.99
 
 
-def auto_ylim(actual, quantiles=YLIM_QUANTILES, margin=0.08):
-    """Axis range covering the central part of `actual`, widened by `margin` and rounded outwards to tens."""
-    lo, hi = actual.quantile(quantiles[0]), actual.quantile(quantiles[1])
-    pad = margin * (hi - lo)
-    return max(0, 10 * ((lo - pad) // 10)), 10 * -((-(hi + pad)) // 10)
+def auto_ylim(ape, quantile=YLIM_QUANTILE, margin=0.08):
+    """Axis range from 0 to the `quantile` of `ape` (all values of both models), widened by `margin`,
+    rounded up to a multiple of 5 %."""
+    return 0, 5 * -(-(ape.quantile(quantile) * (1 + margin)) // 5)
 
 FILE_NAMES = {1: "bread", 2: "rolls", 3: "croissants", 4: "confectionery", 5: "cakes", 6: "seasonal_bread"}
 
@@ -126,30 +125,26 @@ def _style(ax, title):
     ax.tick_params(colors=TEXT_2, labelsize=9, length=0)
 
 
-def _cut_note(ax, d, column, low, high):
-    """Write how many days (actual or forecast) fall outside the axis, so cut-off outliers stay visible as a number."""
-    values = d[["Umsatz", column]]
-    above = int((values > high).any(axis=1).sum())
-    below = int((values < low).any(axis=1).sum())
-    parts = [f"{above} days above {high:.0f} €"] * bool(above) + [f"{below} days below {low:.0f} €"] * bool(below)
-    if parts:
-        ax.text(0.995, 0.97, "cut off: " + ", ".join(parts), transform=ax.transAxes, ha="right", va="top",
-                fontsize=9, color=TEXT_2)
+def _cut_note(ax, values, high):
+    """Write how many days fall above the axis, so cut-off outliers stay visible as a number."""
+    above = int((values > high).sum())
+    if above:
+        ax.text(0.995, 0.97, f"cut off: {above} day{'s' * (above > 1)} above {high:.0f} %", transform=ax.transAxes, ha="right",
+                va="top", fontsize=9, color=TEXT_2)
 
 
-def _forecast_panel(ax, d, column, color, label, mape):
-    ax.plot(d["Datum"], d["Umsatz"], color=ACTUAL_COLOR, linewidth=1, label="actual turnover 2017/18")
-    ax.plot(d["Datum"], d[column], color=color, linewidth=2, label=f"forecast: {label}")
-    ax.set_ylabel("Turnover (€)", color=TEXT_2)
-    ax.set_ylim(bottom=0)
+def _error_panel(ax, d, column, color, label, mape):
+    ax.plot(d["Datum"], d[column], color=color, linewidth=1.5, label=f"daily error (APE): {label}")
+    ax.axhline(mape, color=TEXT_2, linewidth=1, linestyle="--", label=f"MAPE {mape:.2f} %")
+    ax.set_ylabel("APE (%)", color=TEXT_2)
     ax.legend(loc="upper left", frameon=False, fontsize=9, labelcolor=TEXT)
     _style(ax, f"{label}: MAPE {mape:.2f} %")
 
 
 def plot_card(card, out_dir=PLOTS_DIR, table=None, ylim=YLIM):
     """Write one PNG per product group for `card` into out_dir/<card folder>/. Returns the list of files.
-    `ylim`: turnover axis of both forecast panels: "auto" (default, outliers cut off), a (low, high) tuple, or None
-    (show everything)."""
+    `ylim`: error axis (APE, %) of both error panels: "auto" (default, outliers cut off), a (low, high) tuple, or
+    None (show everything)."""
     spec, base = CARDS[card], CARDS[card]["base"]
     table = pl.build_table() if table is None else table
     train, valid = pl.split(table)
@@ -157,6 +152,8 @@ def plot_card(card, out_dir=PLOTS_DIR, table=None, ylim=YLIM):
     preds["new"], preds["contribution"] = fit_card(card, train, valid)
     preds["best"], _ = fit_card(base, train, valid)
     scores = pl.mape_table(preds, ["new", "best"])
+    for m in ("new", "best"):  # absolute percentage error per day
+        preds[f"ape_{m}"] = 100 * (preds[m] - preds["Umsatz"]).abs() / preds["Umsatz"]
 
     folder = Path(out_dir) / spec["folder"]
     folder.mkdir(parents=True, exist_ok=True)
@@ -180,17 +177,18 @@ def plot_card(card, out_dir=PLOTS_DIR, table=None, ylim=YLIM):
         ax.set_ylabel("€ per day", color=TEXT_2)
         _style(ax, "What the new inputs add to the forecast")
 
-        _forecast_panel(axes[1], d, "new", NEW_COLOR, new_label, scores.loc[g, "new"])
-        _forecast_panel(axes[2], d, "best", BEST_COLOR, best_label, scores.loc[g, "best"])
+        _error_panel(axes[1], d, "ape_new", NEW_COLOR, new_label, scores.loc[g, "new"])
+        _error_panel(axes[2], d, "ape_best", BEST_COLOR, best_label, scores.loc[g, "best"])
+        both = pd.concat([d["ape_new"], d["ape_best"]])
         if ylim == "auto":
-            low, high = auto_ylim(d["Umsatz"])
+            low, high = auto_ylim(both)
         elif ylim is None:
-            low, high = 0, max(d["Umsatz"].max(), d[["new", "best"]].max().max()) * 1.05
+            low, high = 0, both.max() * 1.05
         else:
             low, high = ylim
-        for ax, column in [(axes[1], "new"), (axes[2], "best")]:
-            ax.set_ylim(low, high)  # same scale in both panels, so the two forecasts can be compared by eye
-            _cut_note(ax, d, column, low, high)
+        for ax, column in [(axes[1], "ape_new"), (axes[2], "ape_best")]:
+            ax.set_ylim(low, high)  # same scale in both panels, so the two models can be compared by eye
+            _cut_note(ax, d[column], high)
 
         short = d["Datum"].max() - d["Datum"].min() < pd.Timedelta(days=120)  # seasonal bread: ~2 months
         axes[2].xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO) if short else mdates.MonthLocator())
