@@ -140,6 +140,7 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | Owner | Issue | Change | Blocked by | Status |
 |---|---|---|---|---|
 | Katharina | [019](issues/019-katharina-weather.md) | card 2 + weather (`rainy_day`, `temp_mean`, `cloud_cover`) | 007 | done 2026-12-14, rejected by rule: 19.55 % (card 2: 19.50 %); finding verdict open |
+| Katharina | [020](issues/020-katharina-card2.1-calendar.md) | card 2.1: card 2 + day-of-year wave (`doy_sin`, `doy_cos`), added (A) or instead of months (B) | 007 | done 2026-12-14: B passes the rule, 18.97 % (card 2: 19.50 %; interval contains 0); verdict open. Not yet tested on card 3 |
 | W6 | [019](issues/019-lennard-gift-days.md) | Lennard: card 2 + gift days (replaces chained card 6) | 007 | done 2026-12-14, rejected: 19.48 % |
 
 **Best so far (validation MAPE, overall):** linear regression per group + previous-year feature + holiday flags 18.6 % (card 3, 2026-12-14; starting model for the next cards). **Baselines to beat** (block 4): previous-year rule 22.7 % and linear regression per group 20.5 %, overall and per group. For reference only: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`). Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.

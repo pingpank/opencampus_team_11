@@ -268,6 +268,28 @@ Exact values: `experiments/card8_mape.csv`. Kaggle file: `3_Model/submission_car
 **Verdict:** **rejected** (+0.24 points; croissants +1.11 also breaks the group limit). Card 3 stays the best model.
 **Commit:** not committed yet.
 
+## 2026-12-14: Card 2.1 (issue 020, Katharina) card 2 + day of year
+**Change vs. previous best:** reference is card 2 (`mixed`). Two variants with the calendar features `doy_sin`, `doy_cos` (day of year as a wave, `calendar_features.csv`): **A `add_doy`** = card 2 + wave; **B `doy_not_month`** = card 2 with the wave instead of the 11 month columns (10 inputs per group instead of 19).
+**Data / features:** as card 2. Same rows (5,663 training, 1,841 validation).
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/katharina-card2.1-calendar.ipynb`; code `lr_card2_1` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall: A 19.42 %, **B 18.97 %** (card 2: 19.50 %; card 1: 20.48 %; card 3, current best: 18.64 %).
+**By segment:**
+
+| Group | card 2 | A add_doy | B doy_not_month | B vs card 2 | card 3 |
+|---|---|---|---|---|---|
+| 1 Bread | 19.92 | 19.90 | 19.09 | −0.83 | 18.11 |
+| 2 Rolls | 12.89 | 12.88 | 12.48 | −0.41 | 12.57 |
+| 3 Croissants | 20.04 | 20.40 | 19.72 | −0.32 | 20.35 |
+| 4 Confectionery | 23.39 | 23.43 | 23.19 | −0.20 | 23.03 |
+| 5 Cakes | 16.07 | 16.28 | 15.61 | −0.45 | 14.34 |
+| 6 Seasonal bread | 52.43 | 46.16 | 49.43 | −3.00 | 49.35 |
+| Overall | 19.50 | 19.42 | 18.97 | −0.52 | 18.64 |
+
+Uncertainty (weeks resampled, vs. card 2): A −0.54 to +0.29, B −1.23 to +0.16 points (both contain 0). By month, B is better in Feb, May, Aug, Dec and worse in Jan, Apr, Jul, Sep, Oct. Exact values: `experiments/katharina_card2_1_mape.csv`. Kaggle file (variant B): `3_Model/submission_katharina_card2_1.csv`.
+**Checks:** all passing (114 passed). 4 new in `checks/test_pipeline.py`, all red before the code existed.
+**Verdict:** by the card's rule, **B passes** (−0.52 overall, needed −0.50; no group 1–5 worse) and A fails (−0.08; croissants +0.36). B passes only just and its interval contains 0. Not tested on card 3, the current best. Forecast and finding verdicts: open, Katharina's decision.
+**Commit:** see git log, "Card 2.1 (issue 020)".
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>

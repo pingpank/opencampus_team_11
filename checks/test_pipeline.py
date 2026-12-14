@@ -553,3 +553,50 @@ def test_cards_6_to_8_mape_reproduces_recorded_values(card):
     now = pl.mape_table(pred, ["forecast"])["forecast"]
     now.index = now.index.astype(str)
     assert (now - recorded.reindex(now.index)).abs().max() < 0.01
+
+
+# --- Katharina: card 2.1, card 2 + day of year (issues/020-katharina-card2.1-calendar.md) --------------
+
+_WD = [f"wd_{d}" for d in ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]]
+_MONTHS = [f"month_{m:02d}" for m in range(2, 13)]
+CARD2_1_INPUTS = {  # written out from the card, not taken from the pipeline
+    "add_doy": _WD + _MONTHS + ["trend", "doy_sin", "doy_cos"],
+    "doy_not_month": _WD + ["trend", "doy_sin", "doy_cos"],
+}
+
+
+def test_card2_1_uses_the_inputs_of_the_card():
+    from sklearn.linear_model import LinearRegression
+    train, valid = pl.split(table())
+    tr, va = pl.add_prev_year_input(train, "mixed"), pl.add_prev_year_input(valid, "mixed")
+    for variant, cols in CARD2_1_INPUTS.items():
+        inputs = cols + [pl.PREV_YEAR_INPUT]
+        expected = pd.Series(np.nan, index=valid.index)
+        for g in pl.GROUPS:
+            t, v = tr[tr["Warengruppe"] == g], va[va["Warengruppe"] == g]
+            expected[v.index] = LinearRegression().fit(t[inputs], t["Umsatz"]).predict(v[inputs])
+        assert np.allclose(pl.lr_card2_1(train, valid, variant), expected), variant
+
+
+def test_card2_1_ignores_validation_turnover():
+    train, valid = pl.split(table())
+    for variant in CARD2_1_INPUTS:
+        pred = pl.lr_card2_1(train, valid, variant)
+        assert pred.notna().all() and len(pred) == len(valid)
+        assert pred.equals(pl.lr_card2_1(train, valid.assign(Umsatz=1e6), variant))
+
+
+def test_card2_1_mape_reproduces_recorded_values():
+    path = ROOT / "experiments" / "katharina_card2_1_mape.csv"
+    assert path.exists(), "not recorded yet (run 3_Model/katharina-card2.1-calendar.ipynb)"
+    recorded = pd.read_csv(path, dtype={"segment": str}).set_index(["method", "segment"])["mape"]
+    train, valid = pl.split(table())
+    for variant in CARD2_1_INPUTS:
+        pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_card2_1(train, valid, variant))
+        now = pl.mape_table(pred, ["forecast"])["forecast"]
+        now.index = now.index.astype(str)
+        assert (now - recorded[variant].reindex(now.index)).abs().max() < 0.01, variant
+
+
+def test_card2_1_submission_is_plausible():
+    _check_plausible_submission(ROOT / "3_Model" / "submission_katharina_card2_1.csv")

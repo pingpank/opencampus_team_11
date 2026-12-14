@@ -293,6 +293,21 @@ def lr_weather(train, rows):
     return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
 
 
+# --- Katharina: card 2.1, card 2 + day of year (issues/020-katharina-card2.1-calendar.md) ---------------
+
+DOY_COLS = ["doy_sin", "doy_cos"]
+CARD2_1_INPUTS = {
+    "add_doy": BASELINE_INPUTS + DOY_COLS,                                          # A: all calendar features
+    "doy_not_month": [c for c in BASELINE_INPUTS if not c.startswith("month_")] + DOY_COLS,  # B: wave instead of months
+}
+
+
+def lr_card2_1(train, rows, variant):
+    """Card 2.1 model: card 2 (`mixed`) with the day of year as a smooth wave, added (A) or instead of months (B)."""
+    inputs = CARD2_1_INPUTS[variant] + [PREV_YEAR_INPUT]
+    return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
+
+
 # --- Cards 6-8 (issues/011-013), each on top of card 3, the best model when they ran --------------------
 # Cards 4 (weather) and 5 (Kiel Week) were rejected, and so was each of cards 6-8, so all three are compared
 # with card 3 (experiments/LOG.md 2026-12-14).
@@ -340,7 +355,9 @@ def kaggle_submission(method, path=SUBMISSION):
            "card4_weather": lr_card4_weather, "card5_kiwo": lr_kiwo,
            "card6_gift_days": lr_card6_gift_days, "card7_short_term": lr_card7_short_term,
            "card8_school": lr_card8_school,
-           "lr_weather": lr_weather}[method]
+           "lr_weather": lr_weather,
+           "card2_1_add_doy": lambda tr, ro: lr_card2_1(tr, ro, "add_doy"),
+           "card2_1_doy_not_month": lambda tr, ro: lr_card2_1(tr, ro, "doy_not_month")}[method]
     table = build_table()
     train = drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])
     test = test_table()
