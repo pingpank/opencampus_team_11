@@ -377,3 +377,62 @@ def test_card4_mape_reproduces_recorded_values():
     now = pl.mape_table(pred, ["forecast"])["forecast"]
     now.index = now.index.astype(str)
     assert (now - recorded.reindex(now.index)).abs().max() < 0.01
+# --- Card 019 (Lennard): card 2 + gift days (issues/019-lennard-gift-days.md) ------------------------
+
+GIFT_DAYS = ["valentines_day", "mothers_day", "black_friday"]
+LENNARD_GIFT_RECORDED = ROOT / "experiments" / "lennard-gift-days_mape.csv"
+LENNARD_GIFT_SUBMISSION = ROOT / "3_Model" / "submission_lennard-gift-days.csv"
+
+
+def _gift_day_by_rule(name, year):
+    """The date each gift day falls on, computed from its calendar rule (not from events.csv)."""
+    if name == "valentines_day":
+        return pd.Timestamp(year, 2, 14)
+    if name == "mothers_day":  # 2nd Sunday of May
+        sundays = pd.date_range(f"{year}-05-01", f"{year}-05-31", freq="W-SUN")
+        return sundays[1]
+    thursdays = pd.date_range(f"{year}-11-01", f"{year}-11-30", freq="W-THU")  # black_friday
+    return thursdays[3] + pd.Timedelta(days=1)
+
+
+def test_gift_day_flags_one_day_per_year():
+    """Each gift-day flag is 1 on exactly one day per year 2013-2019 (all years with sales or test rows),
+    the day its calendar rule gives."""
+    sys.path.append(str(PREP))
+    import short_term_events as ste
+    feats = ste.short_term_features()
+    for name in GIFT_DAYS:
+        flagged = feats.loc[feats[name] == 1, "Datum"]
+        assert flagged.dt.year.value_counts().sort_index().tolist() == [1] * 7, name
+        assert flagged.tolist() == [_gift_day_by_rule(name, y) for y in range(2013, 2020)], name
+
+
+def test_gift_day_model_inputs_are_card2_plus_three_flags():
+    assert pl.GIFT_DAY_INPUTS == pl.BASELINE_INPUTS + [pl.PREV_YEAR_INPUT] + GIFT_DAYS
+
+
+def test_gift_day_forecasts_ignore_validation_turnover():
+    """The gift-day model forecasts every validation row, and nonsense turnover in the validation year changes nothing."""
+    train, valid = pl.split(table())
+    pred = pl.lr_gift_days(train, valid)
+    assert pred.notna().all() and len(pred) == len(valid) == 1841
+    assert pred.equals(pl.lr_gift_days(train, valid.assign(Umsatz=1e6)))
+
+
+def test_gift_day_mape_reproduces_recorded_values():
+    assert LENNARD_GIFT_RECORDED.exists(), "card 019 not recorded yet (run 3_Model/lennard-gift-days.ipynb)"
+    recorded = pd.read_csv(LENNARD_GIFT_RECORDED, dtype={"segment": str}).set_index(["method", "segment"])["mape"]
+    train, valid = pl.split(table())
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_gift_days(train, valid))
+    now = pl.mape_table(pred, ["forecast"])["forecast"]
+    now.index = now.index.astype(str)
+    assert (now - recorded["gift_days"].reindex(now.index)).abs().max() < 0.01
+
+
+def test_gift_day_submission_is_plausible():
+    assert LENNARD_GIFT_SUBMISSION.exists(), "card 019 Kaggle file not written yet"
+    sub = pd.read_csv(LENNARD_GIFT_SUBMISSION)
+    sub["Warengruppe"] = sub["id"] % 10
+    assert sub["Umsatz"].notna().all() and (sub["Umsatz"] > 0).all(), "forecasts must be > 0"
+    highest = raw_sales().groupby("Warengruppe")["Umsatz"].max()
+    assert (sub["Umsatz"] <= 1.5 * sub["Warengruppe"].map(highest)).all(), "forecast far above highest turnover seen"

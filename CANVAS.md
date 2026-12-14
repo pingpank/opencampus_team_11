@@ -126,7 +126,7 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | 3 | [008](issues/008-holiday-features.md) | + holiday features (package 2) | 007 | done 2026-12-14, adopted: 18.6 % |
 | 4 | [009](issues/009-weather-features.md) | + weather features (package 5) | 008 | open |
 | 5 | [010](issues/010-kiel-week.md) | + Kiel Week (package 3) | 009 | open |
-| 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | open |
+| 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | replaced by 019 |
 | 7 | [012](issues/012-other-short-term-events.md) | + other short-term events (package 4; expected: reject) | 011 | open |
 | 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | waiting for tags |
 | 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | open |
@@ -134,6 +134,7 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | 11 | [016](issues/016-gradient-boosting.md) | Gradient boosting | 015 | open |
 | 12 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |
 | 13 | [018](issues/018-final-submission.md) | Final submission; must beat both baselines overall and per group | 016, 017 | open |
+| W6 | [019](issues/019-lennard-gift-days.md) | Lennard: card 2 + gift days (replaces chained card 6) | 007 | done 2026-12-14, rejected: 19.48 % |
 
 **Best so far (validation MAPE, overall):** linear regression per group + previous-year feature + holiday flags 18.6 % (card 3, 2026-12-14; starting model for the next cards). **Baselines to beat** (block 4): previous-year rule 22.7 % and linear regression per group 20.5 %, overall and per group. For reference only: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`). Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.
 
