@@ -131,6 +131,29 @@ Exact values: `experiments/lennard-gift-days_mape.csv`. Kaggle file: `3_Model/su
 Result accepted by Lennard Goronzy, 2026-12-14.
 **Commit:** see git log, "Card 019 (Lennard): card 2 + gift days".
 
+## 2026-12-14: Anne's parallel week 6 card 3: card 2 + school-vacation features
+**Change vs. card 2 reference:** add four separate school-vacation indicators to card 2's adopted `mixed` model (per-group linear regression). Non-vacation dates are the all-zero reference. The card definition and predeclared rule are in `issues/019-anne-school-vacation.md`; feature encoding was recorded in `DECISIONS.md` before scoring.
+**Data / features:** same 5,663 training and 1,841 validation rows as card 2; dates joined from `0_DataPreparation/anne-school-vacation-features.csv`.
+**Config / seed(s):** linear regression, no randomness. Notebook `3_Model/anne-vacation.ipynb`.
+**Validation result:** card 2 19.50 % overall; card 3 20.08 % overall (worse by 0.58 points).
+**By segment:**
+
+| Group | Card 1 LR | Card 2 | Card 3 |
+|---|---:|---:|---:|
+| 1 Bread | 20.14 | 19.92 | 20.29 |
+| 2 Rolls | 13.35 | 12.89 | 13.36 |
+| 3 Croissants | 22.19 | 20.04 | 21.68 |
+| 4 Confectionery | 24.12 | 23.39 | 23.44 |
+| 5 Cakes | 16.16 | 16.07 | 16.76 |
+| 6 Seasonal bread | 61.61 | 52.43 | 51.01 |
+| Overall | 20.48 | 19.50 | 20.08 |
+
+**Verdict 1 — card rule:** **rejected.** Card 3 is 0.58 points worse overall instead of at least 0.5 points better; croissants also worsen by 1.64 points, beyond the allowed 1 point. Card 2 remains the best in this comparison; the team's adopted holiday model (18.64 % overall) remains the current best.
+**Verdict 2 — project baseline recommendation:** **not recommended.** Card 3 beats both project baselines overall (20.08 % vs. 22.71 % previous-year rule and 20.48 % card 1 LR), but not in every group 1–5: bread (20.29 vs. 20.14 LR), rolls (13.36 vs. 13.35 LR), croissants (21.68 vs. 20.81 previous-year rule), and cakes (16.76 vs. 16.16 LR) each miss at least one baseline. Group 6 is reported with the usual caveat.
+**Kaggle candidate:** `3_Model/submission_anne_vacation.csv` (1,830 predictions, generated using card 3 trained through 2018-07-31; the candidate is retained even though the feature was rejected for the best-model chain).
+**Checks:** notebook asserts complete feature coverage and values, same validation rows, cut-offs, and sample ID order / finite positive submission predictions. Notebook executed end to end.
+**Commit:** see git log, "Anne card 3: evaluate school vacation features".
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>

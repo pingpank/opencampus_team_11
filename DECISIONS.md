@@ -16,6 +16,7 @@ Newest first. One entry per decision taken at a stop point.
 | Person | Change | Card file |
 |---|---|---|
 | Lennard Goronzy | + gift days (`valentines_day`, `mothers_day`, `black_friday`), all groups; rule of issue 011 | [issues/019-lennard-gift-days.md](issues/019-lennard-gift-days.md) |
+| Anne Eilrich | + four school-vacation indicators, all groups | [issues/019-anne-school-vacation.md](issues/019-anne-school-vacation.md) |
 
 (Each person adds their own row.)
 **Reason:** Course task week 6. Lennard built feature package 4 (short-term events); the gift days are its only events with an effect we trust.
@@ -28,6 +29,14 @@ Newest first. One entry per decision taken at a stop point.
 **Reason:** It passes card 3's decision rule (issue 008): 0.85 points better overall, and no group 1–5 worse by more than 1 point (croissants +0.31 is the worst). The bootstrap interval over the weeks of the validation year (−1.58 to −0.25 points) stays below 0.
 **Alternatives considered:** Keep card 2. Dropping the flags that do not help (`dtnh_2`, `dtnh_3`, slightly worse on their days) was not tested. `daybefore_reformationstag` is kept although it cannot be learned yet (holiday in SH only since 2018).
 **Decided by:** Thore Pingpank
+
+## 2026-12-14: Card 3 adds school-vacation features to card 2
+**Canvas block:** 9
+**Decision:** Anne's parallel week 6 card 3 starts from card 2 (`mixed`: previous-year smooth for groups 1–5, single previous-year value for group 6) and adds four school-vacation indicators: Easter / Spring, Summer, Autumn and Christmas. Dates outside a school vacation are the reference (all four indicators are 0). Vacation type is kept separate rather than collapsed into one flag. The indicators come from `0_DataPreparation/anne-school-vacation-features.csv`.
+**Decision rule:** adopt the extension if overall validation MAPE is at least 0.5 points lower than card 2 and no group 1–5 gets worse by more than 1 point; group 6 is reported but cannot veto, following the approved experiment rule.
+**Reason:** The feature contains distinct holiday periods with different durations and timing; separate indicators let the model estimate their effects independently. The validation year remains untouched during feature construction.
+**Alternatives considered:** one binary flag for any school vacation; using the numeric vacation code as a continuous input.
+**Decided by:** Anne Eilrich (card 3 feature encoding and rule, following the team-approved threshold).
 
 ## 2026-12-08: Card 1 result accepted
 **Canvas block:** 9, 10
