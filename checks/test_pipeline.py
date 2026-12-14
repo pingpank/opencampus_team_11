@@ -271,3 +271,53 @@ def test_baseline_submission_is_plausible():
     assert too_high.empty, f"forecasts far above the highest turnover seen:\n{too_high.head()}"
     g6_months = sub.loc[sub["Warengruppe"] == 6, "Datum"].dt.month
     assert g6_months.isin([10, 11, 12, 1]).all(), "seasonal bread forecast outside its season"
+
+
+# --- Card 2: previous-year input (issues/007-previous-year-feature.md) --------------------------------
+
+PREV_YEAR_VARIANTS = ["smooth", "single", "mixed"]
+
+
+def test_previous_year_input_follows_the_card():
+    """Each variant takes exactly the column the card names, read here from the saved feature file.
+    Only the documented empty value may be filled, and only with prev_year of the same row."""
+    saved = pd.read_csv(PREP / "previous_year_features.csv", parse_dates=["Datum"])
+    assert set(saved.loc[saved["prev_year"].isna(), KEY].itertuples(index=False, name=None)) == set()
+    gaps = set(saved.loc[saved["prev_year_smooth"].isna(), KEY].itertuples(index=False, name=None))
+    assert gaps == {(day, g) for _, day, g in DOCUMENTED_GAPS}, f"undocumented empty values: {gaps}"
+    filled = saved["prev_year_smooth"].where(saved["prev_year_smooth"].notna(), saved["prev_year"])
+    expected = {"smooth": filled, "single": saved["prev_year"],
+                "mixed": filled.where(saved["Warengruppe"] != 6, saved["prev_year"])}
+    for variant in PREV_YEAR_VARIANTS:
+        got = pl.add_prev_year_input(saved, variant)
+        assert len(got) == len(saved)
+        assert np.allclose(got[pl.PREV_YEAR_INPUT], expected[variant]), variant
+
+
+def test_previous_year_input_refuses_undocumented_gaps():
+    saved = pd.read_csv(PREP / "previous_year_features.csv", parse_dates=["Datum"])
+    saved.loc[0, "prev_year_smooth"] = np.nan
+    with pytest.raises(AssertionError):
+        pl.add_prev_year_input(saved, "smooth")
+
+
+def test_card2_forecasts_ignore_validation_turnover():
+    """Card 2 models forecast every validation row, and nonsense turnover in the validation year changes nothing."""
+    train, valid = pl.split(table())
+    nonsense = valid.assign(Umsatz=1e6)
+    for variant in PREV_YEAR_VARIANTS:
+        pred = pl.lr_prev_year(train, valid, variant)
+        assert pred.notna().all() and len(pred) == len(valid)
+        assert pred.equals(pl.lr_prev_year(train, nonsense, variant))
+
+
+def test_card2_mape_reproduces_recorded_values():
+    path = ROOT / "experiments" / "card2_mape.csv"
+    assert path.exists(), "card 2 has not been recorded yet (run 3_Model/card2_previous_year.ipynb)"
+    recorded = pd.read_csv(path, dtype={"segment": str}).set_index(["method", "segment"])["mape"]
+    train, valid = pl.split(table())
+    for variant in PREV_YEAR_VARIANTS:
+        pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_prev_year(train, valid, variant))
+        now = pl.mape_table(pred, ["forecast"])["forecast"]
+        now.index = now.index.astype(str)
+        assert (now - recorded[variant].reindex(now.index)).abs().max() < 0.01, variant
