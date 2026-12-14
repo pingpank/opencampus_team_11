@@ -2,6 +2,26 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-14: Gift days not used as model input (card 019, Lennard)
+**Canvas block:** 9, 10
+**Decision:** The flags `valentines_day`, `mothers_day`, `black_friday` are not added to the model. Card 2 stays the best linear card (19.50 %). The result of card 019 (`experiments/LOG.md` 2026-12-14) is accepted.
+**Reason:** Card rule (issue 011): needs ≥ 0.5 points below card 2; got 19.48 % (−0.01; 95 % interval −0.07 to +0.05). On the gift days themselves the confectionery forecast got worse (23.9 → 47.5 % on 3 days): three training days per gift day are too few for a stable effect.
+**Alternatives considered:** Flags for confectionery only; judging the card on the gift days alone (not done: rule fixed beforehand).
+**Decided by:** the card's rule; result accepted by Lennard Goronzy.
+
+## 2026-12-14: Week 6, one card each: who takes which change
+**Canvas block:** 9
+**Decision:** Each person adds one card on top of card 2 (validation MAPE 19.50 %), with their own notebook, Kaggle file and log entry. Cards run in parallel, each measured against the best linear card so far.
+
+| Person | Change | Card file |
+|---|---|---|
+| Lennard Goronzy | + gift days (`valentines_day`, `mothers_day`, `black_friday`), all groups; rule of issue 011 | [issues/019-lennard-gift-days.md](issues/019-lennard-gift-days.md) |
+
+(Each person adds their own row.)
+**Reason:** Course task week 6. Lennard built feature package 4 (short-term events); the gift days are its only events with an effect we trust.
+**Alternatives considered:** Lennard: season as 2 yearly waves instead of month columns; weekend × winter interaction (`docs/test-ideen.md`).
+**Decided by:** Lennard Goronzy (own row)
+
 ## 2026-12-08: Card 1 result accepted
 **Canvas block:** 9, 10
 **Decision:** The result of card 1 (issue 006, `experiments/LOG.md` 2026-12-07) is accepted. The baseline MAPEs in `experiments/baseline_mape.csv` are the reference values for all later cards. The finding is added to canvas block 10.
