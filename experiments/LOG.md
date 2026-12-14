@@ -290,6 +290,54 @@ Uncertainty (weeks resampled, vs. card 2): A −0.54 to +0.29, B −1.23 to +0.1
 **Verdict:** by the card's rule, **B passes** (−0.52 overall, needed −0.50; no group 1–5 worse) and A fails (−0.08; croissants +0.36). B passes only just and its interval contains 0. Not tested on card 3, the current best. Forecast and finding verdicts: open, Katharina's decision.
 **Commit:** see git log, "Card 2.1 (issue 020)".
 
+## 2026-12-14: Chain of cards 3–8 replayed on card 2.1 B (Katharina)
+**Change vs. previous best:** start of the chain replaced: card 2.1 B (weekday, day-of-year wave, trend, previous year `mixed`; 18.97 %) instead of card 2 (months; 19.50 %). Cards 3–8 then added one by one under the common rule, as in the existing chain. Katharina's request, 2026-12-14.
+**Data / features:** as cards 2–8. Same rows (5,663 training, 1,841 validation).
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/katharina-chain-on-card2.1.ipynb`; code `lr_chain`, `chain_inputs` in `2_BaselineModel/pipeline.py`. Thore's notebooks and results unchanged; the old chain is replayed alongside and reproduces them exactly.
+**Validation result (overall):**
+
+| Card | old chain (card 2) | new chain (card 2.1 B) |
+|---|---|---|
+| start | 19.50 | 18.97 |
+| 3 holidays | 18.64 adopted | 18.62 rejected (−0.35) |
+| 4 weather | 18.64 rejected | 18.97 rejected |
+| 5 Kiel Week | 18.66 rejected | 18.93 rejected |
+| 6 gift days | 18.63 rejected | 18.95 rejected |
+| 7 other events | 19.48 rejected | 19.91 rejected |
+| 8 school holidays | 18.88 rejected | 19.92 rejected |
+| final | 18.64 (card 3) | 18.97 (card 2.1 B) |
+
+**By segment (final models):** new vs. old: bread +0.97, rolls −0.09, croissants −0.63, confectionery +0.16, cakes +1.28, seasonal bread +0.07. Both final models beat both baselines in every group. Bootstrap new vs. old final: −0.47 to +1.25 points.
+Exact values: `experiments/katharina_chain_card2_1_mape.csv`. Kaggle file `3_Model/submission_katharina_chain_card2_1.csv` (identical to `submission_katharina_card2_1.csv`, since the chain ends at card 2.1 B).
+**Checks:** all passing (121 passed). 4 new in `checks/test_pipeline.py`, all red before the code existed; one of them confirms `lr_chain` rebuilds card 3, card 8 and card 2.1 B exactly.
+**Verdict:** replacing card 2 by card 2.1 B does **not** improve the best model: the new chain ends at 18.97 %, 0.33 points worse than card 3 (18.64 %), because on the wave base the holidays add only 0.35 points and fail the rule. Wave + holidays (18.62 %) ≈ months + holidays (18.64 %). Card 3 stays the best model. Verdict on whether to keep the chain on card 2: Katharina / team.
+**Commit:** not committed yet.
+
+## 2026-12-14: Re-run of all cards on the new card 2, under the 0.1 rule
+**Change vs. previous best:** two team decisions (`DECISIONS.md` 2026-12-14): card 2 now uses the day-of-year wave instead of the month columns (card 2.1 B), and the rule needs 0.1 instead of 0.5 points. Every notebook built on card 2 was re-run; it **supersedes the MAPE values of the entries above** for card 2, cards 3–8, card 019 (Lennard), Anne's card and issue 019 (Katharina). Card 1 and card 2.1 are unchanged.
+**Data / features:** unchanged. Same rows (5,663 training, 1,841 validation).
+**Config / seed(s):** as before; rule in `pipeline.py` (`passes_rule`). Each re-run notebook has a note at the top.
+**Validation result (overall):**
+
+| Card | before (card 2 with months, 0.5 rule) | now (card 2 with wave, 0.1 rule) | verdict now |
+|---|---|---|---|
+| 2 previous year (`mixed`) | 19.50 | **18.97** | adopted |
+| 3 + holidays | 18.64 | **18.62** (−0.35 vs. card 2; interval −1.14 to +0.31) | **adopted, best model** |
+| 4 + weather | 18.64 | 18.61 (−0.02) | rejected |
+| 5 + Kiel Week | 18.66 | 18.59 (−0.04) | rejected |
+| 6 + gift days | 18.63 | 18.60 (−0.02) | rejected |
+| 7 + other short-term events | 19.48 | 19.59 (+0.96) | rejected |
+| 8 + school holidays | 18.88 | 18.85 (+0.22; croissants +1.42) | rejected |
+| 019 Lennard: card 2 + gift days | 19.48 | 18.95 (−0.02 vs. card 2) | rejected |
+| Anne: card 2 + school vacations | 20.08 | 19.92 (+0.94; croissants +2.23) | rejected |
+| 019 Katharina: card 2 + weather | 19.55 | 18.97 (−0.00) | rejected |
+
+**By segment (best model, card 3):** bread 17.79, rolls 12.61, croissants 20.00, confectionery 22.89, cakes 14.90, seasonal bread 50.11 (before: 18.11, 12.57, 20.35, 23.03, 14.34, 49.35). Beats the previous-year rule and the regression baseline in every group.
+Exact values: `experiments/card2_mape.csv` … `card8_mape.csv`, `lennard-gift-days_mape.csv`, `katharina_weather_mape.csv`, `katharina_chain_card2_1_mape.csv` (all re-recorded). Kaggle files re-written; card plots in `plots_for_testing/` regenerated.
+**Checks:** all passing (123 passed). New: card 2 inputs and card 1 written out from the decision; the rule (0.1 / 1 point, group 6 no veto). The 10 reproducibility checks went red after the redefinition, as intended, and green again after the re-run.
+**Verdict:** same verdicts as before: only the holidays are adopted. Best model card 3, 18.62 % (before 18.64 %; difference −0.02, interval −0.60 to +0.54).
+**Commit:** not committed yet.
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>

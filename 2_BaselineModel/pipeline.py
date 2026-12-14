@@ -58,6 +58,22 @@ FEATURE_COLS = CALENDAR_COLS + PREV_YEAR_COLS + WEATHER_COLS + ["kiwo"] + holida
 # (Monday, January) because the rest of the block already determines it.
 BASELINE_INPUTS = [f"wd_{d}" for d in WEEKDAYS[1:]] + [f"month_{m:02d}" for m in range(2, 13)] + ["trend"]
 
+# Card 2 calendar inputs since 2026-12-14 (DECISIONS.md, Team 11): weekday, trend and the day of year as a wave
+# (doy_sin, doy_cos) instead of the 11 month columns (card 2.1 B, issues/020). Card 1 keeps BASELINE_INPUTS.
+DOY_COLS = ["doy_sin", "doy_cos"]
+CARD2_CALENDAR = [f"wd_{d}" for d in WEEKDAYS[1:]] + ["trend"] + DOY_COLS
+
+# Common decision rule (Team 11; 0.5 points until 2026-12-14, 0.1 since): adopt a card if the overall validation
+# MAPE is at least ADOPT_POINTS lower than the current best and no group 1-5 is worse by more than GROUP_LIMIT.
+ADOPT_POINTS = 0.1
+GROUP_LIMIT = 1.0
+
+
+def passes_rule(new, best):
+    """The common rule on two MAPE tables/series indexed 1-6 and 'overall' (lower is better)."""
+    change = new - best
+    return bool(change["overall"] <= -ADOPT_POINTS and change[[1, 2, 3, 4, 5]].max() <= GROUP_LIMIT)
+
 METHODS = ["average", "prev_year_rule", "lr_per_group", "lr_pooled"]
 
 
@@ -231,10 +247,12 @@ def add_prev_year_input(rows, variant):
     return rows.assign(**{PREV_YEAR_INPUT: values})
 
 
-def lr_prev_year(train, rows, variant, extra_inputs=()):
-    """Card 2 model: one linear regression per group on weekday, month, trend and the previous-year input.
+def lr_prev_year(train, rows, variant, extra_inputs=(), calendar=None):
+    """Card 2 model: one linear regression per group on weekday, trend, day-of-year wave and the previous-year input
+    (since 2026-12-14; before: weekday, month, trend -> pass calendar=BASELINE_INPUTS for that old version).
     `extra_inputs` adds further feature columns (used by later cards, e.g. card 4: weather)."""
-    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT] + list(extra_inputs)
+    calendar = CARD2_CALENDAR if calendar is None else calendar
+    inputs = calendar + [PREV_YEAR_INPUT] + list(extra_inputs)
     return lr_per_group(add_prev_year_input(train, variant), add_prev_year_input(rows, variant), inputs)
 
 
@@ -270,7 +288,7 @@ def lr_kiwo(train, rows):
 # --- Card 019 (Lennard): card 2 + gift days (issues/019-lennard-gift-days.md) -------------------------
 
 GIFT_DAY_COLS = ["valentines_day", "mothers_day", "black_friday"]
-GIFT_DAY_INPUTS = BASELINE_INPUTS + [PREV_YEAR_INPUT] + GIFT_DAY_COLS
+GIFT_DAY_INPUTS = CARD2_CALENDAR + [PREV_YEAR_INPUT] + GIFT_DAY_COLS
 
 
 def lr_gift_days(train, rows):
@@ -289,21 +307,21 @@ def kaggle_training_rows(table=None):
 def lr_weather(train, rows):
     """Card 2 (variant mixed) plus rainy_day, temp_mean and cloud_cover, one linear regression per group.
     No scaling: it would not change the forecasts of a plain linear regression."""
-    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT] + WEATHER_COLS
+    inputs = CARD2_CALENDAR + [PREV_YEAR_INPUT] + WEATHER_COLS
     return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
 
 
 # --- Katharina: card 2.1, card 2 + day of year (issues/020-katharina-card2.1-calendar.md) ---------------
 
-DOY_COLS = ["doy_sin", "doy_cos"]
-CARD2_1_INPUTS = {
+CARD2_1_INPUTS = {  # both relative to the OLD card 2 (weekday, month, trend), which card 2.1 was compared with
     "add_doy": BASELINE_INPUTS + DOY_COLS,                                          # A: all calendar features
-    "doy_not_month": [c for c in BASELINE_INPUTS if not c.startswith("month_")] + DOY_COLS,  # B: wave instead of months
+    "doy_not_month": [c for c in BASELINE_INPUTS if not c.startswith("month_")] + DOY_COLS,  # B: = card 2 since 12-14
 }
 
 
 def lr_card2_1(train, rows, variant):
-    """Card 2.1 model: card 2 (`mixed`) with the day of year as a smooth wave, added (A) or instead of months (B)."""
+    """Card 2.1 model: old card 2 (`mixed`) with the day of year as a wave, added (A) or instead of months (B).
+    B became card 2 on 2026-12-14."""
     inputs = CARD2_1_INPUTS[variant] + [PREV_YEAR_INPUT]
     return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
 
@@ -345,12 +363,34 @@ def lr_card8_school(train, rows):
     return lr_prev_year(add_school_vacation(train), add_school_vacation(rows), "mixed", CARD3_EXTRA + SCHOOL_VACATION_COLS)
 
 
+# --- Katharina: the chain of cards 3-8 on a chosen base (3_Model/katharina-chain-on-card2.1.ipynb) -----
+
+CHAIN_BASES = {
+    "card2": CARD2_CALENDAR,                                 # card 2 since 2026-12-14: weekday, trend, wave
+    "card2_1": CARD2_1_INPUTS["doy_not_month"],              # the same (card 2.1 B)
+    "card2_months": BASELINE_INPUTS,                         # card 2 until 2026-12-14: weekday, month, trend
+}
+
+
+def chain_inputs(base, extra):
+    """All inputs of a chain model: the base's calendar inputs, the previous-year input (`mixed`), then `extra`."""
+    return CHAIN_BASES[base] + [PREV_YEAR_INPUT] + list(extra)
+
+
+def lr_chain(train, rows, base, extra):
+    """One linear regression per group on `chain_inputs(base, extra)`. School-vacation flags are added if needed."""
+    if any(c in SCHOOL_VACATION_COLS for c in extra):
+        train, rows = add_school_vacation(train), add_school_vacation(rows)
+    inputs = chain_inputs(base, extra)
+    return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
+
+
 # --- Kaggle submission -----------------------------------------------------------------------------
 
 def kaggle_submission(method, path=SUBMISSION):
     """Retrain `method` (average, lr_per_group, lr_pooled or lr_weather) on all data up to 2018-07-31
     and write the submission."""
-    fit = {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled,
+    fit = method if callable(method) else {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled,
            "card2_mixed": lambda tr, ro: lr_prev_year(tr, ro, "mixed"), "card3_holidays": lr_holidays,
            "card4_weather": lr_card4_weather, "card5_kiwo": lr_kiwo,
            "card6_gift_days": lr_card6_gift_days, "card7_short_term": lr_card7_short_term,
