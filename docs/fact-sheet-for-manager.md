@@ -39,4 +39,4 @@ In each of the 5 Kiel Weeks (2014–2018), roll turnover was higher than in the 
 We will first build a simple reference forecast ("same weekday last week"), then a model that has to beat it in every product group. You will get a table with the expected turnover per group for tomorrow, plus how accurate it typically is.
 
 ---
-*For technical readers:* full data profile in [`data-fact-sheet.md`](data-fact-sheet.md), project decisions in [`../CANVAS.md`](../CANVAS.md) (block 5) and [`../DECISIONS.md`](../DECISIONS.md), Kiel Week analysis in [`../Lennard-KielWeek-more-rolls.ipynb`](../Lennard-KielWeek-more-rolls.ipynb).
+*For technical readers:* full data profile in [`data-fact-sheet.md`](data-fact-sheet.md), project decisions in [`../CANVAS.md`](../CANVAS.md) (block 5) and [`../DECISIONS.md`](../DECISIONS.md), Kiel Week analysis in [`../1_DatasetCharacteristics/exploratory_analyses/Lennard-KielWeek-more-rolls.ipynb`](../1_DatasetCharacteristics/exploratory_analyses/Lennard-KielWeek-more-rolls.ipynb).

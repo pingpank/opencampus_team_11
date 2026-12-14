@@ -89,7 +89,7 @@ One row per day **and** event, in long format:
 
 ### Short-term events (`bootshafensommer`, `football_*`, `handball_*`)
 
-Feature package 4 (owner Lennard Goronzy). Turned into model features by `short_term_events.py`, explained in `Lennard-short_term_events.ipynb`.
+Feature package 4 (owner Lennard Goronzy). Turned into model features by `short_term_events.py`, explained in `../1_DatasetCharacteristics/exploratory_analyses/Lennard-short_term_events.ipynb`.
 
 - **`bootshafensommer`**: every edition ran on 6 consecutive weekends, Friday and Saturday (15–22/23 h), starting on a Friday and ending on a Saturday. Edition dates: 2013 (5th) 26 Jul – 31 Aug, 2014 25 Jul – 30 Aug, 2015 24 Jul – 29 Aug, 2016 22 Jul – 27 Aug, 2017 21 Jul – 26 Aug, 2018 (10th) 20 Jul – 25 Aug, 2019 (11th) 19 Jul – 24 Aug. Sources: festivalticker.de archive (2013, 2016, 2019), festivalhopper.de (2014, 2015), kiellokal.de (2017), kielerleben.de "Zehn Jahre Kieler Bootshafensommer" (2018), Kiel-Marketing press releases (2019, Kiel Sailing City article of 2016-08-10 for the 2016 weekend 12/13 Aug). For 2013 one listing says 25 Jul – 30 Aug; 25 Jul 2013 was a Thursday, so the Friday–Saturday dates 26 Jul – 31 Aug were taken. Known in advance: the programme is published in spring.
 - **`football_tournament`, `football_germany_group`**: dates from English Wikipedia (*2014 FIFA World Cup*, *UEFA Euro 2016*, *2018 FIFA World Cup* and their Germany group pages G, C, F). Germany group games: 2014-06-16, -21, -26; 2016-06-12, -16, -21; 2018-06-17, -23, -27. No men's football tournament falls in the test period. Euro 2012 lies before the sales period and is not included.

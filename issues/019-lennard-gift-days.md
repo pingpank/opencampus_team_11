@@ -5,7 +5,7 @@
 **Owner:** Lennard Goronzy (week 6, "one card each"; DECISIONS.md 2026-12-14). Replaces the chained card 6 (issue 011): it builds on card 2, not on card 5.
 
 ## Hypothesis
-Confectionery (group 4) sells much more on gift days, in every training year: Valentine's Day +82 %, Mother's Day +41 %, Black Friday +29 % (`1_DatasetCharacteristics/Lennard-short_term_events.ipynb`). These are the only short-term events with an effect we trust. A 0/1 flag per gift day should let the model raise the forecast on these days.
+Confectionery (group 4) sells much more on gift days, in every training year: Valentine's Day +82 %, Mother's Day +41 %, Black Friday +29 % (`1_DatasetCharacteristics/exploratory_analyses/Lennard-short_term_events.ipynb`). These are the only short-term events with an effect we trust. A 0/1 flag per gift day should let the model raise the forecast on these days.
 
 **Expected gain is small:** 16 of the 1,841 validation rows fall on a gift day (3 of them confectionery). Even a perfect forecast on these rows moves the overall MAPE by well under 0.5 points.
 

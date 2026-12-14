@@ -4,7 +4,7 @@
 **Status:** done, rejected against card 3 under the common rule (pending team review), see `experiments/LOG.md` 2026-12-14
 
 ## Hypothesis
-During Kiel Week, rolls sell about a fifth more (hypothesis 2, `Lennard-KielWeek-more-rolls.ipynb`), and croissants more too. Because Kiel Week has only 9 days a year, the overall MAPE will hardly move; the effect shows on the Kiel Week days themselves.
+During Kiel Week, rolls sell about a fifth more (hypothesis 2, `1_DatasetCharacteristics/exploratory_analyses/Lennard-KielWeek-more-rolls.ipynb`), and croissants more too. Because Kiel Week has only 9 days a year, the overall MAPE will hardly move; the effect shows on the Kiel Week days themselves.
 
 ## Change
 Add the 0/1 flag `kiwo` (tag `kiwo` in `0_DataPreparation/events.csv`). Everything else as in the current best.

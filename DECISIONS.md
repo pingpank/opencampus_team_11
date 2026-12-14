@@ -159,7 +159,7 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-01: Short-term event features (package 4): tags, Germany group games only, cruise ships parked
 **Canvas block:** 6, 7
-**Decision:** Short-term event features are built by `0_DataPreparation/short_term_events.py` (explored in `Lennard-short_term_events.ipynb`, checked by `checks/test_short_term_events.py`):
+**Decision:** Short-term event features are built by `0_DataPreparation/short_term_events.py` (explored in `1_DatasetCharacteristics/exploratory_analyses/Lennard-short_term_events.ipynb`, checked by `checks/test_short_term_events.py`):
 - New tags in `events.csv`: `bootshafensommer`, `football_tournament` (WC 2014, Euro 2016, WC 2018), `football_germany_group`, `handball_tournament` (men's WC/Euro, January 2014–2019), `handball_germany_group`. Together with the existing `match_holstein` and `match_thw` they become one 0/1 column each, same day only.
 - Germany's games count only in the **group stage / preliminary round** (fixed at the draw, about half a year ahead). Main-round and knockout games are left out, because whether Germany plays them depends on results – not known a year ahead.
 - The football flags are kept although there is no football tournament in the test year: they can absorb a tournament effect in the training summers instead of the model carrying it into summer 2019 (control for a confounder).
@@ -335,7 +335,7 @@ Which exact features each package produces, and whether they pass the known-in-a
 
 ## 2026-11-24: Wettercode used as rain flag for exploring hypothesis 1 only
 **Canvas block:** 2, 7
-**Decision:** In `1_DatasetCharacteristics/katharina-warm.ipynb`, a day counts as rainy if `Wettercode` is 50–99 (WMO precipitation codes); a missing code counts as dry. This is an exception for exploration; the modelling decision "Wettercode not used" (2026-11-23) stays unchanged.
+**Decision:** In `1_DatasetCharacteristics/exploratory_analyses/katharina-warm.ipynb`, a day counts as rainy if `Wettercode` is 50–99 (WMO precipitation codes); a missing code counts as dry. This is an exception for exploration; the modelling decision "Wettercode not used" (2026-11-23) stays unchanged.
 **Reason:** Hypothesis 1 needs "dry"; only `Wettercode` records precipitation.
 **Alternatives considered:** Cloud cover as stand-in; temperature only.
 **Decided by:** Katharina Helzel

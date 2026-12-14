@@ -4,7 +4,7 @@
 **Status:** done 2026-12-14, rejected; no short-term event flags in the model (`DECISIONS.md` 2026-12-14, confirmed by Thore Pingpank); see `experiments/LOG.md`
 
 ## Hypothesis
-Expected: **no gain.** The exploration found no trustworthy effect for home games, tournaments, cruise ship calls or Bootshafensommer; their large raw differences were mostly season (`Lennard-short_term_events.ipynb`, placebo checks). This card answers the canvas open question "which short-term event features go into the model" with the validation MAPE.
+Expected: **no gain.** The exploration found no trustworthy effect for home games, tournaments, cruise ship calls or Bootshafensommer; their large raw differences were mostly season (`1_DatasetCharacteristics/exploratory_analyses/Lennard-short_term_events.ipynb`, placebo checks). This card answers the canvas open question "which short-term event features go into the model" with the validation MAPE.
 
 ## Change
 Add the remaining short-term event flags from `0_DataPreparation/short_term_events.py`: `match_holstein`, `match_thw`, `bootshafensommer`, `football_tournament`, `football_germany_group`, `handball_tournament`, `handball_germany_group`, `cruise_call`, `cruise_call_multi`, `kiellauf`, `kieler_umschlag`, `election_sunday`, `dst_start` and `dst_end`. Everything else as in the current best.
