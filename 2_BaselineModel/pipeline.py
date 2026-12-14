@@ -237,6 +237,23 @@ def lr_prev_year(train, rows, variant):
     return lr_per_group(add_prev_year_input(train, variant), add_prev_year_input(rows, variant), inputs)
 
 
+# --- Card 019 (Lennard): card 2 + gift days (issues/019-lennard-gift-days.md) -------------------------
+
+GIFT_DAY_COLS = ["valentines_day", "mothers_day", "black_friday"]
+GIFT_DAY_INPUTS = BASELINE_INPUTS + [PREV_YEAR_INPUT] + GIFT_DAY_COLS
+
+
+def lr_gift_days(train, rows):
+    """Card 019 model: card 2 (`mixed`) plus the 0/1 inputs Valentine's Day, Mother's Day and Black Friday."""
+    return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), GIFT_DAY_INPUTS)
+
+
+def kaggle_training_rows(table=None):
+    """All rows with known turnover up to 2018-07-31 (from 2014-06-30, excluded days removed), for a Kaggle file."""
+    table = build_table() if table is None else table
+    return drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])
+
+
 # --- Katharina: card 2 + weather (issues/019-katharina-weather.md) -----------------------------------
 
 def lr_weather(train, rows):

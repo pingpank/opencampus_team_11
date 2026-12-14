@@ -123,10 +123,10 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 |---|---|---|---|---|
 | 1 | [006](issues/006-end-to-end-baseline.md) | End-to-end baseline: pipeline, all checks, previous-year rule, linear regression (per group and pooled), `submission_baseline.csv` | – | done 2026-12-07 (regression baseline: one model per group) |
 | 2 | [007](issues/007-previous-year-feature.md) | + previous-year feature (`prev_year_smooth` / `prev_year`; settles issue 005) | 006 | done 2026-12-08, adopted: 19.5 % |
-| 3 | [008](issues/008-holiday-features.md) | + holiday features (package 2) | 007 | open |
+| 3 | [008](issues/008-holiday-features.md) | + holiday features (package 2) | 007 | done 2026-12-14, adopted: 18.6 % |
 | 4 | [009](issues/009-weather-features.md) | + weather features (package 5) | 008 | open |
 | 5 | [010](issues/010-kiel-week.md) | + Kiel Week (package 3) | 009 | open |
-| 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | open |
+| 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | replaced by 019 |
 | 7 | [012](issues/012-other-short-term-events.md) | + other short-term events (package 4; expected: reject) | 011 | open |
 | 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | waiting for tags |
 | 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | open |
@@ -140,8 +140,9 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | Owner | Issue | Change | Blocked by | Status |
 |---|---|---|---|---|
 | Katharina | [019](issues/019-katharina-weather.md) | card 2 + weather (`rainy_day`, `temp_mean`, `cloud_cover`) | 007 | done 2026-12-14, rejected by rule: 19.55 % (card 2: 19.50 %); finding verdict open |
+| W6 | [019](issues/019-lennard-gift-days.md) | Lennard: card 2 + gift days (replaces chained card 6) | 007 | done 2026-12-14, rejected: 19.48 % |
 
-**Best so far (validation MAPE, overall):** linear regression per group + previous-year feature 19.5 % (card 2; starting model for card 3). **Baselines to beat** (block 4): previous-year rule 22.7 % and linear regression per group 20.5 %, overall and per group. For reference only: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`). Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.
+**Best so far (validation MAPE, overall):** linear regression per group + previous-year feature + holiday flags 18.6 % (card 3, 2026-12-14; starting model for the next cards). **Baselines to beat** (block 4): previous-year rule 22.7 % and linear regression per group 20.5 %, overall and per group. For reference only: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`). Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

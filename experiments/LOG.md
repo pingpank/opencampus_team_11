@@ -58,6 +58,34 @@ Exact values: `experiments/card2_mape.csv`.
 **Verdict:** adopted, `mixed`. All three variants pass the rule (≥ 0.5 points better overall, no group 1–5 worse by more than 1 point); `mixed` has the lowest overall MAPE. It is the starting model for card 3 and settles issue 005 (option B).
 **Commit:** see git log, "Card 2 (issue 007)".
 
+## 2026-12-14: Card 019 (Lennard Goronzy) card 2 + gift days
+**Change vs. previous best:** three 0/1 inputs `valentines_day`, `mothers_day`, `black_friday` (`0_DataPreparation/short_term_events.py`) added to card 2 (`lr_prev_year`, `mixed`), all six groups. Week 6 "one card each", parallel to the other cards on top of card 2.
+**Data / features:** as card 2 (commit 3462543 + this card). Same rows: 5,663 training, 1,841 validation. 16 validation rows fall on a gift day (0.9 %), 3 of them confectionery (2017-11-24, 2018-02-14, 2018-05-13).
+**Config / seed(s):** linear regression, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/lennard-gift-days.ipynb`; code `lr_gift_days` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall **19.48 %** (card 2: 19.50 %, card 1: 20.48 %).
+**By segment:**
+
+| Group | card 1 | card 2 | gift days | Δ vs card 2 |
+|---|---|---|---|---|
+| 1 Bread | 20.14 | 19.92 | 19.93 | +0.01 |
+| 2 Rolls | 13.35 | 12.89 | 12.88 | −0.02 |
+| 3 Croissants | 22.19 | 20.04 | 20.04 | −0.00 |
+| 4 Confectionery | 24.12 | 23.39 | 23.43 | +0.03 |
+| 5 Cakes | 16.16 | 16.07 | 16.04 | −0.03 |
+| 6 Seasonal bread | 61.61 | 52.43 | 51.98 | −0.45 |
+| Overall | 20.48 | 19.50 | 19.48 | −0.01 |
+
+On the gift days themselves: confectionery MAPE 23.9 → 47.5 % (3 days); all 16 gift-day rows 17.3 → 22.1 %. The model adds 20–31 € to confectionery per gift day, but 2018 confectionery was low (Mother's Day 2018: 80 € sold, card 2 already 129 €, gift days 159 €). The group-6 gain comes from one Black Friday.
+Uncertainty (weeks resampled): vs card 2 −0.07 to +0.05 points (95 %), i.e. no detectable change; vs card 1 −1.58 to −0.49.
+Exact values: `experiments/lennard-gift-days_mape.csv`. Kaggle file: `3_Model/submission_lennard-gift-days.csv` (trained up to 2018-07-31; Kaggle score: *to be added after upload*).
+**Checks:** all passing (80 passed). 5 new in `checks/test_pipeline.py`; 4 were red before the code/notebook existed. One fix to a check itself: the flag check first expected one Valentine's/Mother's Day/Black Friday per year from 2012, but the event calendar starts in 2013 (no sales in 2012); now 2013–2019.
+**Honest note:** a scratch run on 2026-12-13 had already shown 19.50 → 19.48 %; the rule (issue 011, 2026-12-07) was not changed after that.
+**Verdict:** **rejected** under the card's rule (needs ≥ 0.5 points below card 2; got −0.01; no group 1–5 worse by more than 1 point). Card 2 was the best linear card when this card was set up. *Note after merging:* Thore's card 3 (holidays, 18.64 %) was adopted the same day, in parallel; card 019 at 19.48 % is not better than card 3 either, so the verdict stands. Gift days on top of card 3 were not tested.
+- *Validity verdict* (review 2026-12-14, `/review-results`): **trustworthy**, no blocking findings. Same rows as cards 1–2, no leakage (calendar flags; nonsense-turnover check), independent rule-based flag check, interval includes zero. Notes: the overall figure hides worse gift-day forecasts for confectionery; group-6 gain rests on one day.
+- *Question verdict:* **answers the open canvas question for the gift days: do not use them as a model input.** Three training days per gift day are too few for a stable effect, and the flags touch < 1 % of rows, so they cannot move the overall MAPE. The pattern from the exploration stays true for the branch manager as a note ("more confectionery on gift days"), not as a model input.
+Result accepted by Lennard Goronzy, 2026-12-14.
+**Commit:** see git log, "Card 019 (Lennard): card 2 + gift days".
+
 ## 2026-12-14: Issue 019 (Katharina, week-6 homework) card 2 + weather
 **Change vs. previous best:** `rainy_day`, `temp_mean`, `cloud_cover` (`weather_features.csv`) added to card 2 (`lr_prev_year`, variant `mixed`). No scaling (does not change a plain linear regression).
 **Data / features:** as card 2, plus `weather_features.csv`. Same rows (5,663 training, 1,841 validation).
