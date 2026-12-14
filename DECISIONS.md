@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-14: First year stays out of training (card 9, closes issue 004)
+**Canvas block:** 7, 9
+**Decision:** Training keeps starting on 2014-06-30 (option A of issue 004); the provisional decision of 2026-12-03 becomes final for the linear model. Card 3 (18.64 %) stays the best model.
+**Reason:** Card 9 kept the first year with a `no_prev_year` flag (option C): 19.68 % overall (+1.03 points; 95 % interval +0.56 to +1.50), croissants +2.41, confectionery +1.31, rolls +1.23, so it fails the card's rule. Turnover fell in a step in 2015/16; with the high first year the straight trend line gets steeper and the validation year is forecast too low.
+**Alternatives considered:** B (fill with a typical value) and D (two models): not run, chosen by Lennard Goronzy before the result. A different trend description (level per year) with the first year: open, would be a new card.
+**Decided by:** the card's rule; result accepted by Lennard Goronzy.
+
 ## 2026-12-14: Week-6 homework: one change to the linear model per person; Katharina takes weather
 **Canvas block:** 9
 **Decision:** Following the course's week-6 homework, each team member adds one change to the best linear card so far (card 2, 19.50 %) in their own card and notebook (`3_Model/<name>-<change>.ipynb`, card file with the name in it, own Kaggle file).

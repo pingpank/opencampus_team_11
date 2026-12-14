@@ -23,6 +23,7 @@ Checked by checks/test_pipeline.py.
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 
@@ -328,6 +329,65 @@ def lr_card7_short_term(train, rows):
 def lr_card8_school(train, rows):
     """Card 8 model: card 3 plus the four school-vacation flags."""
     return lr_prev_year(add_school_vacation(train), add_school_vacation(rows), "mixed", CARD3_EXTRA + SCHOOL_VACATION_COLS)
+
+
+# --- Card 9 (issues/014, Lennard): keep the first year, flag its missing previous year -------------------
+# Missing-indicator method: in the first year (2013-07-01 .. 2014-06-29) there is no previous year, so the
+# previous-year values are set to 0 and `no_prev_year` = 1. The model learns a separate level for these rows,
+# and everything else (weekday, month, trend, holidays) from all years. In validation and test the flag is 0.
+
+FIRST_SALES_DAY = pd.Timestamp("2013-07-01")
+
+
+def calendar_columns(dates):
+    """Calendar inputs for any dates, with the formulas of 0_DataPreparation/katharina-previous-year.ipynb
+    (weekday and month one-hot, day-of-year sin/cos, trend in years since 2013-07-01). Index as `dates`."""
+    dates = pd.Series(pd.to_datetime(dates))
+    out = pd.DataFrame(index=dates.index)
+    for i, d in enumerate(WEEKDAYS):
+        out[f"wd_{d}"] = (dates.dt.dayofweek == i).astype(int)
+    for m in range(1, 13):
+        out[f"month_{m:02d}"] = (dates.dt.month == m).astype(int)
+    day_of_year = dates.dt.dayofyear
+    out["doy_sin"] = np.sin(2 * np.pi * day_of_year / 365.25)
+    out["doy_cos"] = np.cos(2 * np.pi * day_of_year / 365.25)
+    out["trend"] = (dates - FIRST_SALES_DAY).dt.days / 365.25
+    return out
+
+
+def add_first_year(rows):
+    """Add `no_prev_year` (1 before 2014-06-30, else 0). For those rows fill the calendar columns
+    (missing in calendar_features.csv) and set prev_year / prev_year_smooth to 0. Rows from 2014-06-30 stay unchanged."""
+    out = rows.copy()
+    first = out["Datum"] < TRAIN_START
+    out["no_prev_year"] = first.astype(int)
+    if first.any():
+        cal = calendar_columns(out.loc[first, "Datum"])
+        out.loc[first, cal.columns] = cal
+        out.loc[first, PREV_YEAR_COLS] = 0.0
+    return out
+
+
+def split_first_year(table):
+    """Like split(), but training starts on 2013-07-01 (first sales day). Validation rows are the same 1,841."""
+    train = table[(table["Datum"] >= FIRST_SALES_DAY) & (table["Datum"] <= CUTOFF_VALID)]
+    valid = table[(table["Datum"] >= VALID_START) & (table["Datum"] <= VALID_END)]
+    return add_first_year(drop_excluded_days(train)), add_first_year(valid)
+
+
+FIRST_YEAR_INPUTS = BASELINE_INPUTS + [PREV_YEAR_INPUT] + CARD3_EXTRA + ["no_prev_year"]
+
+
+def lr_first_year(train, rows):
+    """Card 9 model: card 3 (card 2 `mixed` + holiday flags) plus `no_prev_year`, trained from 2013-07-01."""
+    return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), FIRST_YEAR_INPUTS)
+
+
+def kaggle_training_rows_first_year(table=None):
+    """All rows with known turnover 2013-07-01 .. 2018-07-31 (excluded days removed), with the first-year flag."""
+    table = build_table() if table is None else table
+    rows = table[(table["Datum"] >= FIRST_SALES_DAY) & (table["Datum"] <= CUTOFF_KAGGLE)]
+    return add_first_year(drop_excluded_days(rows))
 
 
 # --- Kaggle submission -----------------------------------------------------------------------------

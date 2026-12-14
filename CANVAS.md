@@ -129,7 +129,7 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | 019 on card 2; rerun on card 3 2026-12-14, rejected: 18.63 % |
 | 7 | [012](issues/012-other-short-term-events.md) | + other short-term events (package 4; expected: reject) | 011 | done 2026-12-14, rejected: 19.48 % (worse) |
 | 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | done 2026-12-14 (Anne's flags), rejected: 18.88 % |
-| 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | open |
+| 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | done 2026-12-14, rejected: 19.68 % (first year stays out) |
 | 10 | [015](issues/015-log-target.md) | Log target | 008–014 | open |
 | 11 | [016](issues/016-gradient-boosting.md) | Gradient boosting | 015 | open |
 | 12 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |

@@ -268,6 +268,33 @@ Exact values: `experiments/card8_mape.csv`. Kaggle file: `3_Model/submission_car
 **Verdict:** **rejected** (+0.24 points; croissants +1.11 also breaks the group limit). Card 3 stays the best model.
 **Commit:** not committed yet.
 
+## 2026-12-14: Card 9 (issue 014, Lennard Goronzy) first year kept with a `no_prev_year` flag
+**Change vs. previous best:** card 3 trained from 2013-07-01 instead of 2014-06-30. In the first year the missing previous-year values are set to 0 and a 0/1 input `no_prev_year` (1 only there) is added (missing-indicator method, option C of issue 004). The first-year calendar columns are computed in `pipeline.calendar_columns` with the formulas of `katharina-previous-year.ipynb`; `calendar_features.csv` is unchanged.
+**Data / features:** as card 3 (commit 8777d16 + this card). Training 7,483 rows (card 3: 5,663; +1,820 first-year rows, excluded day 2014-05-05 removed); same 1,841 validation rows.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card9_first_year.ipynb`; code `lr_first_year`, `split_first_year` in `2_BaselineModel/pipeline.py`. Variant choice (only A vs C; B and D not run) by Lennard Goronzy before the run.
+**Validation result:** MAPE overall **19.68 %** (A = card 3: 18.64 %; card 2: 19.50 %; card 1: 20.48 %).
+**By segment:**
+
+| Group | card 1 | card 2 | A = card 3 | C = card 9 | C vs A |
+|---|---|---|---|---|---|
+| 1 Bread | 20.14 | 19.92 | 18.11 | 17.81 | −0.30 |
+| 2 Rolls | 13.35 | 12.89 | 12.57 | 13.80 | +1.23 |
+| 3 Croissants | 22.19 | 20.04 | 20.35 | 22.76 | +2.41 |
+| 4 Confectionery | 24.12 | 23.39 | 23.03 | 24.34 | +1.31 |
+| 5 Cakes | 16.16 | 16.07 | 14.34 | 14.64 | +0.30 |
+| 6 Seasonal bread | 61.61 | 52.43 | 49.35 | 51.73 | +2.38 |
+| Overall | 20.48 | 19.50 | 18.64 | 19.68 | +1.03 |
+
+Uncertainty (weeks resampled): C vs A +0.56 to +1.50 points (95 %), entirely above zero; groups 1–5 alone +0.99.
+Why worse: turnover fell in a step (mean daily rolls 438 € in 2013/14, 440 € in 2014/15, 385 € in 2015/16, 363 € in 2017/18), and the model's single straight `trend` line gets steeper downwards with the high first year (rolls −26.6 → −32.7 €/year, croissants −8.3 → −11.9, cakes −19.1 → −22.2). Extended into the validation year it forecasts too low (bias overall −4.4 → −5.4 %, croissants −11.6 → −15.1 %). The learned previous-year effect also shrinks (e.g. confectionery 0.36 → 0.10), because trend and last year's level describe the same thing.
+Exact values: `experiments/card9_mape.csv`. Kaggle file: `3_Model/submission_card9_first_year.csv` (trained 2013-07-01 – 2018-07-31; Kaggle score: *to be added after upload*).
+**Checks:** all passing (119 passed). 7 new in `checks/test_pipeline.py`, all red before the code and notebook existed: first-year calendar equals `calendar_features.csv` on all saved dates; training rows counted from the raw file minus `excluded_days.csv`; `no_prev_year` exactly on the first year and 0 in validation and test; inputs = card 3 + flag; same validation rows as card 3 and no leakage from validation turnover; recorded MAPE reproduces; Kaggle file plausible. One fix to a check itself: the flag check first looked for `prev_year_input` in the table, but that column is only built inside the model; it now builds the inputs the same way.
+**Verdict:** **rejected**: keep A (first year left out). C is 1.03 points worse overall, and croissants (+2.41), confectionery (+1.31) and rolls (+1.23) break the group limit. Card 3 stays the best model.
+- *Validity verdict* (review 2026-12-14, `/review-results`, run inline): **trustworthy**, no blocking findings. Same validation rows as card 3, no leakage (calendar from dates only; nonsense-turnover check), independent checks against `calendar_features.csv` and the raw sales file, interval excludes zero. Note: the card mixes "more data" with "trend fitted over a longer period"; the result shows the second dominates.
+- *Question verdict:* **answers issue 004 for the current model: keep the first year out.** The cost is not the missing value but the straight trend line, which cannot follow the 2015 step. Whether the first year helps with a different trend description (e.g. level per year) is open and would be a new card. B (typical value) and D (two models) were not tested.
+Result accepted by Lennard Goronzy, 2026-12-14.
+**Commit:** see git log, "Card 9 (issue 014, Lennard): first year with no_prev_year flag".
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>
