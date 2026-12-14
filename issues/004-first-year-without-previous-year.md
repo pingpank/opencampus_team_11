@@ -1,6 +1,7 @@
 # First year has no previous year (package 1)
 
 **Labels:** analysis-plan
+**Status:** done 2026-12-14. Decided: A (first year left out), after card 9 tested C (+1.79 points worse). B and D not tested. `DECISIONS.md` 2026-12-14.
 
 ## What the problem is
 
@@ -17,7 +18,7 @@ The first year is left out: `calendar_features.csv` starts on 2014-06-30 (`DECIS
 
 ## Options
 
-- [ ] **A: leave the first year out** (current). Simple and clean, but the model learns from less data, and from one season fewer of seasonal bread.
+- [x] **A: leave the first year out** (current). Simple and clean, but the model learns from less data, and from one season fewer of seasonal bread.
 - [ ] **B: fill the gap with a typical value** from the following training years, e.g. the mean of the same group, month and weekday. Keeps all rows, but the filled value is an average, not a real "last year", and it uses later years for earlier rows. In validation it may only use data up to 2017-07-31.
 - [ ] **C: leave the value empty and add a flag** `prev_year_missing` = 1. Works for models that handle empty values (e.g. tree models); a linear regression needs a filled value anyway.
 - [ ] **D: two models**: one with the previous-year feature (trained from 2014-06-30), one with calendar features only (trained on all years); compare them on the validation year.

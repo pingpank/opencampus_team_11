@@ -117,19 +117,20 @@ Confirmed by the team on 2026-11-23. Run with `uv run pytest checks` ([`checks/`
 ### 9. Experiments 🤖
 <!-- Experiment cards and their status; best result so far vs. baseline. Link experiments/LOG.md. -->
 Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They are worked through in this order; each later card changes one thing compared with the current best. Results go to [`experiments/LOG.md`](experiments/LOG.md).
-**Common decision rule:** adopt if the overall validation MAPE is ≥ 0.5 points lower than the current best and no group 1–5 gets worse by more than 1 point (group 6 cannot veto).
+**Common decision rule:** adopt if the overall validation MAPE is ≥ **0.1** points lower than the current best and no group 1–5 gets worse by more than 1 point (group 6 cannot veto). Lowered from 0.5 on 2026-12-14 (Team 11, [`DECISIONS.md`](DECISIONS.md)).
+**Card 2 redefined on 2026-12-14** (Team 11): weekday, trend, day-of-year wave and last year's turnover – the month columns were replaced by the wave (card 2.1 B). All later cards were re-run on it; the table shows the new results ([`experiments/LOG.md`](experiments/LOG.md), re-run 2026-12-14).
 
 | Card | Issue | Change | Blocked by | Status |
 |---|---|---|---|---|
 | 1 | [006](issues/006-end-to-end-baseline.md) | End-to-end baseline: pipeline, all checks, previous-year rule, linear regression (per group and pooled), `submission_baseline.csv` | – | done 2026-12-07 (regression baseline: one model per group) |
-| 2 | [007](issues/007-previous-year-feature.md) | + previous-year feature (`prev_year_smooth` / `prev_year`; settles issue 005) | 006 | done 2026-12-08, adopted: 19.5 % |
-| 3 | [008](issues/008-holiday-features.md) | + holiday features (package 2) | 007 | done 2026-12-14, adopted: 18.6 % |
+| 2 | [007](issues/007-previous-year-feature.md) | + previous-year feature (`prev_year_smooth` / `prev_year`; settles issue 005) | 006 | done 2026-12-08, adopted: 19.5 %; redefined 2026-12-14 (wave instead of months): 18.97 % |
+| 3 | [008](issues/008-holiday-features.md) | + holiday features (package 2) | 007 | done 2026-12-14, adopted: 18.62 % on the new card 2 |
 | 4 | [009](issues/009-weather-features.md) | + weather features (package 5) | 008 | done 2026-12-14, rejected: 18.64 % (no change vs card 3) |
 | 5 | [010](issues/010-kiel-week.md) | + Kiel Week (package 3) | 009 | done 2026-12-14, rejected: 18.66 % (Kiel Week days 27.6 → 21.8 %) |
 | 6 | [011](issues/011-gift-days.md) | + gift days: Valentine's, Mother's Day, Black Friday (package 4) | 010 | 019 on card 2; rerun on card 3 2026-12-14, rejected: 18.63 % |
 | 7 | [012](issues/012-other-short-term-events.md) | + other short-term events (package 4; expected: reject) | 011 | done 2026-12-14, rejected: 19.48 % (worse) |
 | 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | done 2026-12-14 (Anne's flags), rejected: 18.88 % |
-| 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | open |
+| 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | done 2026-12-14, rejected: 20.41 % (first year stays out) |
 | 10 | [015](issues/015-log-target.md) | Log target | 008–014 | open |
 | 11 | [016](issues/016-gradient-boosting.md) | Gradient boosting | 015 | open |
 | 12 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |
@@ -140,9 +141,11 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | Owner | Issue | Change | Blocked by | Status |
 |---|---|---|---|---|
 | Katharina | [019](issues/019-katharina-weather.md) | card 2 + weather (`rainy_day`, `temp_mean`, `cloud_cover`) | 007 | done 2026-12-14, rejected by rule: 19.55 % (card 2: 19.50 %); finding verdict open |
+| Katharina | [020](issues/020-katharina-card2.1-calendar.md) | card 2.1: card 2 + day-of-year wave (`doy_sin`, `doy_cos`), added (A) or instead of months (B) | 007 | done 2026-12-14: B passes the rule, 18.97 % (card 2: 19.50 %; interval contains 0); verdict open. Not yet tested on card 3 |
+| Katharina | – | chain of cards 3–8 replayed on card 2.1 B ([notebook](3_Model/katharina-chain-on-card2.1.ipynb)) | 020 | done 2026-12-14: ends at 18.97 % (holidays add only −0.35 there, rejected); card 3 (18.64 %) stays best. Wave + holidays 18.62 % |
 | W6 | [019](issues/019-lennard-gift-days.md) | Lennard: card 2 + gift days (replaces chained card 6) | 007 | done 2026-12-14, rejected: 19.48 % |
 
-**Best so far (validation MAPE, overall):** linear regression per group + previous-year feature + holiday flags 18.6 % (card 3, 2026-12-14; starting model for the next cards). **Baselines to beat** (block 4): previous-year rule 22.7 % and linear regression per group 20.5 %, overall and per group. For reference only: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`). Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.
+**Best so far (validation MAPE, overall):** linear regression per group on weekday, trend, day-of-year wave, previous-year feature and holiday flags **18.62 %** (card 3 on the new card 2, re-run 2026-12-14; starting model for the next cards). **Baselines to beat** (block 4): previous-year rule 22.7 % and linear regression per group 20.5 %, overall and per group. For reference only: average per group × weekday × month 21.5 % (lag-free; used for `submission_baseline.csv`). Details: [`experiments/LOG.md`](experiments/LOG.md) 2026-12-07.
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

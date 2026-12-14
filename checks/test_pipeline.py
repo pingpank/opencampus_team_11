@@ -411,7 +411,7 @@ def test_gift_day_flags_one_day_per_year():
 
 
 def test_gift_day_model_inputs_are_card2_plus_three_flags():
-    assert pl.GIFT_DAY_INPUTS == pl.BASELINE_INPUTS + [pl.PREV_YEAR_INPUT] + GIFT_DAYS
+    assert pl.GIFT_DAY_INPUTS == pl.CARD2_CALENDAR + [pl.PREV_YEAR_INPUT] + GIFT_DAYS
 
 
 def test_gift_day_forecasts_ignore_validation_turnover():
@@ -452,7 +452,7 @@ def test_weather_card_uses_card2_inputs_plus_weather():
     from sklearn.linear_model import LinearRegression
     train, valid = pl.split(table())
     tr, va = pl.add_prev_year_input(train, "mixed"), pl.add_prev_year_input(valid, "mixed")
-    inputs = pl.BASELINE_INPUTS + [pl.PREV_YEAR_INPUT] + WEATHER_INPUTS
+    inputs = pl.CARD2_CALENDAR + [pl.PREV_YEAR_INPUT] + WEATHER_INPUTS
     expected = pd.Series(np.nan, index=valid.index)
     for g in pl.GROUPS:
         t, v = tr[tr["Warengruppe"] == g], va[va["Warengruppe"] == g]
@@ -555,6 +555,53 @@ def test_cards_6_to_8_mape_reproduces_recorded_values(card):
     assert (now - recorded.reindex(now.index)).abs().max() < 0.01
 
 
+# --- Katharina: card 2.1, card 2 + day of year (issues/020-katharina-card2.1-calendar.md) --------------
+
+_WD = [f"wd_{d}" for d in ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]]
+_MONTHS = [f"month_{m:02d}" for m in range(2, 13)]
+CARD2_1_INPUTS = {  # written out from the card, not taken from the pipeline
+    "add_doy": _WD + _MONTHS + ["trend", "doy_sin", "doy_cos"],
+    "doy_not_month": _WD + ["trend", "doy_sin", "doy_cos"],
+}
+
+
+def test_card2_1_uses_the_inputs_of_the_card():
+    from sklearn.linear_model import LinearRegression
+    train, valid = pl.split(table())
+    tr, va = pl.add_prev_year_input(train, "mixed"), pl.add_prev_year_input(valid, "mixed")
+    for variant, cols in CARD2_1_INPUTS.items():
+        inputs = cols + [pl.PREV_YEAR_INPUT]
+        expected = pd.Series(np.nan, index=valid.index)
+        for g in pl.GROUPS:
+            t, v = tr[tr["Warengruppe"] == g], va[va["Warengruppe"] == g]
+            expected[v.index] = LinearRegression().fit(t[inputs], t["Umsatz"]).predict(v[inputs])
+        assert np.allclose(pl.lr_card2_1(train, valid, variant), expected), variant
+
+
+def test_card2_1_ignores_validation_turnover():
+    train, valid = pl.split(table())
+    for variant in CARD2_1_INPUTS:
+        pred = pl.lr_card2_1(train, valid, variant)
+        assert pred.notna().all() and len(pred) == len(valid)
+        assert pred.equals(pl.lr_card2_1(train, valid.assign(Umsatz=1e6), variant))
+
+
+def test_card2_1_mape_reproduces_recorded_values():
+    path = ROOT / "experiments" / "katharina_card2_1_mape.csv"
+    assert path.exists(), "not recorded yet (run 3_Model/katharina-card2.1-calendar.ipynb)"
+    recorded = pd.read_csv(path, dtype={"segment": str}).set_index(["method", "segment"])["mape"]
+    train, valid = pl.split(table())
+    for variant in CARD2_1_INPUTS:
+        pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_card2_1(train, valid, variant))
+        now = pl.mape_table(pred, ["forecast"])["forecast"]
+        now.index = now.index.astype(str)
+        assert (now - recorded[variant].reindex(now.index)).abs().max() < 0.01, variant
+
+
+def test_card2_1_submission_is_plausible():
+    _check_plausible_submission(ROOT / "3_Model" / "submission_katharina_card2_1.csv")
+
+
 # --- Card plots (3_Model/card_plots.py) ---------------------------------------------------------------
 
 def _card_plots():
@@ -585,3 +632,140 @@ def test_card_plot_writes_one_file_per_group(tmp_path):
     cp = _card_plots()
     files = cp.plot_card("card5", out_dir=tmp_path, table=table())
     assert len(files) == 6 and all(f.exists() and f.stat().st_size > 0 for f in files)
+
+
+# --- Card 9 (issue 014, Lennard): first year kept with a no_prev_year flag ----------------------------
+
+CARD9_RECORDED = ROOT / "experiments" / "card9_mape.csv"
+CARD9_SUBMISSION = ROOT / "3_Model" / "submission_card9_first_year.csv"
+FIRST_YEAR_START, FIRST_YEAR_END = pd.Timestamp("2013-07-01"), pd.Timestamp("2014-06-29")
+
+
+@lru_cache
+def card9_split():
+    return pl.split_first_year(table())
+
+
+def test_first_year_calendar_matches_saved_file():
+    """The calendar columns computed in code equal calendar_features.csv (Katharina's notebook) on every saved date."""
+    saved = pd.read_csv(PREP / "calendar_features.csv", parse_dates=["Datum"])
+    computed = pl.calendar_columns(saved["Datum"])
+    cols = [c for c in saved.columns if c != "Datum"]
+    assert list(computed.columns) == cols
+    assert np.allclose(computed[cols].to_numpy(float), saved[cols].to_numpy(float))
+
+
+def test_first_year_training_rows_counted_from_raw_file():
+    """Training = every sales row 2013-07-01 .. 2017-07-31 except the excluded days (read here from the CSV)."""
+    train, _ = card9_split()
+    raw = raw_sales()
+    excluded = pd.read_csv(PREP / "excluded_days.csv", parse_dates=["Datum"])
+    assert excluded["Warengruppe"].isna().all(), "this check assumes whole excluded days"
+    keep = (raw["Datum"] >= FIRST_YEAR_START) & (raw["Datum"] <= CUTOFF_VALID) & ~raw["Datum"].isin(excluded["Datum"])
+    assert len(train) == keep.sum()
+    assert train["Datum"].min() == FIRST_YEAR_START and train["Datum"].max() <= CUTOFF_VALID
+
+
+def test_no_prev_year_flag_marks_exactly_the_first_year():
+    train, valid = card9_split()
+    first = (train["Datum"] >= FIRST_YEAR_START) & (train["Datum"] <= FIRST_YEAR_END)
+    assert first.sum() > 0
+    assert (train["no_prev_year"] == first.astype(int)).all()
+    assert (train.loc[first, ["prev_year", "prev_year_smooth"]] == 0).all().all()
+    assert (valid["no_prev_year"] == 0).all()
+    test = pl.add_first_year(pl.test_table())
+    assert (test["no_prev_year"] == 0).all()
+    used = pl.add_prev_year_input(train, "mixed")[pl.FIRST_YEAR_INPUTS]
+    assert not used.isna().any().any(), "empty input in the training rows"
+
+
+def test_first_year_inputs_are_card3_plus_flag():
+    """Card 9 = card 3 + flag: without the flag and on card 3's rows it rebuilds card 3's forecasts exactly."""
+    assert pl.FIRST_YEAR_INPUTS[-1] == "no_prev_year"
+    train, valid = pl.split(table())
+    rebuilt = pl.lr_per_group(pl.add_prev_year_input(train, "mixed"), pl.add_prev_year_input(valid, "mixed"),
+                              pl.FIRST_YEAR_INPUTS[:-1])
+    assert np.allclose(rebuilt, pl.lr_holidays(train, valid))
+
+
+def test_first_year_forecasts_ignore_validation_turnover():
+    train, valid = card9_split()
+    pred = pl.lr_first_year(train, valid)
+    assert pred.notna().all() and len(pred) == len(valid) == 1841
+    _, card3_valid = pl.split(table())
+    assert valid[KEY].reset_index(drop=True).equals(card3_valid[KEY].reset_index(drop=True)), "not the rows of card 3"
+    assert pred.equals(pl.lr_first_year(train, valid.assign(Umsatz=1e6)))
+
+
+def test_card9_mape_reproduces_recorded_values():
+    assert CARD9_RECORDED.exists(), "card 9 not recorded yet (run 3_Model/card9_first_year.ipynb)"
+    recorded = pd.read_csv(CARD9_RECORDED, dtype={"segment": str}).set_index(["method", "segment"])["mape"]
+    train, valid = card9_split()
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_first_year(train, valid))
+    now = pl.mape_table(pred, ["forecast"])["forecast"]
+    now.index = now.index.astype(str)
+    assert (now - recorded["first_year"].reindex(now.index)).abs().max() < 0.01
+
+
+def test_card9_submission_is_plausible():
+    assert CARD9_SUBMISSION.exists(), "card 9 Kaggle file not written yet"
+    sub = pd.read_csv(CARD9_SUBMISSION)
+    sub["Warengruppe"] = sub["id"] % 10
+    assert sub["Umsatz"].notna().all() and (sub["Umsatz"] > 0).all(), "forecasts must be > 0"
+    highest = raw_sales().groupby("Warengruppe")["Umsatz"].max()
+    assert (sub["Umsatz"] <= 1.5 * sub["Warengruppe"].map(highest)).all(), "forecast far above highest turnover seen"
+
+# --- Katharina: chain of cards 3-8 replayed on card 2.1 B (3_Model/katharina-chain-on-card2.1.ipynb) -------
+
+def test_chain_reproduces_the_existing_cards():
+    """lr_chain rebuilds existing models exactly: card 3 and card 8 on the old base, card 2.1 B on the new base."""
+    train, valid = pl.split(table())
+    hol = pl.holiday_columns()
+    assert np.allclose(pl.lr_chain(train, valid, "card2", hol), pl.lr_holidays(train, valid))
+    assert np.allclose(pl.lr_chain(train, valid, "card2", hol + pl.SCHOOL_VACATION_COLS), pl.lr_card8_school(train, valid))
+    assert np.allclose(pl.lr_chain(train, valid, "card2_1", []), pl.lr_card2_1(train, valid, "doy_not_month"))
+
+
+def test_chain_on_card2_1_has_no_month_columns_and_ignores_validation_turnover():
+    train, valid = pl.split(table())
+    extra = pl.holiday_columns() + pl.WEATHER_COLS
+    assert not any(c.startswith("month_") for c in pl.chain_inputs("card2_1", extra))
+    pred = pl.lr_chain(train, valid, "card2_1", extra)
+    assert pred.notna().all() and len(pred) == len(valid)
+    assert pred.equals(pl.lr_chain(train, valid.assign(Umsatz=1e6), "card2_1", extra))
+
+
+def test_chain_on_card2_1_mape_reproduces_recorded_values():
+    path = ROOT / "experiments" / "katharina_chain_card2_1_mape.csv"
+    assert path.exists(), "not recorded yet (run 3_Model/katharina-chain-on-card2.1.ipynb)"
+    recorded = pd.read_csv(path, dtype={"segment": str})
+    train, valid = pl.split(table())
+    for (step, extra), part in recorded.groupby(["step", "extra"]):
+        cols = [] if extra == "-" else extra.split("+")
+        pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_chain(train, valid, "card2_1", cols))
+        now = pl.mape_table(pred, ["forecast"])["forecast"]
+        now.index = now.index.astype(str)
+        assert (now - part.set_index("segment")["mape"].reindex(now.index)).abs().max() < 0.01, step
+
+
+def test_chain_on_card2_1_submission_is_plausible():
+    _check_plausible_submission(ROOT / "3_Model" / "submission_katharina_chain_card2_1.csv")
+
+
+# --- Card 2 redefined and rule changed (DECISIONS.md 2026-12-14, Team 11) -----------------------------------
+
+def test_card2_is_weekday_trend_wave_and_card1_unchanged():
+    """Written out from the decision, not taken from the pipeline."""
+    weekdays = [f"wd_{d}" for d in ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]]
+    assert pl.CARD2_CALENDAR == weekdays + ["trend", "doy_sin", "doy_cos"]
+    assert pl.BASELINE_INPUTS == weekdays + [f"month_{m:02d}" for m in range(2, 13)] + ["trend"]  # card 1
+
+
+def test_rule_is_0_1_points_and_group_limit_1_point():
+    assert pl.ADOPT_POINTS == 0.1 and pl.GROUP_LIMIT == 1.0
+    best = pd.Series({1: 20.0, 2: 20.0, 3: 20.0, 4: 20.0, 5: 20.0, 6: 50.0, "overall": 20.0})
+    assert pl.passes_rule(best - 0.1, best)                                   # exactly 0.1 better: adopt
+    assert not pl.passes_rule(best - 0.09, best)                              # not enough
+    assert not pl.passes_rule(best.where(best.index != 3, 21.5) - 0.2, best)  # a group 1-5 worse by > 1
+    assert pl.passes_rule(best.where(best.index != 6, 60.0) - 0.2, best)      # group 6 cannot veto
+
