@@ -231,12 +231,35 @@ def add_prev_year_input(rows, variant):
     return rows.assign(**{PREV_YEAR_INPUT: values})
 
 
-def lr_prev_year(train, rows, variant):
-    """Card 2 model: one linear regression per group on weekday, month, trend and the previous-year input."""
-    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT]
+def lr_prev_year(train, rows, variant, extra_inputs=()):
+    """Card 2 model: one linear regression per group on weekday, month, trend and the previous-year input.
+    `extra_inputs` adds further feature columns (used by later cards, e.g. card 4: weather)."""
+    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT] + list(extra_inputs)
     return lr_per_group(add_prev_year_input(train, variant), add_prev_year_input(rows, variant), inputs)
 
 
+<<<<<<< HEAD
+# --- Card 3: holidays (issues/008) -----------------------------------------------------------------
+
+def lr_holidays(train, rows):
+    """Card 3 model: card 2 (`mixed`) plus the holiday flags of thore_holiday_features.py
+    (hol_*, daybefore_*, dtnh_2, dtnh_3, bridge_day, after_closed_day)."""
+    return lr_prev_year(train, rows, "mixed", holiday_columns())
+
+
+def holiday_related(rows):
+    """True for rows where any holiday flag is 1 (the card's 'holiday-related days')."""
+    return rows[holiday_columns()].eq(1).any(axis=1)
+
+
+# --- Card 4: weather (issues/009) ------------------------------------------------------------------
+# Unscaled on purpose: an ordinary linear regression gives the same forecasts with or without scaling,
+# so there is no scaler that could be fitted on the wrong rows.
+
+def lr_weather(train, rows):
+    """Card 4 model: card 3 (card 2 `mixed` + holiday flags) plus rainy_day, temp_mean and cloud_cover."""
+    return lr_prev_year(train, rows, "mixed", holiday_columns() + WEATHER_COLS)
+=======
 # --- Card 019 (Lennard): card 2 + gift days (issues/019-lennard-gift-days.md) -------------------------
 
 GIFT_DAY_COLS = ["valentines_day", "mothers_day", "black_friday"]
@@ -252,6 +275,16 @@ def kaggle_training_rows(table=None):
     """All rows with known turnover up to 2018-07-31 (from 2014-06-30, excluded days removed), for a Kaggle file."""
     table = build_table() if table is None else table
     return drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])
+>>>>>>> cf3531e25cc31b27cb299975e1c964f654f14e48
+
+
+# --- Katharina: card 2 + weather (issues/019-katharina-weather.md) -----------------------------------
+
+def lr_weather(train, rows):
+    """Card 2 (variant mixed) plus rainy_day, temp_mean and cloud_cover, one linear regression per group.
+    No scaling: it would not change the forecasts of a plain linear regression."""
+    inputs = BASELINE_INPUTS + [PREV_YEAR_INPUT] + WEATHER_COLS
+    return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), inputs)
 
 
 # --- Katharina: card 2 + weather (issues/019-katharina-weather.md) -----------------------------------
@@ -269,6 +302,8 @@ def kaggle_submission(method, path=SUBMISSION):
     """Retrain `method` (average, lr_per_group, lr_pooled or lr_weather) on all data up to 2018-07-31
     and write the submission."""
     fit = {"average": group_weekday_month_mean, "lr_per_group": lr_per_group, "lr_pooled": lr_pooled,
+           "card2_mixed": lambda tr, ro: lr_prev_year(tr, ro, "mixed"), "card3_holidays": lr_holidays,
+           "card4_weather": lr_weather,
            "lr_weather": lr_weather}[method]
     table = build_table()
     train = drop_excluded_days(table[(table["Datum"] >= TRAIN_START) & (table["Datum"] <= CUTOFF_KAGGLE)])

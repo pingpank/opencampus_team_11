@@ -58,6 +58,51 @@ Exact values: `experiments/card2_mape.csv`.
 **Verdict:** adopted, `mixed`. All three variants pass the rule (≥ 0.5 points better overall, no group 1–5 worse by more than 1 point); `mixed` has the lowest overall MAPE. It is the starting model for card 3 and settles issue 005 (option B).
 **Commit:** see git log, "Card 2 (issue 007)".
 
+## 2026-12-14: Card 3 (issue 008) + holiday features
+**Change vs. previous best:** the 21 holiday flags of `0_DataPreparation/thore_holiday_features.py` (`hol_*`, `daybefore_*`, `dtnh_2`, `dtnh_3`, `bridge_day`, `after_closed_day`) added to card 2 (`mixed`).
+**Data / features:** as card 2, plus the holiday flags. Same rows (5,663 training, 1,841 validation); no empty flag on any row incl. Kaggle test rows. `daybefore_reformationstag` is never 1 in training (holiday in SH only since 2018), so its weight stays 0.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card3_holidays.ipynb`; code `lr_holidays` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall: card 3 **18.64 %** (card 2: 19.50 %). Holiday-related days only (any flag = 1, 192 rows): 20.74 % (card 2: 28.38 %); all other days 18.40 % (18.46 %).
+**By segment:**
+
+| Group | card 2 | card 3 | change | holiday days card 2 → card 3 |
+|---|---|---|---|---|
+| 1 Bread | 19.92 | 18.11 | −1.81 | 33.28 → 18.53 |
+| 2 Rolls | 12.89 | 12.57 | −0.32 | 23.32 → 14.79 |
+| 3 Croissants | 20.04 | 20.35 | +0.31 | 27.87 → 22.82 |
+| 4 Confectionery | 23.39 | 23.03 | −0.37 | 28.29 → 29.15 |
+| 5 Cakes | 16.07 | 14.34 | −1.73 | 23.36 → 15.94 |
+| 6 Seasonal bread | 52.43 | 49.35 | −3.08 | 59.01 → 33.79 |
+| Overall | 19.50 | 18.64 | −0.85 | 28.38 → 20.74 |
+
+Uncertainty (weeks resampled): card 3 vs. card 2 −1.58 to −0.25 points. Largest gains per flag: Easter Monday 68 → 16 %, New Year's Eve 86 → 51 %, day before Good Friday 45 → 19 %. Slightly worse: `dtnh_2`/`dtnh_3` (+0.4/+1.0), Whit Sunday (+1.5). Bias overall −4.4 % (card 2: −3.0 %).
+Exact values: `experiments/card3_mape.csv`. Kaggle file: `3_Model/submission_card3_holidays.csv`.
+**Checks:** all passing (local Anaconda Python, `uv` not installed on this machine). 3 new in `checks/test_pipeline.py`: rows/key unchanged and no empty flags, no leakage from validation turnover, recorded MAPE reproduces.
+**Verdict:** **adopted** under the common rule (−0.85 points overall; worst group 1–5 croissants +0.31). New best model and starting point for card 4. Confirmed by Thore Pingpank, 2026-12-14 (`DECISIONS.md`).
+**Commit:** bfb969f "Card 3" (notebook, results); code and checks not committed yet.
+
+## 2026-12-14: Card 4 (issue 009) + weather features
+**Change vs. previous best:** `rainy_day`, `temp_mean`, `cloud_cover` added to card 3 (card 2 `mixed` + 21 holiday flags). A first run on the same day compared card 4 with card 2 by mistake (+0.05 points, would have been rejected); superseded by this run.
+**Data / features:** as card 3, plus `0_DataPreparation/weather_features.csv`. Same rows (5,663 training, 1,841 validation); no empty weather value on any row incl. Kaggle test rows. Inputs not scaled (OLS forecasts do not change with scaling, so there is no scaler to fit).
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card4_weather.ipynb`; code `lr_weather` in `2_BaselineModel/pipeline.py`.
+**Validation result:** MAPE overall: card 4 18.64 % (card 3: 18.64 %; −0.01 points).
+**By segment:**
+
+| Group | card 3 | card 4 | change |
+|---|---|---|---|
+| 1 Bread | 18.11 | 18.15 | +0.04 |
+| 2 Rolls | 12.57 | 12.41 | −0.16 |
+| 3 Croissants | 20.35 | 20.38 | +0.02 |
+| 4 Confectionery | 23.03 | 23.14 | +0.12 |
+| 5 Cakes | 14.34 | 14.38 | +0.04 |
+| 6 Seasonal bread | 49.35 | 48.75 | −0.60 |
+| Overall | 18.64 | 18.64 | −0.01 |
+
+Uncertainty (weeks resampled): −0.23 to +0.21 points. Learned effects: rainy day bread −4.3 %, croissants −2.1 %, cakes −2.0 % (−5.0 % on top of card 2: part of the rain effect was holidays); per °C croissants +0.9 %, rolls +0.6 %. Bias overall −4.6 % (card 3: −4.4 %).
+Exact values: `experiments/card4_mape.csv`. Kaggle file (for comparison only): `3_Model/submission_card4_weather.csv`.
+**Checks:** all passing (local Anaconda Python). 3 new in `checks/test_pipeline.py`: no leakage from validation turnover, weather complete on all rows, recorded MAPE reproduces.
+**Verdict:** **rejected** under the common rule (needs ≥ 0.5 points better; got −0.01). Card 3 stays the best model and is the starting point for card 5. Pending team review.
+**Commit:** not committed yet.
 ## 2026-12-14: Card 019 (Lennard Goronzy) card 2 + gift days
 **Change vs. previous best:** three 0/1 inputs `valentines_day`, `mothers_day`, `black_friday` (`0_DataPreparation/short_term_events.py`) added to card 2 (`lr_prev_year`, `mixed`), all six groups. Week 6 "one card each", parallel to the other cards on top of card 2.
 **Data / features:** as card 2 (commit 3462543 + this card). Same rows: 5,663 training, 1,841 validation. 16 validation rows fall on a gift day (0.9 %), 3 of them confectionery (2017-11-24, 2018-02-14, 2018-05-13).
@@ -85,6 +130,29 @@ Exact values: `experiments/lennard-gift-days_mape.csv`. Kaggle file: `3_Model/su
 - *Question verdict:* **answers the open canvas question for the gift days: do not use them as a model input.** Three training days per gift day are too few for a stable effect, and the flags touch < 1 % of rows, so they cannot move the overall MAPE. The pattern from the exploration stays true for the branch manager as a note ("more confectionery on gift days"), not as a model input.
 Result accepted by Lennard Goronzy, 2026-12-14.
 **Commit:** see git log, "Card 019 (Lennard): card 2 + gift days".
+
+## 2026-12-14: Anne's parallel week 6 card 3: card 2 + school-vacation features
+**Change vs. card 2 reference:** add four separate school-vacation indicators to card 2's adopted `mixed` model (per-group linear regression). Non-vacation dates are the all-zero reference. The card definition and predeclared rule are in `issues/019-anne-school-vacation.md`; feature encoding was recorded in `DECISIONS.md` before scoring.
+**Data / features:** same 5,663 training and 1,841 validation rows as card 2; dates joined from `0_DataPreparation/anne-school-vacation-features.csv`.
+**Config / seed(s):** linear regression, no randomness. Notebook `3_Model/anne-vacation.ipynb`.
+**Validation result:** card 2 19.50 % overall; card 3 20.08 % overall (worse by 0.58 points).
+**By segment:**
+
+| Group | Card 1 LR | Card 2 | Card 3 |
+|---|---:|---:|---:|
+| 1 Bread | 20.14 | 19.92 | 20.29 |
+| 2 Rolls | 13.35 | 12.89 | 13.36 |
+| 3 Croissants | 22.19 | 20.04 | 21.68 |
+| 4 Confectionery | 24.12 | 23.39 | 23.44 |
+| 5 Cakes | 16.16 | 16.07 | 16.76 |
+| 6 Seasonal bread | 61.61 | 52.43 | 51.01 |
+| Overall | 20.48 | 19.50 | 20.08 |
+
+**Verdict 1 — card rule:** **rejected.** Card 3 is 0.58 points worse overall instead of at least 0.5 points better; croissants also worsen by 1.64 points, beyond the allowed 1 point. Card 2 remains the best in this comparison; the team's adopted holiday model (18.64 % overall) remains the current best.
+**Verdict 2 — project baseline recommendation:** **not recommended.** Card 3 beats both project baselines overall (20.08 % vs. 22.71 % previous-year rule and 20.48 % card 1 LR), but not in every group 1–5: bread (20.29 vs. 20.14 LR), rolls (13.36 vs. 13.35 LR), croissants (21.68 vs. 20.81 previous-year rule), and cakes (16.76 vs. 16.16 LR) each miss at least one baseline. Group 6 is reported with the usual caveat.
+**Kaggle candidate:** `3_Model/submission_anne_vacation.csv` (1,830 predictions, generated using card 3 trained through 2018-07-31; the candidate is retained even though the feature was rejected for the best-model chain).
+**Checks:** notebook asserts complete feature coverage and values, same validation rows, cut-offs, and sample ID order / finite positive submission predictions. Notebook executed end to end.
+**Commit:** see git log, "Anne card 3: evaluate school vacation features".
 
 ## 2026-12-14: Issue 019 (Katharina, week-6 homework) card 2 + weather
 **Change vs. previous best:** `rainy_day`, `temp_mean`, `cloud_cover` (`weather_features.csv`) added to card 2 (`lr_prev_year`, variant `mixed`). No scaling (does not change a plain linear regression).
