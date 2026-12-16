@@ -436,6 +436,39 @@ def lr_no_trend(train, rows):
     return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), NO_TREND_INPUTS)
 
 
+# --- Card 10 (issue 015): log target, on card 3 (10a) and on card 11 (10b) -----------------------------
+# The model is fitted on log(Umsatz) and its forecasts are transformed back with exp, so it minimises relative
+# instead of absolute errors. Last year's turnover enters on the log scale too (ratio to last year).
+
+LOG_PREV_YEAR_INPUT = "log_prev_year_input"
+LOG_TARGET_BASES = {"card3": CARD2_CALENDAR + [PREV_YEAR_INPUT] + CARD3_EXTRA, "card11": NO_TREND_INPUTS}
+
+
+def add_log_prev_year(rows):
+    """Add log(prev_year_input). Last year's turnover must be > 0 (MAPE data: turnover is always > 0)."""
+    assert (rows[PREV_YEAR_INPUT] > 0).all(), "last year's turnover <= 0, log not defined"
+    return rows.assign(**{LOG_PREV_YEAR_INPUT: np.log(rows[PREV_YEAR_INPUT])})
+
+
+def log_target_inputs(base):
+    """Inputs of the base model with last year's turnover replaced by its log."""
+    return [LOG_PREV_YEAR_INPUT if c == PREV_YEAR_INPUT else c for c in LOG_TARGET_BASES[base]]
+
+
+def lr_log_target(train, rows, base):
+    """Card 10 model: one linear regression per group on log(Umsatz), forecasts back-transformed with exp."""
+    train = add_log_prev_year(add_prev_year_input(train, "mixed"))
+    rows = add_log_prev_year(add_prev_year_input(rows, "mixed"))
+    inputs = log_target_inputs(base)
+    pred = pd.Series(float("nan"), index=rows.index)
+    for g in GROUPS:
+        tr, ro = train[train["Warengruppe"] == g], rows[rows["Warengruppe"] == g]
+        if len(ro):
+            model = LinearRegression().fit(tr[inputs], np.log(tr["Umsatz"]))
+            pred[ro.index] = np.exp(model.predict(ro[inputs]))
+    return pred
+
+
 # --- Katharina: the chain of cards 3-8 on a chosen base (3_Model/katharina-chain-on-card2.1.ipynb) -----
 
 CHAIN_BASES = {

@@ -394,6 +394,33 @@ Exact values: `experiments/card11_mape.csv`. Kaggle file: `3_Model/submission_ca
 - *Question verdict:* answers the open point of card 9 (`DECISIONS.md` 2026-12-14, "a different trend description") for the current model: the straight trend line hurts; the level from last year's turnover is better in 2017/18. Rule applied as written and fixed beforehand. Limit stated: whether this holds in years with a steady rise or fall cannot be told from one validation year. **Recommendation: accept** as new best model, with the notes above; the verdict is the team's.
 **Commit:** see git log, "Card 11: card 3 without trend".
 
+## 2026-12-16: Card 10 (issue 015) log target, on card 3 (10a) and on card 11 (10b)
+**Change vs. previous best:** the base model is fitted on `log(Umsatz)` and forecasts are transformed back with `exp`; last year's turnover enters as `log(prev_year_input)`. Run on two bases because the team has not yet decided whether card 11 is the new best model: 10a = card 3 + log target, 10b = card 11 + log target, each compared with its own base.
+**Data / features:** as card 3 / card 11; training 5,663 rows (2014-06-30 – 2017-07-31), same 1,841 validation rows.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card10_log_target.ipynb`; code `add_log_prev_year`, `log_target_inputs`, `lr_log_target` in `2_BaselineModel/pipeline.py`. Variant (last year on log scale, plain `exp` without bias correction, both bases) fixed before the run (Team 11, on the agent's recommendation); rule updated from 0.5 to the team rule 0.1 (since 2026-12-14).
+**Validation result:** 10a **18.27 %** (card 3: 18.62 %); 10b **17.14 %** (card 11: 17.78 %); card 1: 20.48 %.
+**By segment:**
+
+| Group | card 1 | card 3 | 10a | 10a vs 3 | card 11 | 10b | 10b vs 11 |
+|---|---|---|---|---|---|---|---|
+| 1 Bread | 20.14 | 17.79 | 18.40 | +0.61 | 16.98 | 16.91 | −0.07 |
+| 2 Rolls | 13.35 | 12.61 | 11.71 | −0.90 | 11.58 | 11.41 | −0.17 |
+| 3 Croissants | 22.19 | 20.00 | 20.33 | +0.34 | 18.49 | 17.88 | −0.61 |
+| 4 Confectionery | 24.12 | 22.89 | 22.10 | −0.79 | 22.82 | 22.02 | −0.80 |
+| 5 Cakes | 16.16 | 14.90 | 15.11 | +0.22 | 14.20 | 13.85 | −0.35 |
+| 6 Seasonal bread | 61.61 | 50.11 | 41.72 | −8.39 | 48.63 | 40.48 | −8.15 |
+| Overall | 20.48 | 18.62 | 18.27 | −0.36 | 17.78 | 17.14 | −0.64 |
+
+Uncertainty (weeks resampled, 95 %): 10a −0.88 to +0.15, groups 1–5 alone −0.11 (−0.57 to +0.35); 10b −1.03 to −0.30, groups 1–5 alone −0.40 (−0.62 to −0.17). Seasonal bread: 56 of 1,841 rows.
+Bias (+ = too high), overall: card 3 −4.5 → 10a −6.2 %; card 11 +2.2 → 10b +0.4 %. Seasonal bread +32.6 → +23.1 / +29.4 → +19.5 %.
+Day size (quintiles of actual turnover per group): the log target lowers the error on the smallest two fifths of days (e.g. card 11 bin 1: 29.59 → 26.59 %) and raises it on the biggest (bin 5: 19.05 → 20.43 %).
+Exact values: `experiments/card10_mape.csv`. Kaggle files: `3_Model/submission_card10a_log_card3.csv`, `3_Model/submission_card10b_log_card11.csv` (trained 2014-06-30 – 2018-07-31; Kaggle score: *to be added after upload*).
+**Checks:** all passing (145 passed). 7 new in `checks/test_pipeline.py` (9 test cases with both bases), all red before the code and notebook existed: log input equals log of last year's turnover and is finite in training, validation and test rows; inputs = base model with last year replaced by its log; forecasts > 0, median per group within the training turnover range from the raw file (EUR, not log scale), 1,841 rows, unchanged when validation turnover is set to 1e6 (both bases); recorded MAPE reproduces; both Kaggle files plausible.
+**Verdict:** **both variants pass the team rule.** 10a: −0.36 overall, worst group 1–5 +0.61 (bread); 10b: −0.64, every group better. Which one counts depends on the team's choice of base (card 11 open).
+- *Validity verdict* (review 2026-12-16, `/review-results`, run inline): **trustworthy, no blocking findings.** No new learned preprocessing (log is a fixed function); same rows and split as the bases; leakage checked. Notes: (1) 10a's gain rests mainly on seasonal bread (56 rows); groups 1–5 alone −0.11 with an interval around zero, and three groups get worse; (2) two variants were run, so one of two passing by chance is a little more likely; (3) logging last year's turnover is a second change on top of the log target, fixed before the run and stated on the card; (4) the input-list check is partly built from pipeline constants; the € range, log-identity and leakage checks have independent sources.
+- *Question verdict:* answers card 10 for both possible bases; rule applied as written. The log target fits MAPE better (helps small days, lowers seasonal-bread overshoot) and works best together with card 11, whose bias it brings close to zero. **Recommendation:** if card 11 is adopted, accept 10b (17.14 %) as new best model; if not, 10a passes the rule but with a weak gain on groups 1–5. The verdict is the team's.
+**Commit:** see git log, "Card 10: log target on card 3 and card 11".
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>

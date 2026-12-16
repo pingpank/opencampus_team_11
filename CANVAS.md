@@ -131,7 +131,7 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | 7 | [012](issues/012-other-short-term-events.md) | + other short-term events (package 4; expected: reject) | 011 | done 2026-12-14, rejected: 19.48 % (worse) |
 | 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | done 2026-12-14 (Anne's flags), rejected: 18.88 % |
 | 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | done 2026-12-14, rejected: 20.41 % (first year stays out) |
-| 10 | [015](issues/015-log-target.md) | Log target | 008–014 | open |
+| 10 | [015](issues/015-log-target.md) | Log target (on card 3 and on card 11) | 008–014, 021 | done 2026-12-16, **both pass the rule:** 10a card 3 + log 18.27 % (−0.36; bread, croissants, cakes worse), 10b card 11 + log **17.14 %** (−0.64, every group better); base choice (card 3 or 11) open for the team |
 | 11 | [021](issues/021-no-trend.md) | Card 3 without the `trend` input | 008 | done 2026-12-16, **passes the rule: 17.78 %** (−0.84, every group better; interval −1.73 to +0.06); review: accept with notes; adoption as best model pending team verdict |
 | 12 | [016](issues/016-gradient-boosting.md) | Gradient boosting | 015 | open |
 | 13 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |

@@ -762,6 +762,64 @@ def test_no_trend_submission_is_plausible():
     highest = raw_sales().groupby("Warengruppe")["Umsatz"].max()
     assert (sub["Umsatz"] <= 1.5 * sub["Warengruppe"].map(highest)).all(), "forecast far above highest turnover seen"
 
+# --- Card 10 (issue 015): log target, on card 3 (10a) and on card 11 (10b) --------------------------------
+
+LOG_RECORDED = ROOT / "experiments" / "card10_mape.csv"
+LOG_SUBMISSIONS = {"card3": ROOT / "3_Model" / "submission_card10a_log_card3.csv",
+                   "card11": ROOT / "3_Model" / "submission_card10b_log_card11.csv"}
+
+
+def test_log_input_is_log_of_last_year_and_finite():
+    train, valid = pl.split(table())
+    for rows in (train, valid, pl.test_table()):
+        with_log = pl.add_log_prev_year(pl.add_prev_year_input(rows, "mixed"))
+        assert np.isfinite(with_log[pl.LOG_PREV_YEAR_INPUT]).all(), "log of a zero or missing last-year value"
+        assert np.allclose(np.exp(with_log[pl.LOG_PREV_YEAR_INPUT]), with_log[pl.PREV_YEAR_INPUT])
+
+
+def test_log_target_inputs_differ_from_base_only_in_last_year():
+    """Card 10 = base model with last year's turnover replaced by its log; nothing added or dropped."""
+    bases = {"card3": pl.CARD2_CALENDAR + [pl.PREV_YEAR_INPUT] + pl.holiday_columns(),
+             "card11": [c for c in pl.CARD2_CALENDAR if c != "trend"] + [pl.PREV_YEAR_INPUT] + pl.holiday_columns()}
+    for base, inputs in bases.items():
+        expected = [pl.LOG_PREV_YEAR_INPUT if c == pl.PREV_YEAR_INPUT else c for c in inputs]
+        assert sorted(pl.log_target_inputs(base)) == sorted(expected)
+
+
+@pytest.mark.parametrize("base", ["card3", "card11"])
+def test_log_target_forecasts_in_euro_and_ignore_validation_turnover(base):
+    train, valid = pl.split(table())
+    pred = pl.lr_log_target(train, valid, base)
+    assert pred.notna().all() and (pred > 0).all() and len(pred) == len(valid) == 1841
+    raw = raw_sales()
+    seen = raw[(raw["Datum"] >= pl.TRAIN_START) & (raw["Datum"] <= CUTOFF_VALID)].groupby("Warengruppe")["Umsatz"]
+    median = pred.groupby(valid["Warengruppe"]).median()
+    assert ((median >= seen.min()) & (median <= seen.max())).all(), "forecasts not in EUR (log scale?)"
+    assert pred.equals(pl.lr_log_target(train, valid.assign(Umsatz=1e6), base)), "validation turnover leaks"
+
+
+def test_log_target_mape_reproduces_recorded_values():
+    assert LOG_RECORDED.exists(), "card 10 not recorded yet (run 3_Model/card10_log_target.ipynb)"
+    recorded = pd.read_csv(LOG_RECORDED, dtype={"segment": str}).set_index(["method", "segment"])["mape"]
+    train, valid = pl.split(table())
+    for base in ("card3", "card11"):
+        pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_log_target(train, valid, base))
+        now = pl.mape_table(pred, ["forecast"])["forecast"]
+        now.index = now.index.astype(str)
+        assert (now - recorded[f"log_{base}"].reindex(now.index)).abs().max() < 0.01
+
+
+@pytest.mark.parametrize("base", ["card3", "card11"])
+def test_log_target_submission_is_plausible(base):
+    path = LOG_SUBMISSIONS[base]
+    assert path.exists(), f"card 10 Kaggle file for {base} not written yet"
+    sub = pd.read_csv(path)
+    sub["Warengruppe"] = sub["id"] % 10
+    assert sub["Umsatz"].notna().all() and (sub["Umsatz"] > 0).all(), "forecasts must be > 0"
+    highest = raw_sales().groupby("Warengruppe")["Umsatz"].max()
+    assert (sub["Umsatz"] <= 1.5 * sub["Warengruppe"].map(highest)).all(), "forecast far above highest turnover seen"
+
+
 # --- Katharina: chain of cards 3-8 replayed on card 2.1 B (3_Model/katharina-chain-on-card2.1.ipynb) -------
 
 def test_chain_reproduces_the_existing_cards():
