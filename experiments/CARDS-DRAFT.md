@@ -34,9 +34,9 @@ Adopt a card if the overall MAPE on the validation year (2017-08-01 – 2018-07-
 | **9** | First year without a previous year (issue 004) | Option A (leave out) vs. B (typical value) or D (two models) | Adopt B/D only under the default rule; otherwise keep A | 2 |
 | **10** | Log target | Train on `log(Umsatz)` and transform predictions back (MAPE measures relative errors) | Default (0.1 points since 2026-12-14) | best of 3–9 and 11; run on card 3 and on card 11 until the team picks the best (2026-12-16) |
 | **11** | Card 3 without trend (added 2026-12-16, `issues/021-no-trend.md`) | Remove the input `trend` from card 3; nothing else changes. Reason: turnover fell in the training years (step in 2015/16) but not in the validation year, and the straight trend line carries the decline forward | Default (0.1 points since 2026-12-14), also report bias per group. **Result:** 17.78 % vs card 3 18.62 %, every group better: passes; adoption pending team verdict | 3 |
-| **12** | Gradient boosting | Same features, HistGradientBoosting instead of linear regression; fixed small tuning grid, tuned on the validation year only | Default | 10 |
+| **12** | Gradient boosting | Same features, HistGradientBoosting instead of linear regression; fixed small tuning grid, tuned on the validation year only | Default. **Dropped 2026-12-15 by the team, not run** | 10 |
 | **13** | Neural network (MLP) | Same features and target; 3 seeds per configuration, early stopping, fixed budget (question 4) | Mean over the seeds beats the best model by more than the spread between seeds, and meets the default rule | 10 |
-| **14** | Final submission | Retrain the best model on all data up to 2018-07-31, write `submission.csv`, report MAPE per group and whether the model tends to forecast too high or too low | Must beat **both** baselines overall and in every group (canvas block 4; group 6 with a caveat) | best of 12/13 |
+| **14** | Final submission | Retrain the best model on all data up to 2018-07-31, write `submission.csv`, report MAPE per group and whether the model tends to forecast too high or too low | Must beat **both** baselines overall and in every group (canvas block 4; group 6 with a caveat) | best of 13 (card 12 dropped 2026-12-15) |
 
 ## Open questions for the team
 

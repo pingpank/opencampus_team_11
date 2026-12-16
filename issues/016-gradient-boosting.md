@@ -1,7 +1,7 @@
 # Card 12: Gradient boosting
 
-**Labels:** experiment, ready-for-agent
-**Status:** open
+**Labels:** experiment
+**Status:** dropped 2026-12-15 by Team 11, not run (`DECISIONS.md` 2026-12-15).
 
 ## Hypothesis
 A tree model learns interactions that a linear model misses, e.g. weekday × season, holiday × group, or temperature that matters only in summer. It should beat the linear model with the same features.

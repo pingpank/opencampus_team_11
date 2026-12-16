@@ -8,6 +8,12 @@ Newest first. One entry per decision taken at a stop point.
 **Reason:** keep one running card number per experiment instead of naming the card after its issue file.
 **Decided by:** Team 11. Whether card 11 becomes the new best model is still open (team).
 
+## 2026-12-15: Gradient boosting (card 12) is not tested
+**Canvas block:** 9
+**Decision:** Card 12 (gradient boosting, issue 016) is dropped and not run. The next model step after the linear cards is the neural network (card 13); the final submission (card 14) depends only on it.
+**Reason:** *to be added by the team.*
+**Decided by:** Team 11 (2026-12-15; recorded 2026-12-16).
+
 ## 2026-12-14: First year stays out of training (card 9, closes issue 004)
 **Canvas block:** 7, 9
 **Decision:** Training keeps starting on 2014-06-30 (option A of issue 004); the provisional decision of 2026-12-03 becomes final for the linear model. Card 3 (18.62 %) stays the best model.

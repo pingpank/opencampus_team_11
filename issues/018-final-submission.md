@@ -23,4 +23,4 @@ Recommend the model only if it beats **both** baselines (the previous-year rule 
   - group 6 only in its season.
 
 ## Blocked by
-016 (card 12) and 017 (card 13).
+017 (card 13). Card 12 (gradient boosting, issue 016) was dropped on 2026-12-15.
