@@ -1,4 +1,4 @@
-# Card 13: Final submission
+# Card 14: Final submission
 
 **Labels:** experiment, ready-for-agent
 **Status:** open
@@ -23,4 +23,4 @@ Recommend the model only if it beats **both** baselines (the previous-year rule 
   - group 6 only in its season.
 
 ## Blocked by
-016 (card 11) and 017 (card 12).
+016 (card 12) and 017 (card 13).

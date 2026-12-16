@@ -1,4 +1,4 @@
-# Card 11: Gradient boosting
+# Card 12: Gradient boosting
 
 **Labels:** experiment, ready-for-agent
 **Status:** open

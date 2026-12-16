@@ -365,6 +365,35 @@ Exact values: `experiments/card9_mape.csv`. Kaggle file: `3_Model/submission_car
 Result accepted by Lennard Goronzy, 2026-12-14.
 **Commit:** see git log, "Card 9 (issue 014, Lennard): first year with no_prev_year flag".
 
+## 2026-12-16: Card 11 (issue 021) card 3 without the trend line
+**Change vs. previous best:** card 3 (weekday, day-of-year wave, trend, previous year `mixed`, holiday flags) with the input `trend` removed. Nothing else changed.
+**Data / features:** as card 3; training 5,663 rows (2014-06-30 – 2017-07-31), same 1,841 validation rows.
+**Config / seed(s):** linear regression per group, no randomness (seed 0 for the bootstrap only). Notebook `3_Model/card11_no_trend.ipynb`; code `NO_TREND_INPUTS`, `lr_no_trend` in `2_BaselineModel/pipeline.py`. Variant (drop the trend completely; not: freeze it, start it later, drop early years) chosen by Team 11 before the run. Card: `issues/021-no-trend.md`.
+**Validation result:** MAPE overall **17.78 %** (card 3: 18.62 %; card 2: 18.97 %; card 1: 20.48 %).
+**By segment:**
+
+| Group | card 1 | card 2 | card 3 | card 11 | 11 vs 3 |
+|---|---|---|---|---|---|
+| 1 Bread | 20.14 | 19.09 | 17.79 | 16.98 | −0.81 |
+| 2 Rolls | 13.35 | 12.48 | 12.61 | 11.58 | −1.03 |
+| 3 Croissants | 22.19 | 19.72 | 20.00 | 18.49 | −1.51 |
+| 4 Confectionery | 24.12 | 23.19 | 22.89 | 22.82 | −0.07 |
+| 5 Cakes | 16.16 | 15.61 | 14.90 | 14.20 | −0.70 |
+| 6 Seasonal bread | 61.61 | 49.43 | 50.11 | 48.63 | −1.48 |
+| Overall | 20.48 | 18.97 | 18.62 | 17.78 | −0.84 |
+
+Uncertainty (weeks resampled): −1.73 to +0.06 points (95 %); groups 1–5 alone −0.82 (−1.79 to +0.15). The interval touches zero.
+Bias (mean signed error, + = too high): overall −4.5 → +2.2 %; bread −7.8 → −2.0, rolls −8.2 → +3.0, croissants −10.1 → −3.2, confectionery +5.7 → +5.3, cakes −8.1 → +3.4, seasonal bread +32.6 → +29.4.
+Why better: mean daily turnover (Aug–Jul) fell in a step in 2015/16 and rose slightly in 2017/18 (e.g. croissants 175 → 147 → 150 → 160 €), but card 3's straight trend keeps falling (rolls −20.8, cakes −16.1, bread −3.5 €/year). Without it, last year's turnover carries the level (its effect rises: bread 0.13 → 0.21, rolls 0.49 → 0.60, cakes 0.29 → 0.45).
+Exact values: `experiments/card11_mape.csv`. Kaggle file: `3_Model/submission_card11_no_trend.csv` (trained 2014-06-30 – 2018-07-31; Kaggle score: *to be added after upload*).
+**Checks:** all passing (136 passed). 4 new in `checks/test_pipeline.py`, all red before the code and notebook existed: inputs are card 3 minus `trend` and adding it back rebuilds card 3 exactly; forecasts unchanged when `trend` is scrambled and when validation turnover is set to 1e6 (no leakage), 1,841 rows; recorded MAPE reproduces; Kaggle file plausible.
+**Verdict:** **passes the team rule** (−0.84 points ≥ 0.1; no group 1–5 worse, worst −0.07). Adoption as new best model pending the team's verdict.
+- Limits: one validation year; the bootstrap interval touches zero. A non-binding rolling-origin calculation on the old card 2 (`docs/test-ideen.md` #18) found "without trend" worse in 2015/16, the year of the step. Without trend the model follows a level change only through last year's value, one year late.
+- *Diagnosis of the surprise* (`/diagnose-surprise`, 2026-12-16): the gain (−0.84) is much larger than the earlier quick estimate on the old card 2 (−0.11), so it was checked as a possible bug. Reproduced exactly (deterministic; recorded-MAPE check). Leakage ruled out: the only input that could carry future turnover is the previous-year value, and for validation days its source (52 weeks back) lies in 2016-08 – 2017-07; it is protected by the existing nonsense-after-cut-off check (and its counter-check). Split by time, same function and rows as card 3, no fitted preprocessing. What it is: the no-trend forecast equals card 3 shifted up by an almost constant amount per group (mean / spread of the difference: bread +6.7 / 1.3 €, rolls +37.3 / 6.3, croissants +9.3 / 1.5, confectionery −0.3 / 0.0, cakes +28.1 / 4.4, seasonal bread −1.5 / 0.1). Change per month (points): Aug −0.57, Sep +1.33, Oct 0.00, Nov +3.03, Dec +2.65, Jan −3.39, Feb −4.82, Mar −4.24, Apr +2.65, May −1.99, Jun −2.21, Jul −3.98. 33 of 53 weeks better; the best 5 weeks give 65 % of the gain. Holiday days −0.63, other days −0.87. No bug found, so no new check; the explanation is a level correction, concentrated in parts of the year.
+- *Validity verdict* (review 2026-12-16, `/review-results`, run inline): **trustworthy, no blocking findings.** Notes: (1) uncertainty: interval −1.73 to +0.06 touches zero and the gain is concentrated in few weeks; (2) the idea was found from errors in the same validation year (card 9 bias, card 2 error analysis), so the gain may look slightly too good; (3) of the new checks, the input-list comparison is partly built from the same pipeline constants, but the rebuild of card 3, the scrambled-trend check and the leakage check have independent sources; the MAPE check guards reproducibility, not correctness.
+- *Question verdict:* answers the open point of card 9 (`DECISIONS.md` 2026-12-14, "a different trend description") for the current model: the straight trend line hurts; the level from last year's turnover is better in 2017/18. Rule applied as written and fixed beforehand. Limit stated: whether this holds in years with a steady rise or fall cannot be told from one validation year. **Recommendation: accept** as new best model, with the notes above; the verdict is the team's.
+**Commit:** see git log, "Card 11: card 3 without trend".
+
 <!--
 ## YYYY-MM-DD: <card id> <short title>
 **Change vs. previous best:** <one line>

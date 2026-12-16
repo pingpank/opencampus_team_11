@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-16: "Card 3 without trend" becomes card 11; later cards move up by one
+**Canvas block:** 9
+**Decision:** The no-trend card (issue 021) is card 11. Gradient boosting becomes card 12 (issue 016), the neural network card 13 (issue 017), the final submission card 14 (issue 018). Issue file numbers stay unchanged; card and issue numbers differ, as before (card 1 = issue 006). References updated in `CANVAS.md`, `experiments/CARDS-DRAFT.md`, the issue files, `experiments/LOG.md` and the code comments.
+**Reason:** keep one running card number per experiment instead of naming the card after its issue file.
+**Decided by:** Team 11. Whether card 11 becomes the new best model is still open (team).
+
 ## 2026-12-14: First year stays out of training (card 9, closes issue 004)
 **Canvas block:** 7, 9
 **Decision:** Training keeps starting on 2014-06-30 (option A of issue 004); the provisional decision of 2026-12-03 becomes final for the linear model. Card 3 (18.62 %) stays the best model.
@@ -115,7 +121,7 @@ All notebooks built on card 2 were re-run (cards 2–8, Lennard's gift days, Ann
 - **Order:** the cards are chained (each feature card builds on the previous best), not run in parallel.
 - **Common decision rule:** adopt if the overall validation MAPE is at least 0.5 points lower than the current best and no group 1–5 gets worse by more than 1 point. Group 6 is reported but cannot veto.
 - **Card 1:** fits the linear-regression baseline in both versions, one model per product group and one model for all groups; the better one becomes the regression baseline.
-- **Neural network (card 12):** at most 20 configurations × 3 seeds, CPU, about 1 hour. Search space: 1–3 layers of 16–128 units, learning rate 1e-4 – 1e-2 (log scale), dropout 0–0.3. Early-stopping patience 20. Every run is logged in `experiments/nn_runs.csv`.
+- **Neural network (card 13; card 12 until 2026-12-16):** at most 20 configurations × 3 seeds, CPU, about 1 hour. Search space: 1–3 layers of 16–128 units, learning rate 1e-4 – 1e-2 (log scale), dropout 0–0.3. Early-stopping patience 20. Every run is logged in `experiments/nn_runs.csv`.
 
 **Reason:** Changing one thing per card shows what each change does to the MAPE. A fixed rule and a fixed tuning budget, set before any result is known, stop us from keeping changes that only look better by chance.
 **Alternatives considered:** Feature cards in parallel plus a combining card; a lower bar for weather; judging Kiel Week and gift days on their own days only; a smaller or open NN budget.

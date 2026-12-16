@@ -715,6 +715,53 @@ def test_card9_submission_is_plausible():
     highest = raw_sales().groupby("Warengruppe")["Umsatz"].max()
     assert (sub["Umsatz"] <= 1.5 * sub["Warengruppe"].map(highest)).all(), "forecast far above highest turnover seen"
 
+
+# --- Card 11: card 3 without the trend line (issues/021-no-trend.md) ----------------
+
+NO_TREND_RECORDED = ROOT / "experiments" / "card11_mape.csv"
+NO_TREND_SUBMISSION = ROOT / "3_Model" / "submission_card11_no_trend.csv"
+
+
+def test_no_trend_inputs_are_card3_without_trend():
+    """Card 11 = card 3 minus `trend`: adding `trend` back rebuilds card 3's forecasts exactly."""
+    card3_inputs = pl.CARD2_CALENDAR + [pl.PREV_YEAR_INPUT] + pl.holiday_columns()
+    assert "trend" not in pl.NO_TREND_INPUTS
+    assert sorted(pl.NO_TREND_INPUTS) == sorted(c for c in card3_inputs if c != "trend")
+    train, valid = pl.split(table())
+    rebuilt = pl.lr_per_group(pl.add_prev_year_input(train, "mixed"), pl.add_prev_year_input(valid, "mixed"),
+                              pl.NO_TREND_INPUTS + ["trend"])
+    assert np.allclose(rebuilt, pl.lr_holidays(train, valid))
+
+
+def test_no_trend_forecasts_ignore_trend_and_validation_turnover():
+    train, valid = pl.split(table())
+    pred = pl.lr_no_trend(train, valid)
+    assert pred.notna().all() and len(pred) == len(valid) == 1841
+    rng = np.random.default_rng(0)
+    scrambled = pl.lr_no_trend(train.assign(trend=rng.permutation(train["trend"].to_numpy())),
+                               valid.assign(trend=-99.0))
+    assert np.allclose(pred, scrambled), "the model still uses the trend column"
+    assert pred.equals(pl.lr_no_trend(train, valid.assign(Umsatz=1e6))), "validation turnover leaks into the forecast"
+
+
+def test_no_trend_mape_reproduces_recorded_values():
+    assert NO_TREND_RECORDED.exists(), "card 11 not recorded yet (run 3_Model/card11_no_trend.ipynb)"
+    recorded = pd.read_csv(NO_TREND_RECORDED, dtype={"segment": str}).set_index(["method", "segment"])["mape"]
+    train, valid = pl.split(table())
+    pred = valid[KEY + ["Umsatz"]].assign(forecast=pl.lr_no_trend(train, valid))
+    now = pl.mape_table(pred, ["forecast"])["forecast"]
+    now.index = now.index.astype(str)
+    assert (now - recorded["no_trend"].reindex(now.index)).abs().max() < 0.01
+
+
+def test_no_trend_submission_is_plausible():
+    assert NO_TREND_SUBMISSION.exists(), "card 11 Kaggle file not written yet"
+    sub = pd.read_csv(NO_TREND_SUBMISSION)
+    sub["Warengruppe"] = sub["id"] % 10
+    assert sub["Umsatz"].notna().all() and (sub["Umsatz"] > 0).all(), "forecasts must be > 0"
+    highest = raw_sales().groupby("Warengruppe")["Umsatz"].max()
+    assert (sub["Umsatz"] <= 1.5 * sub["Warengruppe"].map(highest)).all(), "forecast far above highest turnover seen"
+
 # --- Katharina: chain of cards 3-8 replayed on card 2.1 B (3_Model/katharina-chain-on-card2.1.ipynb) -------
 
 def test_chain_reproduces_the_existing_cards():

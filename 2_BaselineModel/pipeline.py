@@ -423,6 +423,19 @@ def kaggle_training_rows_first_year(table=None):
     rows = table[(table["Datum"] >= FIRST_SALES_DAY) & (table["Datum"] <= CUTOFF_KAGGLE)]
     return add_first_year(drop_excluded_days(rows))
 
+
+# --- Card 11: card 3 without the trend line (issues/021-no-trend.md) -----------------
+# Turnover fell during the training years but not in the validation year; the straight `trend` line extends
+# the decline. Without it the level comes from last year's turnover. Same training rows as card 3.
+
+NO_TREND_INPUTS = [c for c in CARD2_CALENDAR if c != "trend"] + [PREV_YEAR_INPUT] + CARD3_EXTRA
+
+
+def lr_no_trend(train, rows):
+    """Card 11 model: card 3 (weekday, wave, previous year `mixed`, holiday flags) without `trend`."""
+    return lr_per_group(add_prev_year_input(train, "mixed"), add_prev_year_input(rows, "mixed"), NO_TREND_INPUTS)
+
+
 # --- Katharina: the chain of cards 3-8 on a chosen base (3_Model/katharina-chain-on-card2.1.ipynb) -----
 
 CHAIN_BASES = {

@@ -132,9 +132,10 @@ Cards approved by the team on 2026-12-07 ([`DECISIONS.md`](DECISIONS.md)). They 
 | 8 | [013](issues/013-school-holidays.md) | + school holidays (package 3) | 012, school-holiday tags | done 2026-12-14 (Anne's flags), rejected: 18.88 % |
 | 9 | [014](issues/014-first-year.md) | First year without previous year (issue 004) | 007 | done 2026-12-14, rejected: 20.41 % (first year stays out) |
 | 10 | [015](issues/015-log-target.md) | Log target | 008–014 | open |
-| 11 | [016](issues/016-gradient-boosting.md) | Gradient boosting | 015 | open |
-| 12 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |
-| 13 | [018](issues/018-final-submission.md) | Final submission; must beat both baselines overall and per group | 016, 017 | open |
+| 11 | [021](issues/021-no-trend.md) | Card 3 without the `trend` input | 008 | done 2026-12-16, **passes the rule: 17.78 %** (−0.84, every group better; interval −1.73 to +0.06); review: accept with notes; adoption as best model pending team verdict |
+| 12 | [016](issues/016-gradient-boosting.md) | Gradient boosting | 015 | open |
+| 13 | [017](issues/017-neural-network.md) | Neural network (≤ 20 configs × 3 seeds, ~1 h CPU) | 015 | open |
+| 14 | [018](issues/018-final-submission.md) | Final submission; must beat both baselines overall and per group | 016, 017 | open |
 
 **Week-6 homework cards** (one change to card 2 per person, `DECISIONS.md` 2026-12-14):
 

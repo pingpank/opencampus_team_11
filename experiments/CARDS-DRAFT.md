@@ -1,6 +1,6 @@
 # Experiment cards: draft for team review
 
-**Status:** approved by the team on 2026-12-07 and published as `issues/006-…` to `issues/018-…` (card 1 = issue 006, card 13 = issue 018); see block 9 of `CANVAS.md` and `DECISIONS.md` 2026-12-07. This file is kept as the record of the review; the issue files are the version to work from. Team answers: question 1 resolved (module renamed to `thore_holiday_features.py`), question 2 keep the chained order, question 3 keep the rule, question 4 budget as proposed, question 5 try both regression versions (card 1).
+**Status:** approved by the team on 2026-12-07 and published as `issues/006-…` to `issues/018-…` (card 1 = issue 006, card 13 = issue 018; renumbered 2026-12-16, see below); see block 9 of `CANVAS.md` and `DECISIONS.md` 2026-12-07. This file is kept as the record of the review; the issue files are the version to work from. Team answers: question 1 resolved (module renamed to `thore_holiday_features.py`), question 2 keep the chained order, question 3 keep the rule, question 4 budget as proposed, question 5 try both regression versions (card 1). **Added later:** card 11 (card 3 without trend, 2026-12-16, issue 021). The cards after it moved up by one: gradient boosting 11 → 12, neural network 12 → 13, final submission 13 → 14 (issue files unchanged: 016, 017, 018).
 **Based on:** analysis plan `issues/001-analysis-plan-daily-forecast.md`, `CANVAS.md`, `DECISIONS.md` (up to the team decisions of 2026-12-07).
 
 ## What this is
@@ -33,16 +33,17 @@ Adopt a card if the overall MAPE on the validation year (2017-08-01 – 2018-07-
 | **8** | + school holidays (package 3) | `school_*` features | Default | 7, and Anne's school-holiday tags |
 | **9** | First year without a previous year (issue 004) | Option A (leave out) vs. B (typical value) or D (two models) | Adopt B/D only under the default rule; otherwise keep A | 2 |
 | **10** | Log target | Train on `log(Umsatz)` and transform predictions back (MAPE measures relative errors) | Default | best of 3–9 |
-| **11** | Gradient boosting | Same features, HistGradientBoosting instead of linear regression; fixed small tuning grid, tuned on the validation year only | Default | 10 |
-| **12** | Neural network (MLP) | Same features and target; 3 seeds per configuration, early stopping, fixed budget (question 4) | Mean over the seeds beats the best model by more than the spread between seeds, and meets the default rule | 10 |
-| **13** | Final submission | Retrain the best model on all data up to 2018-07-31, write `submission.csv`, report MAPE per group and whether the model tends to forecast too high or too low | Must beat **both** baselines overall and in every group (canvas block 4; group 6 with a caveat) | best of 11/12 |
+| **11** | Card 3 without trend (added 2026-12-16, `issues/021-no-trend.md`) | Remove the input `trend` from card 3; nothing else changes. Reason: turnover fell in the training years (step in 2015/16) but not in the validation year, and the straight trend line carries the decline forward | Default (0.1 points since 2026-12-14), also report bias per group. **Result:** 17.78 % vs card 3 18.62 %, every group better: passes; adoption pending team verdict | 3 |
+| **12** | Gradient boosting | Same features, HistGradientBoosting instead of linear regression; fixed small tuning grid, tuned on the validation year only | Default | 10 |
+| **13** | Neural network (MLP) | Same features and target; 3 seeds per configuration, early stopping, fixed budget (question 4) | Mean over the seeds beats the best model by more than the spread between seeds, and meets the default rule | 10 |
+| **14** | Final submission | Retrain the best model on all data up to 2018-07-31, write `submission.csv`, report MAPE per group and whether the model tends to forecast too high or too low | Must beat **both** baselines overall and in every group (canvas block 4; group 6 with a caveat) | best of 12/13 |
 
 ## Open questions for the team
 
 1. **Holiday module import:** rename the file back to `holiday_features.py`? That restores the checks and Lennard's notebook. Or keep Thore's prefix with a name Python can import (e.g. `thore_holiday_features.py`) and adapt the imports? *Resolves: Thore.*
 2. **Order:** chain the cards (3 → 4 → … → 8, so "previous best" is always clear), or run cards 3–8 in parallel against card 2 and add one combining card afterwards? Parallel suits four people better. *Resolves: team.*
 3. **Decision rules:** do you agree with the default rule (−0.5 points overall, no group 1–5 worse by more than 1 point)? Should Kiel Week and gift days be judged mainly on their own event days? *Resolves: team.*
-4. **Neural network budget and tuning (card 12):**
+4. **Neural network budget and tuning (card 13; card 12 until 2026-12-16):**
    - At most 20 configurations × 3 seeds, CPU only, about 1 hour.
    - Search space: 1–3 hidden layers of 16–128 units, learning rate 1e-4 – 1e-2 (log scale), dropout 0–0.3.
    - Early stopping with patience 20.

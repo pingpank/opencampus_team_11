@@ -1,4 +1,4 @@
-# Card 12: Neural network (MLP)
+# Card 13: Neural network (MLP)
 
 **Labels:** experiment, ready-for-agent
 **Status:** open
