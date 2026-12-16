@@ -6,7 +6,7 @@
 ## Hypothesis
 Turnover fell during the training years (mainly a step down in 2015/16) but did not keep falling in the validation year. The input `trend` (years since 2013-07-01) is one straight line fitted over 2014-06-30 – 2017-07-31, so it extends this decline into the validation year and pulls the forecast down. Card 3 forecasts too low on average (bias −4.5 % overall, croissants −10.1 %; `experiments/LOG.md`, card 9). Without `trend`, the level comes from last year's turnover (`prev_year_input`), which already carries the most recent level, so the forecast should be less biased and the MAPE lower.
 
-Background: `docs/test-ideen.md` #15, `3_Model/lennard-card2-error-analysis.ipynb` section 5b, card 9 (`DECISIONS.md` 2026-12-14: "a different trend description … would be a new card").
+Background: an error analysis of card 2 on the validation year (model too low for most of the year, trend line pointing the wrong way; not in the repo), card 9 (`DECISIONS.md` 2026-12-14: "a different trend description … would be a new card").
 
 ## Change
 Compare on the current best model, **card 3** (weekday, day-of-year wave, trend, previous year `mixed`, holiday flags; 18.62 %):
@@ -15,7 +15,7 @@ Compare on the current best model, **card 3** (weekday, day-of-year wave, trend,
 
 **Variant choice (Team 11, 2026-12-16, before any result):** drop the trend completely. Not run: freezing the trend at the cut-off, starting the trend in 2016, or dropping early training years.
 
-**Expected gain:** small. A quick, non-binding calculation on the old card 2 (months) gave −0.11 points in 2017/18 without trend, but worse results in other years (`docs/test-ideen.md` #18).
+**Expected gain:** small. A quick, non-binding calculation on the old card 2 (months) gave −0.11 points in 2017/18 without trend, but worse results in other years (rolling-origin calculation 2026-12-14, 2015/16: 28.57 → 29.56 %, 2016/17: 22.23 → 21.40 %; scripts not in the repo).
 
 Owner: Team 11. Notebook `3_Model/card11_no_trend.ipynb`, code `lr_no_trend` in `2_BaselineModel/pipeline.py`, Kaggle file `3_Model/submission_card11_no_trend.csv`, values `experiments/card11_mape.csv`.
 
